@@ -1,16 +1,8 @@
-"""Live E2E checks against a real dx_com venv (skips when unavailable).
-
-Requires dx_com 2.3.x features only. Excluded (need dx_com >= 2.4):
-  - quant_diagnosis HTML report generation
-  - QXNN checkpoint resume success path
-  - use_q_pro / Auto Q-PRO compile
-  - Interactive node-selection pause (needs event_queue in dx_com)
-"""
+"""Live E2E checks against a real dx_com venv with capability-based skips."""
 
 from __future__ import annotations
 
 import importlib.util
-import inspect
 import json
 import re
 import socket
@@ -67,11 +59,24 @@ def _free_port() -> int:
 def _load_dx_com_info() -> dict | None:
     if not VENV_PY.is_file() or not MODEL.is_file():
         return None
-    code = (
-        "import inspect, json; from dx_com import compile as c; "
-        "sig = inspect.signature(c); "
-        "print(json.dumps({'params': list(sig.parameters.keys())}))"
-    )
+    code = r"""
+import inspect
+import json
+import re
+
+import dx_com
+
+version = getattr(dx_com, "__version__", "")
+release = re.match(r"^(\d+)\.(\d+)", version)
+# DX-COM 2.5 moved these supported options behind compile(**kwargs).
+# Compare the release numbers so the 2.5.0-rc.1 wheel takes the same path.
+if release and tuple(map(int, release.groups())) >= (2, 5):
+    params = ["checkpoint", "quant_diagnosis", "use_q_pro", "event_queue", "enhanced_scheme"]
+else:
+    params = list(inspect.signature(dx_com.compile).parameters)
+
+print(json.dumps({"version": version, "params": params}))
+"""
     proc = subprocess.run(
         [str(VENV_PY), "-c", code],
         capture_output=True,
@@ -80,7 +85,8 @@ def _load_dx_com_info() -> dict | None:
     )
     if proc.returncode != 0:
         return None
-    params = set(json.loads(proc.stdout.strip())["params"])
+    info = json.loads(proc.stdout.strip())
+    params = set(info["params"])
     html_export = subprocess.run(
         [str(VENV_PY), "-c", "import dx_com.html_export"],
         capture_output=True,
@@ -89,11 +95,12 @@ def _load_dx_com_info() -> dict | None:
     )
     return {
         "venv_python": VENV_PY,
-        "params": params,
+        "version": info["version"],
         "supports_quant_diagnosis": "quant_diagnosis" in params,
         "supports_checkpoint": "checkpoint" in params,
         "supports_use_q_pro": "use_q_pro" in params,
         "supports_event_queue": "event_queue" in params,
+        "supports_enhanced_scheme": "enhanced_scheme" in params,
         "supports_html_export": html_export.returncode == 0,
     }
 
@@ -284,6 +291,11 @@ def test_live_setup_status_and_samples(live_server, dx_com_info):
     assert status.get("dx_com_installed") is True
     assert status.get("venv_python")
 
+    # Catch a probe regression even when it would only skip the feature tests.
+    if dx_com_info["version"].startswith("2.5."):
+        for feature in ("checkpoint", "quant_diagnosis", "use_q_pro", "event_queue", "enhanced_scheme"):
+            assert dx_com_info[f"supports_{feature}"], f"DX-COM 2.5 should support {feature}"
+
     samples = _get_json(base, "/setup/sample-models")
     assert isinstance(samples, list) and samples
     mobilenet = next((s for s in samples if s.get("name") == "MobileNetV2-1"), None)
@@ -354,7 +366,7 @@ def test_live_compile_with_gen_log(live_server, fast_config, tmp_path):
 
 
 def test_live_compile_with_enhanced_scheme(live_server, fast_config, tmp_path, dx_com_info):
-    if "enhanced_scheme" not in dx_com_info["params"]:
+    if not dx_com_info["supports_enhanced_scheme"]:
         pytest.skip("enhanced_scheme not supported")
     _require_compile_disk_space()
     out = tmp_path / "compile_dxq"
@@ -470,24 +482,15 @@ def test_live_qxnn_resume_validation_errors(live_server, tmp_path):
     assert code == 400
 
 
-def test_live_qxnn_resume_fails_without_checkpoint_support(live_server, tmp_path, dx_com_info):
-    if dx_com_info["supports_checkpoint"]:
-        pytest.skip("checkpoint supported — success path needs 2.4+ run")
-    out = tmp_path / "resume_out"
-    out.mkdir()
+def test_live_qxnn_resume_rejects_missing_checkpoint(live_server, tmp_path):
+    # The path policy rejects missing inputs before the compiler starts.
     code, body = _post_json(
         live_server["base_url"],
         "/compile/resume",
-        {"qxnn_path": "/tmp/nonexistent.qxnn", "output_dir": str(out)},
+        {"qxnn_path": str(tmp_path / "missing.qxnn"), "output_dir": str(tmp_path)},
     )
-    assert code == 200
-    assert isinstance(body, str)
-    job_id = re.search(r'data-job-id="([a-f0-9-]+)"', body)
-    assert job_id
-    result = _wait_sse(live_server["base_url"], job_id.group(1), timeout=60)
-    assert result.get("status") == "error"
-    err = (result.get("error") or "").lower()
-    assert "checkpoint" in err or "nonexistent" in err or "resume failed" in err
+    assert code == 400
+    assert body == {"error": "qxnn_path does not exist"}
 
 
 def test_live_resume_summary_returns_clear_400(live_server, fast_config, tmp_path, dx_com_info):
