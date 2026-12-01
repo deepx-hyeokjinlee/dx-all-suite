@@ -13,8 +13,8 @@ _requires_pil = pytest.mark.skipif(
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "dx_modelzoo" / "scripts" / "optimize_images.py"
-MODELZOO_JS = ROOT / "dx_modelzoo" / "static" / "js"
+SCRIPT = ROOT / "dxmodelzoo" / "scripts" / "optimize_images.py"
+MODELZOO_JS = ROOT / "dxmodelzoo" / "static" / "js"
 
 
 def load_optimizer():
@@ -31,7 +31,7 @@ def load_optimizer():
 def test_legal_merge_prefers_generated_over_empty_legacy():
     """When a legacy legal field is empty, the generated catalog value is shown."""
     import sys, os
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'dx_modelzoo'))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'dxmodelzoo'))
     from core.catalog import _enrich_model_entry
 
     base = {'id': 'fixture', 'legal': {'license': '', 'source_url': ''}}
@@ -43,7 +43,7 @@ def test_legal_merge_prefers_generated_over_empty_legacy():
 def test_legal_merge_does_not_overwrite_real_legacy_values():
     """When a legacy legal field has a real value, it is kept."""
     import sys, os
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'dx_modelzoo'))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'dxmodelzoo'))
     from core.catalog import _enrich_model_entry
 
     base = {'id': 'fixture', 'legal': {'license': 'BSD-3-Clause'}}
@@ -148,7 +148,7 @@ def test_cli_summary_zero_source_bytes(tmp_path, monkeypatch, capsys):
     """The percentage output must not raise ZeroDivisionError when source_bytes is 0.
 
     An empty source tree is a FileNotFoundError by contract — running without the original
-    images must not silently succeed (tests/dx_modelzoo/test_optimize_images_needs_sources.py).
+    images must not silently succeed (tests/dxmodelzoo/test_optimize_images_needs_sources.py).
     So source_bytes = 0 is produced with a `--model` filter that matches nothing instead.
     """
     import sys
@@ -221,7 +221,7 @@ def modelzoo_i18n_sources():
 
 
 def test_modelzoo_layout_uses_full_width_workspace():
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert ".mz-explorer-shell" in css
     assert re.search(r"max-width\s*:\s*1480px", css) is None
     assert re.search(r"max-width\s*:\s*1400px", css) is None
@@ -237,9 +237,9 @@ def test_modelzoo_layout_uses_full_width_workspace():
 
 
 def test_catalog_uses_category_checkbox_list_contract():
-    html = read_text(ROOT / "dx_modelzoo" / "templates" / "index.html")
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    html = read_text(ROOT / "dxmodelzoo" / "templates" / "index.html")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert 'data-section="category"' in html
     assert "mz-category-list" in js
     assert 'type="checkbox"' in js
@@ -247,7 +247,7 @@ def test_catalog_uses_category_checkbox_list_contract():
 
 
 def test_catalog_js_has_dynamic_heading_tokens():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "updateCatalogHeading" in js
     assert "catalogTitle" in js
     assert "model variants" in js
@@ -255,8 +255,8 @@ def test_catalog_js_has_dynamic_heading_tokens():
 
 
 def test_detail_js_renders_sticky_action_bar():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert "renderDetailActionBar" in detail
     assert "mz-detail-action-bar" in detail
     assert ".mz-detail-action-bar" in css
@@ -264,8 +264,8 @@ def test_detail_js_renders_sticky_action_bar():
 
 
 def test_detail_layout_uses_top_block_with_two_by_two_panels():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert "mz-detail-two-by-two" in detail
     assert "mz-detail-panel-a" in detail
     assert "mz-detail-panel-b" in detail
@@ -282,8 +282,8 @@ def test_detail_layout_uses_top_block_with_two_by_two_panels():
 
 
 def test_detail_spec_layout_uses_horizontal_keyfacts_and_split_spec_blocks():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert "mz-spec-metrics-grid" in detail
     assert "mz-spec-columns" in detail
     assert "Model Inputs & Core Metrics" in detail
@@ -296,8 +296,8 @@ def test_detail_spec_layout_uses_horizontal_keyfacts_and_split_spec_blocks():
 
 
 def test_detail_two_by_two_uses_narrow_left_and_wide_right_and_lifts_spec_block():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert "mz-detail-col-left" in detail
     assert "mz-detail-col-right" in detail
     assert re.search(
@@ -311,8 +311,8 @@ def test_detail_two_by_two_uses_narrow_left_and_wide_right_and_lifts_spec_block(
 
 
 def test_detail_legal_information_uses_horizontal_grid_layout():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     legal_body = js_function_body(detail, "renderLegal")
     assert "mz-legal-grid" in legal_body
     assert "mz-legal-item" in legal_body
@@ -320,13 +320,13 @@ def test_detail_legal_information_uses_horizontal_grid_layout():
 
 
 def test_detail_compile_section_moves_to_right_column():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert detail.index('id="sectionCompile"') < detail.index('mz-detail-col-left')
     assert detail.index('id="sectionCompile"') < detail.index('id="demoSection"')
 
 
 def test_detail_compile_guide_has_expanded_right_panel_content():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(detail, "renderCompileGuide")
     for token in (
         "Compile Checklist",
@@ -340,8 +340,8 @@ def test_detail_compile_guide_has_expanded_right_panel_content():
 
 
 def test_modelzoo_state_labels_cover_stale_suspect_legal():
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    catalog = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    catalog = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     i18n = modelzoo_i18n_sources()
     combined = detail + "\n" + catalog + "\n" + i18n
     for key in (
@@ -384,7 +384,7 @@ def test_catalog_js_defines_virtualized_catalog_contract():
     tests/test_catalog_virtual_scroll_browser.py guards the behavior. This one only catches
     names disappearing.
     """
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     for token in (
         "ModelZooVirtualCatalog",
         "renderViewport",
@@ -402,7 +402,7 @@ def test_catalog_js_defines_virtualized_catalog_contract():
 
 def test_catalog_js_no_longer_full_maps_models_for_card_or_list():
     """renderCardView/renderListView do not render every model at once."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
 
     def function_body(name):
         # Find the function start and extract the body by brace matching
@@ -433,8 +433,8 @@ def test_catalog_js_no_longer_full_maps_models_for_card_or_list():
 
 def test_catalog_and_detail_images_use_lazy_async_and_optimized_fallbacks():
     """catalog.js and detail.js follow the optimized image fallback policy."""
-    catalog = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    catalog = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     combined = catalog + "\n" + detail
     assert 'loading="lazy"' in combined, "lazy loading 미적용"
     assert 'decoding="async"' in combined, "async decoding 미적용"
@@ -449,7 +449,7 @@ def test_catalog_and_detail_images_use_lazy_async_and_optimized_fallbacks():
 
 def test_catalog_js_has_loading_error_and_scroll_restore_contracts():
     """catalog.js has the loading placeholder, error and scroll restore contracts."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "mz-placeholder" in src, "로딩 placeholder 클래스 누락"
     assert "mz-catalog-error" in src, "에러 placeholder 클래스 누락"
     assert "sessionStorage" in src, "sessionStorage 사용 누락"
@@ -458,7 +458,7 @@ def test_catalog_js_has_loading_error_and_scroll_restore_contracts():
 
 def test_catalog_js_scroll_listener_with_raf_throttle():
     """The scroll listener calls renderViewport with rAF throttling."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "addEventListener" in src and "'scroll'" in src, (
         "scroll 이벤트 리스너가 없습니다 — 가상화가 스크롤 시 업데이트되지 않음"
     )
@@ -470,7 +470,7 @@ def test_catalog_js_scroll_listener_with_raf_throttle():
 
 def test_catalog_js_preserves_scroll_position_on_rerender():
     """Replacing innerHTML preserves scrollTop."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     # Both _renderCardViewport and _renderListViewport preserve scrollTop
     assert "savedScrollTop" in src or "saved_scroll" in src, (
         "scrollTop 보존 변수가 없습니다 — innerHTML이 스크롤 위치를 초기화할 수 있음"
@@ -481,38 +481,38 @@ def test_catalog_js_preserves_scroll_position_on_rerender():
 
 
 def test_catalog_js_list_header_click_resets_viewport():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     body = js_function_body(src, "onListHeaderClick")
     assert "resetCatalogViewport()" in body
 
 
 def test_catalog_js_filter_change_invalidates_measured_card_height():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     reset_body = js_function_body(src, "resetAndRender")
     assert "_measuredCardHeight = null" in reset_body
 
 
 def test_catalog_js_measurement_triggers_rerender():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     measure_body = js_function_body(src, "_measureCardHeight")
     assert "renderViewport()" in measure_body
 
 
 def test_catalog_js_measurement_ignores_detached_containers():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     measure_body = js_function_body(src, "_measureCardHeight")
     assert "container.isConnected" in measure_body
 
 
 def test_catalog_js_measurement_is_idempotent_after_height_is_known():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     measure_body = js_function_body(src, "_measureCardHeight")
     assert "this._measuredCardHeight" in measure_body
     assert re.search(r"if\s*\(\s*this\._measuredCardHeight\s*\)\s*return", measure_body)
 
 
 def test_catalog_js_view_mode_change_invalidates_measured_card_height():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert re.search(
         r"setViewMode\s*\(\s*mode\s*\)\s*\{[^}]*this\._measuredCardHeight\s*=\s*null",
         src,
@@ -521,14 +521,14 @@ def test_catalog_js_view_mode_change_invalidates_measured_card_height():
 
 
 def test_catalog_js_view_mode_change_resets_viewport():
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     body = js_function_body(src, "setViewMode")
     assert "resetCatalogViewport()" in body
 
 
 def test_catalog_js_conditional_scrolltop_restore():
     """scrollTop restore is conditional — avoids needless scroll events."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     # Both viewport renderers must have the conditional restore pattern
     # A conditional restore that includes _isContainerScrollable() is also allowed
     conditional_pattern = re.compile(
@@ -543,7 +543,7 @@ def test_catalog_js_conditional_scrolltop_restore():
 
 def test_detail_js_escape_html_handles_quotes():
     """detail.js escapeHtml also escapes quotes."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "&quot;" in src, (
         "detail.js escapeHtml에 큰따옴표 이스케이프(&quot;)가 없습니다"
     )
@@ -555,7 +555,7 @@ def test_detail_js_escape_html_handles_quotes():
 
 def test_detail_js_error_path_escapes_model_id():
     """The renderDetailPage error path escapes modelId with escapeHtml."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     # The catch block must not insert modelId raw
     assert "escapeHtml(modelId)" in src, (
         "detail.js 에러 경로에서 escapeHtml(modelId)를 사용해야 합니다 — XSS 위험"
@@ -573,7 +573,7 @@ def test_detail_js_error_path_escapes_model_id():
 
 def test_detail_js_escapes_model_name_in_title():
     """renderDetail escapes model.name with escapeHtml."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "escapeHtml(model.name)" in src, (
         "detail.js에서 model.name이 escapeHtml 없이 렌더링됨"
     )
@@ -581,7 +581,7 @@ def test_detail_js_escapes_model_name_in_title():
 
 def test_detail_js_escapes_category_label():
     """renderDetail escapes catLabel with escapeHtml."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "escapeHtml(catLabel)" in src, (
         "detail.js에서 catLabel이 escapeHtml 없이 렌더링됨"
     )
@@ -589,7 +589,7 @@ def test_detail_js_escapes_category_label():
 
 def test_detail_js_escapes_legal_fields():
     """renderLegal escapes license/copyright with escapeHtml."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "escapeHtml(legal.license)" in src, (
         "detail.js에서 legal.license가 escapeHtml 없이 렌더링됨"
     )
@@ -600,7 +600,7 @@ def test_detail_js_escapes_legal_fields():
 
 def test_detail_js_escapes_error_messages():
     """detail.js escapes e.message when inserting it into innerHTML."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     # loadDemoCode's catch block must not use e.message raw
     assert "escapeHtml(e.message)" in src, (
         "detail.js에서 e.message가 escapeHtml 없이 innerHTML에 삽입됨"
@@ -609,7 +609,7 @@ def test_detail_js_escapes_error_messages():
 
 def test_detail_js_escapes_remaining_detail_content_fields():
     """Security: description/spec/compile/legal URLs are escaped in HTML/attribute context too."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "<p>${escapeHtml(text)}</p>" in src, (
         "description/compile guide text가 escapeHtml 없이 <p>에 삽입됨"
     )
@@ -626,7 +626,7 @@ def test_detail_js_escapes_remaining_detail_content_fields():
 
 def test_detail_js_escapes_download_error_messages():
     """Security: API error strings are escaped before going into status HTML."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "escapeHtml(data.error || '')" in src, (
         "downloadModel data.error가 escapeHtml 없이 innerHTML에 삽입됨"
     )
@@ -640,7 +640,7 @@ def test_detail_js_escapes_download_error_messages():
 
 def test_detail_js_download_buttons_avoid_inline_model_id_handlers():
     """Security: model.id is never inserted directly into an inline onclick JS string."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "onclick=\"downloadModel(event, '${model.id}'" not in src
     assert "data-model-id=\"${escapeHtml(model.id)}\"" in src
     assert "initDownloadButtons(container)" in src
@@ -649,7 +649,7 @@ def test_detail_js_download_buttons_avoid_inline_model_id_handlers():
 
 def test_detail_js_cancel_download_avoids_inline_model_id_handler():
     """Security: the cancel button does not insert modelId/quantType into an inline onclick either."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "onclick=\"cancelDownload('${modelId}','${quantType}')\"" not in src
     assert "data-cancel-download" in src
     assert "cancelDownload(modelId, quantType)" in src
@@ -657,8 +657,8 @@ def test_detail_js_cancel_download_avoids_inline_model_id_handler():
 
 def test_catalog_and_detail_image_src_attributes_are_escaped():
     """Security: optimized image src candidates are escaped in attribute context too."""
-    catalog = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    catalog = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert 'src="${_escapeAttr(first)}"' in catalog, (
         "catalog.js imageTagWithFallback의 src가 _escapeAttr 없이 삽입됨"
     )
@@ -669,7 +669,7 @@ def test_catalog_and_detail_image_src_attributes_are_escaped():
 
 def test_catalog_js_avoids_inline_model_id_navigation_handlers():
     """Security: catalog cards/list never put the model id into an inline onclick JS string."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "onclick=\"location.hash='model=${m.id}'\"" not in src
     assert "data-model-id=\"${_escapeAttr(m.id)}\"" in src
     assert "_bindModelNavigation" in src
@@ -678,8 +678,8 @@ def test_catalog_js_avoids_inline_model_id_navigation_handlers():
 
 def test_modelzoo_encoded_hashes_decode_before_detail_render():
     """Correctness: the encoded model hash is decoded to the original model id before API calls."""
-    app = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "app.js")
-    i18n = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "i18n.js")
+    app = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "app.js")
+    i18n = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "i18n.js")
     assert "function getModelIdFromHash" in app
     assert "decodeURIComponent(raw)" in app
     assert "getModelIdFromHash(location.hash)" in app
@@ -689,15 +689,15 @@ def test_modelzoo_encoded_hashes_decode_before_detail_render():
 
 
 def test_modelzoo_waits_for_health_check_before_initial_route_render():
-    """The detail view renders after the DX App status check, to avoid false "inactive" states."""
-    app = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "app.js")
+    """The detail view renders after the dxapp status check, to avoid false "inactive" states."""
+    app = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "app.js")
     assert "await checkDxAppHealth();" in app
     assert app.index("await checkDxAppHealth();") < app.index("route();")
 
 
 def test_modelzoo_rerenders_detail_when_dx_app_health_changes():
     """When health changes on the detail view, the Run Demo/download controls follow."""
-    app = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "app.js")
+    app = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "app.js")
     assert "const changed = previousAlive !== _dxAppAlive;" in app
     assert "if (changed && location.hash.startsWith('#model='))" in app
     assert "renderDetailPage(getModelIdFromHash(location.hash));" in app
@@ -705,7 +705,7 @@ def test_modelzoo_rerenders_detail_when_dx_app_health_changes():
 
 def test_modelzoo_api_urls_are_proxy_prefix_aware():
     """Through the launcher's /zoo, the ModelZoo API does not collide with the launcher's /api/health."""
-    app = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "app.js")
+    app = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "app.js")
     assert "function modelzooApiUrl(path)" in app
     assert "fetch(modelzooApiUrl('/api/health'))" in app
     assert "fetch(modelzooApiUrl('/api/catalog'))" in app
@@ -714,9 +714,9 @@ def test_modelzoo_api_urls_are_proxy_prefix_aware():
 def test_modelzoo_client_api_calls_use_proxy_prefix_helper():
     """ModelZoo client API calls keep the launcher's /zoo prefix."""
     for rel_path in (
-        "dx_modelzoo/static/js/catalog.js",
-        "dx_modelzoo/static/js/detail.js",
-        "dx_modelzoo/static/js/inference.js",
+        "dxmodelzoo/static/js/catalog.js",
+        "dxmodelzoo/static/js/detail.js",
+        "dxmodelzoo/static/js/inference.js",
     ):
         src = read_text(ROOT / rel_path)
         assert "fetch('/api" not in src
@@ -727,22 +727,22 @@ def test_modelzoo_client_api_calls_use_proxy_prefix_helper():
 
 
 def test_inference_handles_dx_app_unavailable_error_payload_shape():
-    """The DX-App-not-running state shows correctly even when the proxy returns an error field instead of code."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    """The dxapp-not-running state shows correctly even when the proxy returns an error field instead of code."""
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     assert "data.error === 'DX_APP_UNAVAILABLE'" in src
 
 
 def test_detail_run_demo_button_opens_inference_panel_explicitly():
     """The Run Demo button opens and scrolls to the inference panel, so the user sees where it runs."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     assert "openInferencePanelFromDemo" in src
     assert "onclick=\"openInferencePanelFromDemo()\"" in src
 
 
 def test_detail_example_images_have_no_inline_width_caps():
     """Every Example type uses the detail box width and is not capped by an inline max-width."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert "max-width:640px" not in src
     assert "max-width:320px" not in src
     assert "max-width:200px" not in src
@@ -759,7 +759,7 @@ def test_detail_example_images_have_no_inline_width_caps():
 
 def test_catalog_js_avoids_inline_category_handlers():
     """Security: the category id is not put into an inline onclick JS string either."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "onclick=\"toggleCategory('${id}')\"" not in src
     assert "onclick=\"toggleCategory('__unknown__')\"" not in src
     assert "data-cat=\"${_escapeAttr(id)}\"" in src
@@ -768,7 +768,7 @@ def test_catalog_js_avoids_inline_category_handlers():
 
 def test_catalog_js_escapes_spec_fields_in_card_and_list():
     """Security: catalog card/list specification fields are escaped before HTML insertion."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "_escapeAttr(m.specification.fps)" in src, (
         "card fps가 _escapeAttr 없이 렌더링됨"
     )
@@ -785,7 +785,7 @@ def test_catalog_js_escapes_spec_fields_in_card_and_list():
 
 def test_catalog_js_avoids_inline_sort_header_handlers():
     """Security: list sort headers delegate via data attributes, without inline onclick."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "onclick=\"onListHeaderClick('${h.key}')\"" not in src
     assert "data-sort-key=\"${_escapeAttr(h.key)}\"" in src
     assert "${_escapeAttr(h.label)}${arrow}" in src
@@ -796,7 +796,7 @@ def test_catalog_js_avoids_inline_sort_header_handlers():
 
 def test_catalog_js_window_scroll_listener():
     """catalog.js also binds the window scroll event."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "window.addEventListener" in src and "'scroll'" in src, (
         "window scroll 리스너가 없습니다 — container가 스크롤 컨테이너가 아닐 때 가상화 미동작"
     )
@@ -804,7 +804,7 @@ def test_catalog_js_window_scroll_listener():
 
 def test_catalog_js_effective_scroll_uses_window():
     """catalog.js computes the effective scroll with window.scrollY/getBoundingClientRect."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     has_window_scroll = "window.scrollY" in src or "window.pageYOffset" in src
     has_bounding_rect = "getBoundingClientRect" in src
     assert has_window_scroll and has_bounding_rect, (
@@ -815,8 +815,8 @@ def test_catalog_js_effective_scroll_uses_window():
 
 def test_catalog_js_processor_placeholder_removed_from_release():
     """catalog.js and style.css carry no processor placeholder (release contract)."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     i18n = modelzoo_i18n_sources()
     for token in (
         "AI Processor",
@@ -839,7 +839,7 @@ def test_modelzoo_i18n_defines_explorer_redesign_keys():
     """i18n.js defines the keys the Explorer layout needs."""
     src = modelzoo_i18n_sources()
     for key in (
-        "DX Model Zoo Explorer",
+        "dxmodelzoo Explorer",
         "Reset filters",
         "Active filters",
         "View as cards",
@@ -876,9 +876,9 @@ def test_modelzoo_i18n_new_keys_have_five_language_coverage():
 
 def test_modelzoo_processor_filter_not_exposed_in_release_ui():
     """The release UI does not show the AI Processor filter (M2 is not released)."""
-    html = read_text(ROOT / 'dx_modelzoo/templates/index.html')
-    js = read_text(ROOT / 'dx_modelzoo/static/js/catalog.js')
-    css = read_text(ROOT / 'dx_modelzoo/static/css/style.css')
+    html = read_text(ROOT / 'dxmodelzoo/templates/index.html')
+    js = read_text(ROOT / 'dxmodelzoo/static/js/catalog.js')
+    css = read_text(ROOT / 'dxmodelzoo/static/css/style.css')
     assert 'data-section="processor"' not in html
     assert 'processorFilters' not in html
     assert 'DX-M2' not in html
@@ -889,7 +889,7 @@ def test_modelzoo_processor_filter_not_exposed_in_release_ui():
 
 def test_detail_js_preserves_reference_section_ids():
     """detail.js keeps the existing section IDs."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     for section_id in (
         "sectionUseCase",
         "sectionExample",
@@ -903,7 +903,7 @@ def test_detail_js_preserves_reference_section_ids():
 
 def test_catalog_js_declares_bounded_card_and_list_targets():
     """catalog.js has the bounded DOM rendering constants and the list row class."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert re.search(r"CARD_DOM_LIMIT\s*=\s*50\b", src), \
         "CARD_DOM_LIMIT must be assigned the value 50"
     assert re.search(r"LIST_ROW_DOM_LIMIT\s*=\s*100\b", src), \
@@ -915,7 +915,7 @@ def test_catalog_js_declares_bounded_card_and_list_targets():
 
 def test_catalog_js_resets_viewport_when_filters_change():
     """Changing filter/search/sort while scrolled deep never leaves an empty viewport."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "function resetCatalogViewport" in src
     for handler in ("toggleCategory", "onSearchInput", "onSortChange", "resetFilters"):
         match = re.search(rf"function\s+{handler}\s*\([^)]*\)\s*\{{(.*?)\n\}}", src, re.DOTALL)
@@ -927,7 +927,7 @@ def test_catalog_js_resets_viewport_when_filters_change():
 
 def test_catalog_js_clamps_visible_range_after_result_shrink():
     """The visible range stays valid even when the saved/current scrollTop exceeds the result count."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "totalRows" in src, "카드 visible range는 전체 row 수 기준으로 clamp해야 합니다"
     assert "maxStartRow" in src, "visible range 시작 row를 최대 유효 row로 clamp해야 합니다"
     assert re.search(r"Math\.min\(\s*rawStartRow\s*,\s*maxStartRow\s*\)", src)
@@ -935,7 +935,7 @@ def test_catalog_js_clamps_visible_range_after_result_shrink():
 
 def test_catalog_js_card_visible_range_clamps_in_row_space():
     """Card virtualization clamps the tail in row space, so the last models are not dropped."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "const totalRows = Math.ceil(models.length / cols);" in src
     assert "const rowsByLimit = Math.max(1, Math.floor(CARD_DOM_LIMIT / cols));" in src
     assert "const windowRows = Math.min(visibleRows, rowsByLimit);" in src
@@ -946,7 +946,7 @@ def test_catalog_js_card_visible_range_clamps_in_row_space():
 
 def test_catalog_js_restored_unknown_filter_requires_unknown_models():
     """A restored __unknown__ filter is kept only when unknown models actually exist."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "function hasUnknownCategoryModels" in src
     restore_match = re.search(r"_restoreState\(\)\s*\{(.*?)\n  \},", src, re.DOTALL)
     assert restore_match, "_restoreState body를 찾을 수 없습니다"
@@ -956,7 +956,7 @@ def test_catalog_js_restored_unknown_filter_requires_unknown_models():
 
 def test_catalog_js_populates_active_summary_on_initial_render():
     """Right after the first render, the subtitle/active summary is not empty."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     init_match = re.search(r"init\(dataOrMeta\)\s*\{(.*?)\n  \},", src, re.DOTALL)
     assert init_match, "ModelZooVirtualCatalog.init body를 찾을 수 없습니다"
     init_body = init_match.group(1)
@@ -966,7 +966,7 @@ def test_catalog_js_populates_active_summary_on_initial_render():
 
 def test_catalog_js_syncs_restored_sort_and_view_controls():
     """Restored sort/view state shows in the visible controls, not only in internal state."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert "function syncCatalogControls" in src
     assert "sortSelect.value = _sortField" in src
     assert "btnCardView" in src and "btnListView" in src
@@ -977,14 +977,14 @@ def test_catalog_js_syncs_restored_sort_and_view_controls():
 
 def test_catalog_js_renders_enriched_card_and_missing_states():
     """Catalog cards/list show generated metadata and empty-value states."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     for token in ("performance", "Benchmark required", "input_resolution", "artifacts", "missing"):
         assert token in src
 
 
 def test_detail_js_renders_hybrid_datasheet_sections():
     """The detail view keeps both the Hybrid Datasheet sections and the existing anchor IDs."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     for token in (
         "mz-key-facts",
         "mz-artifact-table",
@@ -1007,8 +1007,8 @@ def test_detail_js_renders_hybrid_datasheet_sections():
 
 def test_frontend_does_not_directly_link_internal_artifact_urls():
     """The frontend links only to the backend artifact endpoint, never to raw artifact URLs."""
-    detail = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
-    catalog = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    detail = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
+    catalog = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     combined = detail + catalog
     assert "modelzoo-api.devops.dpx.ai" not in combined
     assert "/api/catalog/${" in combined or "/artifacts/" in combined
@@ -1016,7 +1016,7 @@ def test_frontend_does_not_directly_link_internal_artifact_urls():
 
 def test_catalog_list_uses_explicit_missing_accuracy_label():
     """Missing list accuracy/resolution values show an explicit source-missing label, not '-'."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     body = js_function_body(src, "renderListRow")
     assert "let accuracy = '';" in body
     assert "let accuracy = '-'" not in body
@@ -1028,7 +1028,7 @@ def test_catalog_list_uses_explicit_missing_accuracy_label():
 
 def test_detail_legal_source_rows_render_explicit_missing_metadata():
     """The legal/source area always renders the provenance row and an explicit missing state."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(src, "renderLegal")
     for token in (
         "T('Source profile')",
@@ -1043,7 +1043,7 @@ def test_detail_legal_source_rows_render_explicit_missing_metadata():
 
 def test_detail_specification_uses_enriched_resolution_and_explicit_missing_rows():
     """The specification table uses the enriched resolution fallback and explicit missing states."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(src, "renderSpecification")
     assert "['Input Resolution', _inputResolution(model)" in body
     assert "performance.fps ?? spec.fps" in body
@@ -1054,7 +1054,7 @@ def test_detail_specification_uses_enriched_resolution_and_explicit_missing_rows
 
 def test_detail_artifact_table_renders_last_checked_status():
     """The artifact table shows the last checked/sync state."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(src, "renderArtifactTable")
     assert "T('Last metadata sync')" in body
     assert "Metadata pending" in body
@@ -1062,7 +1062,7 @@ def test_detail_artifact_table_renders_last_checked_status():
 
 def test_detail_artifact_table_uses_remote_url_as_source_when_present():
     """With an artifact remote_url, the Source cell must not fall back to Not provided."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     helper = js_function_body(src, "_artifactSourceCell")
     body = js_function_body(src, "renderArtifactTable")
     assert "data.remote_url" in helper
@@ -1078,7 +1078,7 @@ def test_detail_artifact_table_uses_remote_url_as_source_when_present():
 
 def test_detail_accuracy_matrix_shows_suspect_label():
     """detail.js renderAccuracyMatrix shows a warning when source_status is suspect."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(src, "renderAccuracyMatrix")
     assert "source_status" in body
     assert "Suspect value: source verification required" in body
@@ -1086,7 +1086,7 @@ def test_detail_accuracy_matrix_shows_suspect_label():
 
 def test_detail_accuracy_matrix_does_not_render_absent_onnx_accuracy_row():
     """Raw ONNX on the homepage is an artifact link, so it is not a fixed ONNX row in the accuracy matrix."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "detail.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "detail.js")
     body = js_function_body(src, "renderAccuracyMatrix")
     assert "['ONNX', evaluation.onnx]" not in body
     assert ".filter" in body
@@ -1095,7 +1095,7 @@ def test_detail_accuracy_matrix_does_not_render_absent_onnx_accuracy_row():
 
 def test_catalog_best_accuracy_skips_suspect():
     """catalog.js _bestAccuracyValue skips entries whose source_status is suspect."""
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     body = js_function_body(src, "_bestAccuracyValue")
     assert "source_status" in body
     assert "suspect" in body
@@ -1104,12 +1104,12 @@ def test_catalog_best_accuracy_skips_suspect():
 
 
 def test_modelzoo_inference_sends_no_save_output_flag():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     assert "save_output: false" in js
 
 
 def test_modelzoo_inference_clears_all_result_containers_before_run():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     assert "clearInferenceResults" in js
     assert "getElementById('inferenceResult')" in js
     assert "getElementById('inferenceResultUpload')" in js
@@ -1118,7 +1118,7 @@ def test_modelzoo_inference_clears_all_result_containers_before_run():
 
 
 def test_modelzoo_inference_escapes_server_rendered_text():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     body = js_function_body(js, "runInference")
     assert "escapeHtml(String(data.error" in body
     assert "escapeHtml(String(data.fps" in body
@@ -1128,13 +1128,13 @@ def test_modelzoo_inference_escapes_server_rendered_text():
 
 
 def test_modelzoo_sample_image_loader_escapes_error_message():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     body = js_function_body(js, "loadSampleImages")
     assert "escapeHtml(String(e.message" in body
 
 
 def test_modelzoo_sample_selection_clears_upload_result_container():
-    js = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "inference.js")
+    js = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "inference.js")
     body = js_function_body(js, "_selectSampleThumb")
     assert "clearInferenceResults();" in body
     assert "inferenceResultUpload" not in body
@@ -1146,7 +1146,7 @@ def test_catalog_js_card_height_uses_measurement_not_only_fixed_constant():
     A fixed CARD_ESTIMATED_HEIGHT=300 causes scroll jumps when card heights differ.
     catalog.js must have _measuredCardHeight or a dynamic measuring helper.
     """
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     assert '_measuredCardHeight' in src, (
         "catalog.js must define _measuredCardHeight for dynamic card height measurement "
         "instead of relying solely on fixed CARD_ESTIMATED_HEIGHT=300"
@@ -1157,7 +1157,7 @@ def test_js_class_name_reads_display_class_name():
     """detail.js reads model.display?.class_name first."""
     import os
     detail_js = open(os.path.join(
-        os.path.dirname(__file__), '..', 'dx_modelzoo', 'static', 'js', 'detail.js'
+        os.path.dirname(__file__), '..', 'dxmodelzoo', 'static', 'js', 'detail.js'
     )).read()
     assert 'display?.class_name' in detail_js, (
         "detail.js should read model.display?.class_name before model.class_name"
@@ -1170,7 +1170,7 @@ def test_catalog_js_resize_invalidates_measured_card_height():
     Card height changes with the window size, so on resize the measurement is reset
     to null and taken again.
     """
-    src = read_text(ROOT / "dx_modelzoo" / "static" / "js" / "catalog.js")
+    src = read_text(ROOT / "dxmodelzoo" / "static" / "js" / "catalog.js")
     # The resize handler must reset _measuredCardHeight to null
     assert re.search(
         r'resize.*_measuredCardHeight\s*=\s*null|_measuredCardHeight\s*=\s*null.*resize',

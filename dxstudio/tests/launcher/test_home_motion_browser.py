@@ -54,8 +54,8 @@ def _open(browser, port, *, still=False, hw=None, width=1440, height=900, fx="fu
                               reduced_motion="reduce" if still else "no-preference")
     ctx.add_init_script(_SEEN + (f"try{{localStorage.setItem('dx-fx','{fx}');}}catch(e){{}}" if fx else ""))
     page = ctx.new_page()
-    page.route("**/dx_monitor/api/hw_stream", lambda route, *_: route.abort())
-    page.route("**/dx_monitor/api/hw_status", lambda route, *_: route.fulfill(
+    page.route("**/dxmonitor/api/hw_stream", lambda route, *_: route.abort())
+    page.route("**/dxmonitor/api/hw_status", lambda route, *_: route.fulfill(
         status=200, content_type="application/json", body=json.dumps(hw or _hw([10.0, 55.0, 90.0]))))
     page.route("**/zoo/api/catalog", lambda route, *_: route.fulfill(
         status=200, content_type="application/json", body=json.dumps(CATALOG)))

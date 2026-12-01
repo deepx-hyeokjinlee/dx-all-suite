@@ -42,8 +42,8 @@ class TestTheModuleExists:
         assert "translateServerError" in src()
 
     def test_it_is_shared_not_per_module(self):
-        """Not only dx_compiler shows server errors — it lives in shared/ so other modules
-        (dx_agent_dev, dx_benchmark, launcher, shared) use it too."""
+        """Not only dxcompiler shows server errors — it lives in shared/ so other modules
+        (dxagent, dxbenchmark, launcher, shared) use it too."""
         assert SRC.parent.name == "static" and SRC.parent.parent.name == "shared"
 
 
@@ -112,8 +112,8 @@ class TestItIsWiredIntoThePagesThatShowServerErrors:
         import re as _re
 
         bad = []
-        for rel in ("dx_compiler/static/js/config_wizard.js",
-                    "dx_compiler/static/js/viewer_panel.js"):
+        for rel in ("dxcompiler/static/js/config_wizard.js",
+                    "dxcompiler/static/js/viewer_panel.js"):
             for i, line in enumerate((ROOT / rel).read_text(encoding="utf-8").splitlines(), 1):
                 if not _re.search(r"(alert\(|textContent\s*=).*data\.error", line):
                     continue
@@ -124,7 +124,7 @@ class TestItIsWiredIntoThePagesThatShowServerErrors:
     def test_the_compile_progress_box_translates_and_escapes_the_job_error(self):
         """A failed compile / re-quantization job error must be translated and escaped: raw, it
         shows English on a localized page, and markup in a dxcom message would be parsed as HTML."""
-        html = (ROOT / "dx_compiler" / "templates" / "index.html").read_text(encoding="utf-8")
+        html = (ROOT / "dxcompiler" / "templates" / "index.html").read_text(encoding="utf-8")
         assert "(data.error || 'Unknown error')" not in html
         assert html.count("insertAdjacentHTML('beforeend', _compileJobError(data))") == 2
         helper = html[html.index("function _compileJobError"):]
@@ -147,11 +147,11 @@ class TestThePatternsActuallyMatchWhatTheServerSends:
     """
 
     SAMPLES = [
-        # DX Stream runtime contract
+        # dxstream runtime contract
         "Runtime contract failed: profile.context",
         "Studio runtime profile is not active and validated.",
         "Run the DX-Runtime Dependencies step in Setup, then try again.",
-        "Run the DX-Runtime Dependencies step in DX Stream Setup, then try again.",
+        "Run the DX-Runtime Dependencies step in dxstream Setup, then try again.",
         # shared/runtime_context.py — the observed half of a profile.context refusal (SR-843)
         "Active runtime profile has no complete inference Python.",
         "Active runtime Python executable is missing: /opt/venv/bin/python3",
@@ -169,7 +169,7 @@ class TestThePatternsActuallyMatchWhatTheServerSends:
         "Invalid preprocessings: expected an array of operations, got dict",
         "Invalid preprocessings[0].normalize.std: contains 0 — normalization divides by std",
         "Invalid preprocessings[0].resize.width: -640 — must be a positive number",
-        # dx_compiler/core/validation.py arithmetic transforms (SR-758)
+        # dxcompiler/core/validation.py arithmetic transforms (SR-758)
         "Invalid preprocessings[0].div.x: 'not-a-number' — expected a finite number "
         "or a non-empty list of finite numbers",
         "Invalid preprocessings[1].mul.x: [] — expected a finite number "

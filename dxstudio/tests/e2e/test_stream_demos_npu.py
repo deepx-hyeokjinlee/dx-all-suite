@@ -1,8 +1,8 @@
-"""Real-NPU tier for DX Stream: every demo starts, frames flow, a frame decodes, it stops.
+"""Real-NPU tier for dxstream: every demo starts, frames flow, a frame decodes, it stops.
 
 The unit and browser suites drive the Stream page against fakes, so none of them can
 tell that a demo which "started" never produced a frame. This tier starts the real
-``dx_stream/server.py`` on an ephemeral port and drives the same HTTP calls the Demo
+``dxstream/server.py`` on an ephemeral port and drives the same HTTP calls the Demo
 Launcher makes.
 
 Opt in on a board with a DX-M1: ``DX_E2E_STREAM_NPU=1 pytest tests/e2e -m e2e_npu``
@@ -56,19 +56,19 @@ def stream_server():
             pytest.fail(f"DX_E2E_NPU_STRICT=1 but the Stream NPU tier cannot run: {reason}")
         pytest.skip(reason)
     tmp = Path(tempfile.mkdtemp(prefix="dx-e2e-stream-"))
-    port_file = tmp / "dx_stream.port"
+    port_file = tmp / "dxstream.port"
     env = {k: v for k, v in os.environ.items() if k not in ("DX_APP_ROOT", "DX_STUDIO_OUTPUTS")}
     env["DX_PORT_FILE"] = str(port_file)
     env["PYTHONPATH"] = str(ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")  # as the launcher does
     log = open(tmp / "server.log", "wb")
-    proc = subprocess.Popen([sys.executable, str(ROOT / "dx_stream/server.py"), "--port", "0", "--no-browser"],
+    proc = subprocess.Popen([sys.executable, str(ROOT / "dxstream/server.py"), "--port", "0", "--no-browser"],
                             cwd=str(ROOT), env=env, stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True)
     try:
         deadline = time.time() + START_TIMEOUT_S
         while not (port_file.exists() and port_file.read_text().strip()):
             assert proc.poll() is None, (tmp / "server.log").read_text(errors="replace")[-2000:]
-            assert time.time() < deadline, "dx_stream server never reported its port"
+            assert time.time() < deadline, "dxstream server never reported its port"
             time.sleep(0.2)
         yield f"http://127.0.0.1:{int(port_file.read_text().strip())}"
     finally:
@@ -90,7 +90,7 @@ def _selected(demos: list[dict]) -> list[dict]:
 @pytest.mark.e2e_npu
 @pytest.mark.requires_dx_runtime
 def test_every_stream_demo_produces_frames_on_the_npu(stream_server):
-    from dx_stream.core import demos as demo_defs
+    from dxstream.core import demos as demo_defs
 
     status, raw = _call(stream_server, "/api/demos")
     assert status == 200, raw[:300]

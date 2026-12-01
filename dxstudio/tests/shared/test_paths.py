@@ -21,8 +21,8 @@ def test_is_safe_path(tmp_path):
 
 def test_outputs_dir(tmp_path, monkeypatch):
     import shared.paths as p
-    d = p.outputs_dir("dx_app")
-    assert d == p.STUDIO_ROOT / "outputs" / "dx_app" and d.is_dir()
+    d = p.outputs_dir("dxapp")
+    assert d == p.STUDIO_ROOT / "outputs" / "dxapp" and d.is_dir()
     assert p.outputs_dir() == p.STUDIO_ROOT / "outputs"
 
 def test_var_dir():

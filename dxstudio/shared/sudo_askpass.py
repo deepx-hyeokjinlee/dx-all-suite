@@ -4,8 +4,8 @@ Lets a studio module run an installer/build script that makes internal ``sudo`` 
 feeding the password the user typed into a web dialog — without a TTY. It works by
 prepending a temp dir to ``PATH`` that holds a ``sudo`` wrapper (``sudo -A "$@"``) plus a
 ``SUDO_ASKPASS`` script that echoes the password, so **every** ``sudo`` inside the script
-authenticates non-interactively. Originally in ``dx_stream.core.setup``; promoted here so
-``dx_compiler`` (SDK install) can reuse the exact same, proven mechanism.
+authenticates non-interactively. Originally in ``dxstream.core.setup``; promoted here so
+``dxcompiler`` (SDK install) can reuse the exact same, proven mechanism.
 """
 from __future__ import annotations
 

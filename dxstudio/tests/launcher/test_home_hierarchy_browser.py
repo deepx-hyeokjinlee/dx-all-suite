@@ -114,7 +114,7 @@ def _device_colour(browser, hw):
             route.fulfill(status=200, content_type="application/json",
                           body=json.dumps(hw))
 
-        page.route("**/dx_monitor/api/hw_status", handler)
+        page.route("**/dxmonitor/api/hw_status", handler)
         page.goto(f"http://127.0.0.1:{port}/", wait_until="load", timeout=60000)
         page.wait_for_timeout(3500)
         page.evaluate(_QUIET)
@@ -217,7 +217,7 @@ def test_the_fold_summary_says_what_is_selected(home):
 
 def test_the_grid_is_nine_modules_in_three_rows_and_two_books(home):
     """The stage has no group labels: tools are cells and a cell's position is its order. The modules fill a 3×3
-    block — App · Stream · Model Zoo / Compiler · Benchmark · EdgeGuide / Monitor · Agent Dev · Cloud, so Cloud
+    block — App · Stream · dxmodelzoo / Compiler · Benchmark · dxedgeguide / Monitor · dxagent · Cloud, so Cloud
     closes it as Alt+9 — and SDK Library and About DEEPX share the last column (SR-679).
     The tutorial targets #studioGrid and .orbital-card, so both stay.
     """
@@ -226,7 +226,7 @@ def test_the_grid_is_nine_modules_in_three_rows_and_two_books(home):
         "() => [...document.querySelectorAll('#studioGrid > *')].map(e =>"
         " e.dataset.app || (e.classList.contains('sdk-card') ? 'sdk' : 'about'))")
     assert tiles == ["app", "stream", "zoo", "compiler", "benchmark", "planner",
-                     "dx_monitor", "agent", "edge", "sdk", "about"], tiles
+                     "dxmonitor", "agent", "edge", "sdk", "about"], tiles
     cells = home.evaluate(
         "() => [...document.querySelectorAll('#studioGrid > *')].map(e => {"
         " const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })")
@@ -261,7 +261,7 @@ def test_device_facts_show_live_values_when_a_device_is_there(browser):
     page = ctx.new_page()
     hw = {"available": True, "count": 1,
           "npus": [{"id": 0, "cores": 3, "temperatures": [41.0, 39.0, 40.0]}]}
-    page.route("**/dx_monitor/api/hw_status",
+    page.route("**/dxmonitor/api/hw_status",
                lambda route, *_: route.fulfill(
                    status=200, content_type="application/json", body=json.dumps(hw)))
     try:

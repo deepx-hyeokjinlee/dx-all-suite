@@ -252,19 +252,19 @@ def test_the_plan_is_shown_before_the_agent_runs():
 
 
 def test_the_catalogue_size_lands_on_the_card_that_opens_it():
-    """A five-across model row on the front door was a second Model Zoo.
+    """A five-across model row on the front door was a second dxmodelzoo.
 
     348 models belong in the module built to browse them; what the front door
     owes you is the number, on the card that goes there — and only when the zoo
     is actually up to be counted.
     """
     js = (ROOT / "launcher" / "static" / "home-sections.js").read_text(encoding="utf-8")
-    assert "/zoo/api/catalog" in js, "the count must come from the zoo, not a constant"
+    assert "/dxmodelzoo/api/catalog" in js, "the count must come from the zoo, not a constant"
     # The card selector is built from the app keys in MODULE_FACTS (six modules share
     # the code). What must hold is that zoo is in that table and the drawing code
     # finds cards by data-app.
     assert "orbital-card[data-app=" in js, "the count has to land on a module card"
-    assert "'zoo'" in js, "the Model Zoo must still be one of the counted modules"
+    assert "'zoo'" in js, "the dxmodelzoo must still be one of the counted modules"
     html = index()
     assert 'id="homeModelRow"' not in html, "the duplicate model row is back"
 

@@ -3,7 +3,7 @@ project where nothing of the suite can be seen, and compare it with Studio's own
 
     .venv/bin/python -m scripts.check_graph_export [--npu] [--keep] [--work DIR]
 
-  1. export   dx_app.core.graph_export.export() of CHECK_GRAPH (zone intrusion with a User logic block between the
+  1. export   dxapp.core.graph_export.export() of CHECK_GRAPH (zone intrusion with a User logic block between the
               person filter and the zone), into DIR/outputs instead of the Studio's outputs folder
   2. unzip    the zip into DIR/unzipped; DIR must lie outside the suite (default /dev/shm/gc-export-check) and no text
               file of the project may name the suite's path
@@ -12,8 +12,8 @@ project where nothing of the suite can be seen, and compare it with Studio's own
   4. compare  (--npu) run.sh, then Studio's own run of CHECK_GRAPH (graph_run, the async executor, as run.sh uses):
               the same events, and result images within a mean difference of 0.5 per channel
 Prints "PASS <step>" per step and "RESULT: PASS" (exit 0); on a failure "FAIL <step>: <why>" and "RESULT: FAIL" (exit
-1). "RESULT: SKIP <why>" (exit 0) when the dx_app build cannot export or yolov8-n_640x640.dxnn is not downloaded.
-DIR is removed at the end unless --keep. Contract: tests/dx_app/test_graph_export_outside.py
+1). "RESULT: SKIP <why>" (exit 0) when the dxapp build cannot export or yolov8-n_640x640.dxnn is not downloaded.
+DIR is removed at the end unless --keep. Contract: tests/dxapp/test_graph_export_outside.py
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from dx_app.core import config, graph_cli, graph_export, graph_run
+from dxapp.core import config, graph_cli, graph_export, graph_run
 from shared.paths import SUITE_ROOT
 
 NAME = "check-user-zone"
@@ -156,7 +156,7 @@ def compare_step(project: Path) -> None:
                        timeout=600)
     if r.returncode != 0:
         raise Failed("run.sh: " + (r.stdout + r.stderr)[-2000:])
-    # run.sh with no options runs the async executor (dx_app's cli::ProjectArgs), so Studio's run does too.
+    # run.sh with no options runs the async executor (dxapp's cli::ProjectArgs), so Studio's run does too.
     started, code = graph_run.start(CHECK_GRAPH, variant="async")
     if code != 200:
         raise Failed(f"Studio's run did not start: {started.get('error')}")
@@ -191,7 +191,7 @@ def main(argv=None) -> int:
         print(f"FAIL setup: --work {work} exists and is not a folder this check made\nRESULT: FAIL")
         return 1
     if not graph_export.available():
-        print("RESULT: SKIP this dx_app build has no scripts/export_graph_project.py")
+        print("RESULT: SKIP this dxapp build has no scripts/export_graph_project.py")
         return 0
     model = graph_cli.models_dir() / "yolov8-n_640x640.dxnn"
     if not model.is_file() or model.stat().st_size == 0:

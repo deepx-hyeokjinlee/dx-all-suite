@@ -252,7 +252,7 @@
   /* #5 Send — a light drops from the input box onto the routed module icon, which lights up;
      several in order when there are several. Once render() opens the answer the stage becomes the
      Dock, so measure on the frame after that layout settles. */
-  var TILE_OF = { monitor: 'dx_monitor' };
+  var TILE_OF = { monitor: 'dxmonitor' };
 
   function routedLight() {
     document.addEventListener('dx-home-routed', function (e) {

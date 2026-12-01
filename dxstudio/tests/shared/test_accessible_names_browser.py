@@ -1,7 +1,7 @@
 """Every control a user can reach has a name a screen reader can read.
 
 axe-core (WCAG 2 A/AA) on the live Studio can find unnamed form controls, among them every model checkbox in the
-Benchmark list and the Model Zoo cart, the A/B Compare selects and the Agent Dev settings, as well as an icon-only
+Benchmark list and the dxmodelzoo cart, the A/B Compare selects and the dxagent settings, as well as an icon-only
 close button, a page-tab row marked role=tablist that holds no tabs, Run Demo cards that are buttons with buttons
 inside, and aria-selected on plain buttons. This test does not vendor axe. It applies the same rules to every page of
 every module.
@@ -15,8 +15,8 @@ pytest.importorskip("playwright.sync_api")
 from tests.browser_support import resolve_chromium_executable  # noqa: E402
 from tests.server_helpers import start_module_server  # noqa: E402
 
-MODULES = ["dx_app", "dx_stream", "dx_modelzoo", "dx_compiler", "dx_planner", "dx_benchmark", "dx_monitor",
-           "dx_agent_dev"]
+MODULES = ["dxapp", "dxstream", "dxmodelzoo", "dxcompiler", "dxedgeguide", "dxbenchmark", "dxmonitor",
+           "dxagent"]
 
 # The accessible name, simplified from accname: aria-labelledby, aria-label, <label for>, a wrapping <label>, title,
 # placeholder (inputs), then the button's own text or image alt.
@@ -101,7 +101,7 @@ def test_every_page_names_its_controls(browser, module):
 def test_chat_settings_name_every_control(browser, kind):
     """The chat settings are hidden until opened, so the page sweep above never saw them."""
     import json
-    srv, port = start_module_server("dx_planner")
+    srv, port = start_module_server("dxedgeguide")
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     ctx.add_init_script("try{localStorage.setItem('dx-tutorial-mode','off');localStorage.setItem('dx-lang','en')}catch(e){}")
     status = {"configured": False,

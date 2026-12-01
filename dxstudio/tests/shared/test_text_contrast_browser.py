@@ -66,7 +66,7 @@ def browser():
         br.close()
 
 
-@pytest.fixture(scope="module", params=["dx_app", "dx_stream", "dx_compiler", "dx_benchmark", "dx_monitor"])
+@pytest.fixture(scope="module", params=["dxapp", "dxstream", "dxcompiler", "dxbenchmark", "dxmonitor"])
 def module_server(request):
     srv, port = start_module_server(request.param)
     yield request.param, port
@@ -101,7 +101,7 @@ def test_affected_text_meets_aa(browser, module_server, theme, os_theme):
           fixture.innerHTML = '<span class="badge b-cat">Category</span>' +
             '<span class="badge b-blue">Async</span><span class="badge b-red">Messaging</span>' +
             '<span class="txt-dim">Muted text</span><span class="badge b-ok">Installed</span>';
-          if (module === 'dx_app') {
+          if (module === 'dxapp') {
             fixture.innerHTML += '<button class="chip active">All</button>' +
               '<a class="txt-link">dxnn</a><button class="m-action-btn m-action-detail">Detail</button>' +
               '<button class="m-action-btn m-action-dl">Download</button>' +
@@ -112,19 +112,19 @@ def test_affected_text_meets_aa(browser, module_server, theme, os_theme):
               '<span class="ab-slot-badge">A</span>' +
               '<button class="out-filter-chip active">All <span class="chip-count">3</span></button>' +
               '<div class="ref-cat-title">Getting started</div>';
-          } else if (module === 'dx_stream') {
+          } else if (module === 'dxstream') {
             fixture.innerHTML += '<button class="chip active">All</button>' +
               '<div class="element-card-props">11 properties</div>' +
               '<div class="card-grid"><div class="card"><span class="card-badge">Custom</span></div></div>' +
               '<div class="playback-mode-bar"><button class="btn btn-ghost btn-sm active"><span>Local (WebRTC)</span></button></div>';
-          } else if (module === 'dx_compiler') {
+          } else if (module === 'dxcompiler') {
             fixture.innerHTML += '<div class="resume-card"><span class="rc-badge">Re-quantize</span></div>' +
               '<div class="viewer-tabs"><button class="viewer-tab active">Input</button></div>' +
               '<div class="viewer-empty" style="position:static"><span>Load a model to visualize</span></div>';
-          } else if (module === 'dx_benchmark') {
+          } else if (module === 'dxbenchmark') {
             fixture.innerHTML += '<table><thead><tr><th>Benchmark</th></tr></thead></table>' +
               '<p class="eyebrow"><span>DX-M1</span></p><button class="dashboard-tab active">E2E FPS Overview</button>';
-          } else if (module === 'dx_monitor') {
+          } else if (module === 'dxmonitor') {
             fixture.innerHTML += '<div class="btn-group"><button class="active"><span>Realtime</span></button></div>';
           }
           document.body.appendChild(fixture);
@@ -132,14 +132,14 @@ def test_affected_text_meets_aa(browser, module_server, theme, os_theme):
         _assert_aa(page, "#contrast-fixture span, #contrast-fixture button, #contrast-fixture a,"
                    " #contrast-fixture th, #contrast-fixture .element-card-props, #contrast-fixture .ref-cat-title",
                    (module, theme, os_theme))
-        if module == "dx_app":
+        if module == "dxapp":
             page.evaluate("nav('graph')")
-            # Without dx_app's sample graphs the Templates and Examples groups are empty and not shown.
+            # Without dxapp's sample graphs the Templates and Examples groups are empty and not shown.
             page.wait_for_selector("#gc-palette-list .gc-group:not(.is-empty) .gc-group-head")
             _assert_aa(page, "#gc-toolbar .btn-ghost, #gc-toolbar .btn-neutral,"
                        " #gc-palette-list .gc-group:not(.is-empty) .gc-group-title,"
                        " [data-group='sources'] .gc-item-sub, .dxg-toolbar .dxg-zoom", (module, theme, os_theme))
-        elif module == "dx_stream":
+        elif module == "dxstream":
             page.evaluate("DXStream.nav('pipeline')")
             page.wait_for_selector("#palette-list .palette-group-title")
             _assert_aa(page, "#palette-list .palette-group-title > span:not(.palette-cat-icon)",
@@ -152,7 +152,7 @@ def test_affected_text_meets_aa(browser, module_server, theme, os_theme):
 def test_chat_status_line_and_settings_meet_aa(browser, theme, os_theme):
     """Chat settings: the status line, its Change link and the three choice cards."""
     import json
-    srv, port = start_module_server("dx_planner")
+    srv, port = start_module_server("dxedgeguide")
     ctx = browser.new_context(color_scheme=os_theme, viewport={"width": 1440, "height": 900})
     ctx.add_init_script("localStorage.setItem('dx-tutorial-mode','off');"
                         f"localStorage.setItem('dx-theme','{theme}');")

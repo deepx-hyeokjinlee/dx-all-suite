@@ -32,12 +32,12 @@ LANGS = ("ko", "ja", "zh-CN", "zh-TW", "en", "es")
 
 # module → (markup glob, dictionary file). The launcher dictionary is inline in its HTML.
 MODULES = {
-    "dx_app": ("dx_app", "dx_app/static/js/i18n.js"),
-    "dx_stream": ("dx_stream", "dx_stream/static/js/stream-i18n.js"),
-    "dx_compiler": ("dx_compiler", "dx_compiler/static/js/compiler-i18n.js"),
-    "dx_planner": ("dx_planner", "dx_planner/static/js/i18n.js"),
-    "dx_monitor": ("dx_monitor", "dx_monitor/static/js/i18n.js"),
-    "dx_agent_dev": ("dx_agent_dev", "dx_agent_dev/static/js/i18n.js"),
+    "dxapp": ("dxapp", "dxapp/static/js/i18n.js"),
+    "dxstream": ("dxstream", "dxstream/static/js/stream-i18n.js"),
+    "dxcompiler": ("dxcompiler", "dxcompiler/static/js/compiler-i18n.js"),
+    "dxedgeguide": ("dxedgeguide", "dxedgeguide/static/js/i18n.js"),
+    "dxmonitor": ("dxmonitor", "dxmonitor/static/js/i18n.js"),
+    "dxagent": ("dxagent", "dxagent/static/js/i18n.js"),
     "launcher": ("launcher", "launcher/static/index.html"),
 }
 
@@ -184,7 +184,7 @@ def _load_dict(rel: str) -> dict:
 def _render_entry(key: str, tr: dict[str, str]) -> str:
     """Render in the multi-line form the dictionary already uses.
 
-    A one-line entry is unreadable to the contract tests: dx_compiler's
+    A one-line entry is unreadable to the contract tests: dxcompiler's
     dict_entry() reads the body from the line after `'key': {` up to `\n  },`.
     """
     lines = [f"  {_js_str(key)}: {{"]

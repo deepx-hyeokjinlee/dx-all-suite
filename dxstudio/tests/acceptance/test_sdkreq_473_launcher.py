@@ -84,7 +84,7 @@ def test_top_nav_escape_and_alt_digit_shortcuts_move_between_modules(pages):
     page = pages.new("/")
     wait_home(page)
     registry = _registry(page)
-    order = ["app", "stream", "zoo", "compiler", "planner", "benchmark", "dx_monitor", "agent", "edge"]
+    order = ["app", "stream", "zoo", "compiler", "planner", "benchmark", "dxmonitor", "agent", "edge"]
     assert set(order) <= set(registry), registry
     # Alt+1 … Alt+9, pressed with focus in the launcher
     for digit, key in enumerate(order, start=1):
@@ -124,8 +124,8 @@ def test_a_module_that_is_down_is_dimmed_on_home(pages):
 
 
 @pytest.mark.parametrize("path,check", [
-    ("/zoo", "DXLauncher.currentApp === 'zoo'"),
-    ("/app", "DXLauncher.currentApp === 'app'"),
+    ("/dxmodelzoo", "DXLauncher.currentApp === 'zoo'"),
+    ("/dxapp", "DXLauncher.currentApp === 'app'"),
     ("/about", "document.querySelector('#about-view.visible') !== null"),
     # the "not found" view opens the same viewer, so an entry that left the library must not pass
     ("/sdk-library?doc=README.md",

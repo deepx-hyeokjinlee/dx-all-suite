@@ -185,7 +185,7 @@ class TestNoAuthLocalMode:
         with mock.patch.object(lmod, "_proxy") as mock_proxy:
             resp = _get(
                 live_server["base"],
-                "/app/some/deep/link",
+                "/dxapp/some/deep/link",
                 headers={"Accept": "text/html", "Sec-Fetch-Dest": "document"},
             )
             html = resp.read().decode()

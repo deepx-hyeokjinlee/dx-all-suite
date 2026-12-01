@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sweep video inference across all dx_app model × lang × variant combos (real dx-runtime)."""
+"""Sweep video inference across all dxapp model × lang × variant combos (real dx-runtime)."""
 
 from __future__ import annotations
 
@@ -15,9 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-from dx_app.core.models import get_models  # noqa: E402
-from dx_app.core.config import CAT_VIDEO, DX_APP_ROOT, BUILD_DIR, PY_DIR  # noqa: E402
-from dx_app.core.inference import run_inference  # noqa: E402
+from dxapp.core.models import get_models  # noqa: E402
+from dxapp.core.config import CAT_VIDEO, DX_APP_ROOT, BUILD_DIR, PY_DIR  # noqa: E402
+from dxapp.core.inference import run_inference  # noqa: E402
 
 IMAGE_ONLY = frozenset({"embedding", "reid", "attribute_recognition"})
 CRASH_EXITS = frozenset({-6, -11, -8, 134, 139})

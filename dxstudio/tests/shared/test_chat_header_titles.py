@@ -9,15 +9,15 @@ LANGS = ("en", "ja", "ko", "es", "zh-CN", "zh-TW")
 
 REQUIRED_APPS = (
     "launcher",
-    "dx_app",
-    "dx_stream",
-    "dx_compiler",
-    "dx_planner",
-    "dx_benchmark",
-    "dx_monitor",
-    "dx_modelzoo",
-    "dx_agent_dev",
-    "dx_edge",
+    "dxapp",
+    "dxstream",
+    "dxcompiler",
+    "dxedgeguide",
+    "dxbenchmark",
+    "dxmonitor",
+    "dxmodelzoo",
+    "dxagent",
+    "dxcloud",
     "sdk_library",
 )
 

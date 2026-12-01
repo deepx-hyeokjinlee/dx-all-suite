@@ -25,7 +25,7 @@ NONE = {"configured": False, "agents": [dict(a, installed=False) for a in AGENTS
 
 @pytest.fixture(scope="module")
 def port():
-    srv, port = start_module_server("dx_planner")
+    srv, port = start_module_server("dxedgeguide")
     yield port
     srv.shutdown()
 

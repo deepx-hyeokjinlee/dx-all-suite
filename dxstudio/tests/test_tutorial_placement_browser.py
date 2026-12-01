@@ -16,7 +16,7 @@ from tests.server_helpers import start_module_server  # noqa: E402
 
 @pytest.fixture(scope="module")
 def server():
-    srv, port = start_module_server("dx_modelzoo")
+    srv, port = start_module_server("dxmodelzoo")
     yield port
     srv.shutdown()
 

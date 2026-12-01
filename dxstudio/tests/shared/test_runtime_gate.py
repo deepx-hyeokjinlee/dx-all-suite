@@ -23,8 +23,8 @@ def test_validate_module_contracts_returns_only_relevant_checks(monkeypatch):
 
     monkeypatch.setattr(rv, "validate_base_runtime",
                         lambda **_: ContractResult(tuple(_check(c, True) for c in _ALL)))
-    stream = {c.check_id for c in rv.validate_module_contracts("dx_stream").checks}
-    app = {c.check_id for c in rv.validate_module_contracts("dx_app").checks}
+    stream = {c.check_id for c in rv.validate_module_contracts("dxstream").checks}
+    app = {c.check_id for c in rv.validate_module_contracts("dxapp").checks}
     assert stream == {"gst.plugin", "gst.dxinfer", "gst.postprocess_directory"}
     assert app == {"app.python"}
 
@@ -35,24 +35,24 @@ def test_active_profile_allows_without_live_check(tmp_path, monkeypatch):
     monkeypatch.setattr(rv, "validate_module_contracts",
                         lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("should not run")))
     store = _store(tmp_path, RuntimePhase.ACTIVE, "2.4.0")
-    assert module_start_policy("dx_stream", store).allowed is True
+    assert module_start_policy("dxstream", store).allowed is True
 
 
 def test_degraded_allows_module_whose_own_contracts_pass(tmp_path, monkeypatch):
-    # Runtime not globally active, but dx_stream's own contracts pass while dx_app's fail:
-    # dx_stream is allowed, dx_app is blocked — one broken half doesn't gate the other.
+    # Runtime not globally active, but dxstream's own contracts pass while dxapp's fail:
+    # dxstream is allowed, dxapp is blocked — one broken half doesn't gate the other.
     import shared.runtime_validation as rv
 
     def fake(module, **_):
-        ok = module != "dx_app"  # app.python broken, stream fine
-        ids = {"dx_stream": ("gst.plugin", "gst.dxinfer", "gst.postprocess_directory"),
-               "dx_app": ("app.python",)}[module]
+        ok = module != "dxapp"  # app.python broken, stream fine
+        ids = {"dxstream": ("gst.plugin", "gst.dxinfer", "gst.postprocess_directory"),
+               "dxapp": ("app.python",)}[module]
         return ContractResult(tuple(_check(c, ok) for c in ids))
 
     monkeypatch.setattr(rv, "validate_module_contracts", fake)
     store = _store(tmp_path, RuntimePhase.FAILED, None)
-    assert module_start_policy("dx_stream", store).allowed is True
-    blocked = module_start_policy("dx_app", store)
+    assert module_start_policy("dxstream", store).allowed is True
+    blocked = module_start_policy("dxapp", store)
     assert blocked.allowed is False
     assert blocked.reason.check_id == "profile.active"
 
@@ -62,12 +62,12 @@ def test_degraded_blocks_when_module_contracts_fail(tmp_path, monkeypatch):
     monkeypatch.setattr(rv, "validate_module_contracts",
                         lambda module, **_: ContractResult((_check("gst.plugin", False),)))
     store = _store(tmp_path, RuntimePhase.FAILED, None)
-    assert module_start_policy("dx_stream", store).allowed is False
+    assert module_start_policy("dxstream", store).allowed is False
 
 
 def test_non_inference_module_always_allowed(tmp_path):
     store = _store(tmp_path, RuntimePhase.FAILED, None)
-    assert module_start_policy("dx_modelzoo", store).allowed is True
+    assert module_start_policy("dxmodelzoo", store).allowed is True
 
 
 def test_a_degraded_allow_says_so(tmp_path, monkeypatch):
@@ -75,13 +75,13 @@ def test_a_degraded_allow_says_so(tmp_path, monkeypatch):
     monkeypatch.setattr(rv, "validate_module_contracts",
                         lambda module, **_: ContractResult((_check("gst.plugin", True),)))
     store = _store(tmp_path, RuntimePhase.DISCOVERED, None)
-    policy = module_start_policy("dx_stream", store)
+    policy = module_start_policy("dxstream", store)
     assert policy.allowed is True and policy.degraded is True
-    assert module_start_policy("dx_stream", _store(tmp_path, RuntimePhase.ACTIVE, "2.4.1")).degraded is False
+    assert module_start_policy("dxstream", _store(tmp_path, RuntimePhase.ACTIVE, "2.4.1")).degraded is False
 
 
 def test_the_launch_context_follows_the_policy_not_only_the_journal(tmp_path, monkeypatch):
-    """When the gate allows dx_stream as degraded, the launch context must allow it too; a context that accepts
+    """When the gate allows dxstream as degraded, the launch context must allow it too; a context that accepts
     only ACTIVE would block every Stream run with 424 'profile.context'."""
     import shared.runtime_validation as rv
     from shared.runtime_context import RuntimeContextError, resolve_launch_context
@@ -93,11 +93,11 @@ def test_the_launch_context_follows_the_policy_not_only_the_journal(tmp_path, mo
     lib = tmp_path / "lib"
     lib.mkdir()
     store = _store(tmp_path, RuntimePhase.DISCOVERED, None)
-    ctx = resolve_launch_context("dx_stream", state_store=store, python_executable=interpreter, library_dirs=(lib,))
+    ctx = resolve_launch_context("dxstream", state_store=store, python_executable=interpreter, library_dirs=(lib,))
     assert ctx.python_executable == interpreter and ctx.version == "unvalidated"
 
     monkeypatch.setattr(rv, "validate_module_contracts",
                         lambda module, **_: ContractResult((_check("gst.plugin", False),)))
     import pytest
     with pytest.raises(RuntimeContextError):
-        resolve_launch_context("dx_stream", state_store=store, python_executable=interpreter, library_dirs=(lib,))
+        resolve_launch_context("dxstream", state_store=store, python_executable=interpreter, library_dirs=(lib,))

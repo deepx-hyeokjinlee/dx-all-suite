@@ -1,4 +1,4 @@
-"""The two names of a task key (dx_app per-model layout)."""
+"""The two names of a task key (dxapp per-model layout)."""
 from __future__ import annotations
 
 from shared import tasks
@@ -21,6 +21,6 @@ def test_a_table_answers_to_both_names():
 
 
 def test_every_task_key_has_a_row_in_the_model_zoo_table():
-    from dx_modelzoo.core.config import CATEGORIES
+    from dxmodelzoo.core.config import CATEGORIES
     for key in list(tasks.LEGACY_TO_TASK) + list(tasks.LEGACY_TO_TASK.values()) + list(tasks.NEW_TASKS):
         assert key in CATEGORIES, key

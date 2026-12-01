@@ -124,9 +124,9 @@ def test_cli_strict_fail_on_integrity_issues(tmp_path):
     """--fail-on-integrity-issues exits 2 when placeholder drift is detected."""
     project_root = Path(__file__).resolve().parents[2]
     repo = tmp_path / "repo"
-    (repo / "dx_app/static/js").mkdir(parents=True)
+    (repo / "dxapp/static/js").mkdir(parents=True)
     # en has {0} but es translation omits it → placeholder mismatch
-    (repo / "dx_app/static/js/i18n.js").write_text(
+    (repo / "dxapp/static/js/i18n.js").write_text(
         '"model_label": { "en": "Model {0}", "es": "Modelo" }',
         encoding="utf-8",
     )

@@ -43,8 +43,8 @@ def test_launcher_state_registers_exact_nine_release_modules():
     assert app_paths.count(":") == 9
 
     html = read("launcher/static/index.html")
-    for name in ("App", "Stream", "Model Zoo", "Compiler",
-                 "EdgeGuide", "Benchmark", "Monitor", "Agent Dev", "Cloud"):
+    for name in ("dxapp", "dxstream", "dxmodelzoo", "dxcompiler",
+                 "dxedgeguide", "dxbenchmark", "dxmonitor", "dxagent", "dxcloud"):
         assert ">" + name + "<" in html, f"{name} is missing from the home's list"
     assert "DX Sandbox" not in html
 
@@ -59,7 +59,7 @@ def test_launcher_navigation_shortcuts_are_compact_nine_modules():
         "4": "compiler",
         "5": "planner",
         "6": "benchmark",
-        "7": "dx_monitor",
+        "7": "dxmonitor",
         "8": "agent",
         "9": "edge",
     }
@@ -103,7 +103,7 @@ def test_launcher_home_copy_and_cards_are_nine_module_release():
     cards = re.findall(r'class="orbital-card"[^>]*\sdata-app="([^"]+)"', html)
     assert cards == [
         "app", "stream", "zoo", "compiler", "benchmark",
-        "planner", "dx_monitor", "agent", "edge",
+        "planner", "dxmonitor", "agent", "edge",
     ]
 
 
@@ -132,6 +132,6 @@ def test_the_offline_assistant_does_not_offer_the_excluded_sandbox():
     from shared.chat.fallback import COMMON_RULES
     help_rule = COMMON_RULES[1][1]
     for lang, text in help_rule.items():
-        for module in ("DX App", "DX Stream", "DX Model Zoo", "DX Compiler", "DX Benchmark", "DX Monitor",
-                       "DX EdgeGuide", "DX Agent Dev", "DX Cloud"):
+        for module in ("dxapp", "dxstream", "dxmodelzoo", "dxcompiler", "dxbenchmark", "dxmonitor",
+                       "dxedgeguide", "dxagent", "dxcloud"):
             assert module in text, f"{lang}: {module} 이 도움말에 없다"

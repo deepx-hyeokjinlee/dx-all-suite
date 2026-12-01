@@ -23,10 +23,10 @@ def test_missing_language_is_high_for_primary_record():
 def test_non_critical_missing_language_is_medium():
     """Non-launcher, non-critical-role records with missing languages get Medium."""
     record = AuditRecord(
-        module="dx_app",
+        module="dxapp",
         surface="json-language-map",
         route_or_state="source",
-        source_file="dx_app/messages.json",
+        source_file="dxapp/messages.json",
         selector_or_key="hero.title",
         text_role="data",
         texts={"en": "Hello", "ja": "", "ko": "안녕", "es": "", "zh-CN": "", "zh-TW": ""},

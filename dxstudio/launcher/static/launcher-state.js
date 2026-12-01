@@ -10,18 +10,29 @@ window.DXLauncher._studioReadyResolved = false;
 
 window.DXLauncher.currentApp = null;
 window.DXLauncher.APP_PATHS = {
-  app: '/app/',
-  stream: '/stream/',
-  zoo: '/zoo/',
-  compiler: '/compiler/',
-  planner: '/planner/',
-  benchmark: '/benchmark/',
-  dx_monitor: '/dx_monitor/',
-  agent: '/agent/',
-  edge: '/cloud/',
+  app: '/dxapp/',
+  stream: '/dxstream/',
+  zoo: '/dxmodelzoo/',
+  compiler: '/dxcompiler/',
+  planner: '/dxedgeguide/',
+  benchmark: '/dxbenchmark/',
+  dxmonitor: '/dxmonitor/',
+  agent: '/dxagent/',
+  edge: '/dxcloud/',
 };
 // Paths a module had before it was renamed, so old bookmarks and refreshes still open it.
-window.DXLauncher.LEGACY_PATHS = { '/edge': '/cloud' };
+window.DXLauncher.LEGACY_PATHS = {
+  '/app': '/dxapp',
+  '/stream': '/dxstream',
+  '/zoo': '/dxmodelzoo',
+  '/compiler': '/dxcompiler',
+  '/planner': '/dxedgeguide',
+  '/benchmark': '/dxbenchmark',
+  '/dx_monitor': '/dxmonitor',
+  '/agent': '/dxagent',
+  '/cloud': '/dxcloud',
+  '/edge': '/dxcloud',
+};
 
 
 window.DXLauncher._DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';

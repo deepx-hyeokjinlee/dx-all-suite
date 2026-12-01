@@ -46,5 +46,5 @@ def test_suppresses_when_module_marks_no_widget():
 
 def test_suppresses_for_non_widget_and_non_html():
     m = _load_launcher_module()
-    assert m._should_inject_widget(False, True, "iframe", False) is False   # dx_monitor
+    assert m._should_inject_widget(False, True, "iframe", False) is False   # dxmonitor
     assert m._should_inject_widget(True, False, "iframe", False) is False   # non-HTML body

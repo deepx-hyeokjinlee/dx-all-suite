@@ -1,8 +1,8 @@
 """Bake the intro App scene: real segmentation from DX-M1 on every frame of a real driving video.
 
-The source is `blackbox-city-road.mp4` from the official DEEPX sample video bundle the dx_stream demos use (not kept
-in the repo; the bake_stream.py docstring shows how to fetch it). Inference runs the official Model Zoo segformer-b0
-(Cityscapes, 19 classes) on DX-M1 through the dx_app example's factory, unchanged.
+The source is `blackbox-city-road.mp4` from the official DEEPX sample video bundle the dxstream demos use (not kept
+in the repo; the bake_stream.py docstring shows how to fetch it). Inference runs the official dxmodelzoo segformer-b0
+(Cityscapes, 19 classes) on DX-M1 through the dxapp example's factory, unchanged.
 
     dx-runtime/venv-dx-runtime/bin/python3 scripts/intro/bake_app.py \\
         --videos <videos> --model <segformer_mit-b0_512x1024.dxnn> [--bench]
@@ -178,7 +178,7 @@ def main() -> int:
         "",
         f"- 영상: DEEPX 공식 sample 영상 묶음 `{SOURCE_PACK}` 의 `{VIDEO}` — {START:g} s 부터 {SECONDS:g} s "
         f"({len(frames)} frame, {fps} fps, 16:10 crop)",
-        f"- model: 공식 Model Zoo `{args.model.name}` (Cityscapes 19 class, dx_app `Segformer_b0_512x1024Factory`) — "
+        f"- model: 공식 dxmodelzoo `{args.model.name}` (Cityscapes 19 class, dxapp `Segformer_b0_512x1024Factory`) — "
         "모든 frame 을 DX-M1 에서",
         "- 칠하기: 차 · 사람 · 도로 · 식물 · 건물 · 거리 시설 여섯 무리, 하늘은 칠하지 않는다. 앞뒤 frame 과 맞춰 "
         f"깜빡임을 누르고, frame 면적 {MIN_AREA:.2%} 미만 조각은 지운다",

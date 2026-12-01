@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# dxstudio CI runner, following the dx_app/run_tc.sh pattern (air-gapped self-hosted PR gate).
+# dxstudio CI runner, following the dxapp/run_tc.sh pattern (air-gapped self-hosted PR gate).
 #
 # Usage:
 #   bash scripts/run_ci.sh              # blocking PR gate (default)
@@ -111,8 +111,8 @@ BROWSER_TESTS=(
   tests/launcher/test_intro_stream_browser.py
   tests/launcher/test_intro_app_compile_browser.py
   tests/launcher/test_home_agent_run_browser.py
-  tests/dx_agent_dev/test_attach_browser.py
-  tests/dx_agent_dev/test_failed_run_badge_browser.py
+  tests/dxagent/test_attach_browser.py
+  tests/dxagent/test_failed_run_badge_browser.py
   tests/launcher/test_home_stage_browser.py
   tests/launcher/test_home_widgets_browser.py
   tests/launcher/test_home_hero_browser.py
@@ -127,33 +127,33 @@ BROWSER_TESTS=(
   tests/shared/test_accessible_names_browser.py
   tests/launcher/test_home_facts_deferred_browser.py
   tests/shared/test_browser_language_default_browser.py
-  tests/dx_agent_dev/test_studio_agent_console_browser.py
+  tests/dxagent/test_studio_agent_console_browser.py
   tests/launcher/test_home_studio_agent_browser.py
   tests/launcher/test_home_posters_keyboard_browser.py
   tests/shared/test_chat_settings_browser.py
-  tests/dx_app/test_setup_steps_browser.py
-  tests/dx_app/test_live_startup_errors_browser.py
-  tests/dx_app/test_setup_maintenance_browser.py
-  tests/dx_stream/test_setup_steps_browser.py
-  tests/dx_compiler/test_setup_steps_browser.py
-  tests/dx_compiler/test_config_wizard_server_error_ko_browser.py
+  tests/dxapp/test_setup_steps_browser.py
+  tests/dxapp/test_live_startup_errors_browser.py
+  tests/dxapp/test_setup_maintenance_browser.py
+  tests/dxstream/test_setup_steps_browser.py
+  tests/dxcompiler/test_setup_steps_browser.py
+  tests/dxcompiler/test_config_wizard_server_error_ko_browser.py
   tests/shared/test_task_icons_browser.py
-  tests/dx_app/test_rundemo_cards_browser.py
-  tests/dx_app/test_outputs_lang_browser.py
-  tests/dx_app/test_modelzoo_load_error_browser.py
-  tests/dx_app/test_modelzoo_unverified_browser.py
-  tests/dx_app/test_compare_browser.py
+  tests/dxapp/test_rundemo_cards_browser.py
+  tests/dxapp/test_outputs_lang_browser.py
+  tests/dxapp/test_modelzoo_load_error_browser.py
+  tests/dxapp/test_modelzoo_unverified_browser.py
+  tests/dxapp/test_compare_browser.py
   tests/shared/test_toolbar_lang_a11y_browser.py
   tests/shared/test_chat_widget_lang_browser.py
   tests/shared/test_chat_local_provider_browser.py
-  tests/dx_stream/test_pipeline_canvas_theme_browser.py
-  tests/dx_app/test_reference_browser.py
-  tests/dx_stream/test_reference_browser.py
-  tests/dx_stream/test_stream_audit_browser.py
-  tests/dx_stream/test_dashboard_live_browser.py
+  tests/dxstream/test_pipeline_canvas_theme_browser.py
+  tests/dxapp/test_reference_browser.py
+  tests/dxstream/test_reference_browser.py
+  tests/dxstream/test_stream_audit_browser.py
+  tests/dxstream/test_dashboard_live_browser.py
   tests/test_tutorial_placement_browser.py
-  tests/dx_stream/test_demo_cards_browser.py
-  tests/dx_stream/test_demo_errors_browser.py
+  tests/dxstream/test_demo_cards_browser.py
+  tests/dxstream/test_demo_errors_browser.py
   tests/shared/test_icon_label_browser.py
   tests/launcher/test_sdk_library_module_nav_browser.py
   tests/launcher/test_sdk_doc_links_browser.py
@@ -165,27 +165,27 @@ BROWSER_TESTS=(
   tests/shared/test_font_rendering_browser.py
   tests/shared/test_demo_stage_browser.py
   tests/shared/test_hw_widget_rail_browser.py
-  tests/dx_app/test_catalog_task_labels_browser.py
-  tests/dx_app/test_lab_flows_browser.py
+  tests/dxapp/test_catalog_task_labels_browser.py
+  tests/dxapp/test_lab_flows_browser.py
   tests/shared/test_graph_canvas_browser.py
-  tests/dx_app/test_graph_composer_browser.py
-  tests/dx_app/test_graph_logic_browser.py
-  tests/dx_app/test_graph_export_browser.py
-  tests/dx_app/test_graph_tutorial_browser.py
-  tests/dx_app/test_rtsp_address_browser.py
-  tests/dx_benchmark/test_phone_layout_browser.py
-  tests/dx_benchmark/test_chart_palette_theme_browser.py
+  tests/dxapp/test_graph_composer_browser.py
+  tests/dxapp/test_graph_logic_browser.py
+  tests/dxapp/test_graph_export_browser.py
+  tests/dxapp/test_graph_tutorial_browser.py
+  tests/dxapp/test_rtsp_address_browser.py
+  tests/dxbenchmark/test_phone_layout_browser.py
+  tests/dxbenchmark/test_chart_palette_theme_browser.py
   tests/shared/test_hw_widget_pill_browser.py
-  tests/dx_edge/test_chat_browser.py
-  tests/dx_compiler/test_compiler_audit_browser.py
-  tests/dx_compiler/test_auto_compile_model_browser.py
-  tests/dx_planner/test_lang_summary_browser.py
-  tests/dx_planner/test_recommend_engine_browser.py
-  tests/dx_planner/test_recommend_explain_browser.py
-  tests/dx_modelzoo/test_model_card_export_browser.py
-  tests/dx_modelzoo/test_model_card_layout_browser.py
-  tests/dx_modelzoo/test_cpp_build_browser.py
-  tests/dx_modelzoo/test_supported_hardware_browser.py
+  tests/dxcloud/test_chat_browser.py
+  tests/dxcompiler/test_compiler_audit_browser.py
+  tests/dxcompiler/test_auto_compile_model_browser.py
+  tests/dxedgeguide/test_lang_summary_browser.py
+  tests/dxedgeguide/test_recommend_engine_browser.py
+  tests/dxedgeguide/test_recommend_explain_browser.py
+  tests/dxmodelzoo/test_model_card_export_browser.py
+  tests/dxmodelzoo/test_model_card_layout_browser.py
+  tests/dxmodelzoo/test_cpp_build_browser.py
+  tests/dxmodelzoo/test_supported_hardware_browser.py
   tests/test_catalog_virtual_scroll_browser.py
   tests/test_iframe_lang_sync_browser.py
   tests/test_toolbar_reachable_when_narrow.py
@@ -252,7 +252,7 @@ echo "== 0/7 Infra + release contracts =="
 echo ""
 echo "== 1/7 Collection gate =="
 "$PY" -m pytest tests/ --collect-only -q \
-  --ignore=tests/dx_stream/benchmark \
+  --ignore=tests/dxstream/benchmark \
   --ignore=tests/e2e \
   "${IGNORE_BROWSER[@]}"
 
@@ -261,8 +261,8 @@ echo "== 2/7 Launcher suite (isolated — port collision) =="
 "$PY" -m pytest tests/launcher/ -q --tb=short "${IGNORE_BROWSER[@]}"
 
 echo ""
-echo "== 3/7 Agent Dev suite (isolated — port collision) =="
-"$PY" -m pytest tests/dx_agent_dev/ -q --tb=short
+echo "== 3/7 dxagent suite (isolated — port collision) =="
+"$PY" -m pytest tests/dxagent/ -q --tb=short
 
 echo ""
 echo "== 4/7 i18n audit gate =="
@@ -279,19 +279,19 @@ QUARANTINE=()
 
 echo "== 5/7 Module + shared + root contract suites (no browser) =="
 "$PY" -m pytest \
-  tests/dx_app/ \
-  tests/dx_stream/ \
-  tests/dx_compiler/ \
-  tests/dx_modelzoo/ \
-  tests/dx_planner/ \
-  tests/dx_benchmark/ \
-  tests/dx_monitor/ \
-  tests/dx_edge/ \
+  tests/dxapp/ \
+  tests/dxstream/ \
+  tests/dxcompiler/ \
+  tests/dxmodelzoo/ \
+  tests/dxedgeguide/ \
+  tests/dxbenchmark/ \
+  tests/dxmonitor/ \
+  tests/dxcloud/ \
   tests/shared/ \
   tests/i18n_audit/ \
   "${ROOT_TESTS[@]}" \
   -q \
-  --ignore=tests/dx_stream/benchmark \
+  --ignore=tests/dxstream/benchmark \
   --ignore=tests/e2e \
   "${IGNORE_BROWSER[@]}" \
   "${QUARANTINE[@]}" \
@@ -300,12 +300,12 @@ echo "== 5/7 Module + shared + root contract suites (no browser) =="
 echo ""
 echo "== 6/7 Inference E2E triple gate (e2e_mock, isolated) =="
 # Own pytest process on purpose: tests/e2e/conftest.py rebinds DX_APP_ROOT at
-# import time (and dx_app.core.config freezes paths on first import), so sharing
+# import time (and dxapp.core.config freezes paths on first import), so sharing
 # a process with the module suites would pin the wrong tree for one of them.
 # Skips itself when playwright/chromium are unavailable rather than failing.
 # `env -u` is load-bearing, not defensive: tests/e2e/conftest.py binds DX_APP_ROOT
 # at import time and picks the NPU overlay whenever DX_E2E_NPU_MODEL is set, so with
-# `run_ci.sh --npu` the mock tier would look for its fixture model in the real dx_app
+# `run_ci.sh --npu` the mock tier would look for its fixture model in the real dxapp
 # tree. The blocking stage must be hermetic no matter what the caller exported.
 env -u DX_E2E_NPU_MODEL -u DX_E2E_NPU_MODEL_FILE -u DX_E2E_NPU_STRICT \
   "$PY" -m pytest tests/e2e/ -q --tb=short -m e2e_mock
@@ -316,18 +316,18 @@ if [ "$RUN_OFFLINE" = "1" ]; then
   # Catches code that depends on the internet before it reaches the air-gapped PR
   # machine, in about 30 seconds. Customers deploy air-gapped too, so this is a
   # product requirement: docs/offline-contract.md
-  # launcher and dx_agent_dev run in their own processes for the same reason as in
-  # the default gate (port collisions, and dx_agent_dev imports its package as the
+  # launcher and dxagent run in their own processes for the same reason as in
+  # the default gate (port collisions, and dxagent imports its package as the
   # top-level `core`, which clashes with other modules' `core`).
   DX_OFFLINE_GUARD=1 "$PY" -m pytest \
-    tests/dx_app/ tests/dx_stream/ tests/dx_compiler/ tests/dx_modelzoo/ \
-    tests/dx_planner/ tests/dx_benchmark/ tests/dx_monitor/ tests/dx_edge/ \
+    tests/dxapp/ tests/dxstream/ tests/dxcompiler/ tests/dxmodelzoo/ \
+    tests/dxedgeguide/ tests/dxbenchmark/ tests/dxmonitor/ tests/dxcloud/ \
     tests/shared/ tests/release/ tests/i18n_audit/ \
     -q --tb=short \
-    --ignore=tests/dx_stream/benchmark \
+    --ignore=tests/dxstream/benchmark \
     "${IGNORE_BROWSER[@]}"
   DX_OFFLINE_GUARD=1 "$PY" -m pytest tests/launcher/ -q --tb=short "${IGNORE_BROWSER[@]}"
-  DX_OFFLINE_GUARD=1 "$PY" -m pytest tests/dx_agent_dev/ -q --tb=short
+  DX_OFFLINE_GUARD=1 "$PY" -m pytest tests/dxagent/ -q --tb=short
 fi
 
 if [ "$RUN_VISUAL" = "1" ]; then
@@ -358,7 +358,7 @@ if [ "$RUN_COVERAGE" = "1" ]; then
   echo "== Optional: Python coverage (all modules) =="
   # Measure every source .coveragerc declares (all ten modules).
   #
-  # The suites cannot share one pytest process (launcher and dx_agent_dev collide
+  # The suites cannot share one pytest process (launcher and dxagent collide
   # on the 18xxx test ports, and tests/e2e rebinds DX_APP_ROOT), so each group runs
   # separately and appends into one data file, reported once at the end.
   # --cov=. (ONE root), not ten --cov=<pkg> flags: a per-package flag OVERRIDES
@@ -378,16 +378,16 @@ if [ "$RUN_COVERAGE" = "1" ]; then
     "${COV_ARGS[@]}" --cov-report= "${IGNORE_BROWSER[@]}"
 
   echo "-- coverage 2/4: agent dev (isolated) --"
-  "$PY" -m pytest tests/dx_agent_dev/ -q --tb=short \
+  "$PY" -m pytest tests/dxagent/ -q --tb=short \
     "${COV_ARGS[@]}" --cov-append --cov-report=
 
   echo "-- coverage 3/4: modules + shared + root --"
   "$PY" -m pytest \
-    tests/dx_app/ tests/dx_stream/ tests/dx_compiler/ tests/dx_modelzoo/ \
-    tests/dx_planner/ tests/dx_benchmark/ tests/dx_monitor/ tests/dx_edge/ tests/shared/ \
+    tests/dxapp/ tests/dxstream/ tests/dxcompiler/ tests/dxmodelzoo/ \
+    tests/dxedgeguide/ tests/dxbenchmark/ tests/dxmonitor/ tests/dxcloud/ tests/shared/ \
     tests/i18n_audit/ "${ROOT_TESTS[@]}" \
     -q --tb=short \
-    --ignore=tests/dx_stream/benchmark --ignore=tests/e2e \
+    --ignore=tests/dxstream/benchmark --ignore=tests/e2e \
     "${IGNORE_BROWSER[@]}" "${QUARANTINE[@]}" \
     "${COV_ARGS[@]}" --cov-append --cov-report=
 

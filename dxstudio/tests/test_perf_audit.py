@@ -50,12 +50,12 @@ def test_static_report_finds_ports_assets_and_frontend_constructs():
     assert "sandbox" not in report["port_map"]
 
     assets = report["static_assets"]
-    assert any(item["path"].endswith("dx_benchmark/dataset.json") for item in assets)
+    assert any(item["path"].endswith("dxbenchmark/dataset.json") for item in assets)
     assert any(item["path"].endswith(".js") and item["gzip_bytes"] > 0 for item in assets)
     assert any(item["size_bytes"] > 100_000 for item in assets)
 
     templates = report["templates"]
-    assert any(item["app"] == "dx_app" and item["blocking_scripts"] >= 10 for item in templates)
+    assert any(item["app"] == "dxapp" and item["blocking_scripts"] >= 10 for item in templates)
 
     frontend = report["frontend_inventory"]
     assert frontend["polling"]
@@ -168,7 +168,7 @@ def test_modelzoo_optimized_images_empty_dirs(tmp_path):
 def test_modelzoo_optimized_images_coverage_ratio(tmp_path):
     """1 original + 1 optimized derivative → ratio 0.5 (divisor = originals * 2)."""
     perf_audit = load_tool()
-    data = tmp_path / "dx_modelzoo" / "data"
+    data = tmp_path / "dxmodelzoo" / "data"
     (data / "thumbnails").mkdir(parents=True)
     (data / "optimized" / "thumbnails").mkdir(parents=True)
     (data / "thumbnails" / "a.png").write_bytes(b"\x89PNG")
@@ -184,7 +184,7 @@ def test_modelzoo_optimized_images_coverage_ratio(tmp_path):
 def test_modelzoo_optimized_images_manifest_present(tmp_path):
     """manifest_present=True when a manifest.json file exists."""
     perf_audit = load_tool()
-    data = tmp_path / "dx_modelzoo" / "data" / "optimized"
+    data = tmp_path / "dxmodelzoo" / "data" / "optimized"
     data.mkdir(parents=True)
     (data / "manifest.json").write_text("{}")
     analyser = perf_audit.StaticAnalyser()

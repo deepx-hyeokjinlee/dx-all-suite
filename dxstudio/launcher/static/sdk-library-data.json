@@ -182,12 +182,12 @@
         {
           "id": "agent-dev",
           "label": {
-            "en": "Agent Dev",
-            "ko": "Agent Dev",
-            "ja": "Agent Dev",
-            "zh-CN": "Agent Dev",
-            "zh-TW": "Agent Dev",
-            "es": "Agent Dev"
+            "en": "dxagent",
+            "ko": "dxagent",
+            "ja": "dxagent",
+            "zh-CN": "dxagent",
+            "zh-TW": "dxagent",
+            "es": "dxagent"
           },
           "icon": "agent",
           "files": [
@@ -198,7 +198,7 @@
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/Agent_Driven_Development_Showcases/",
-              "title": "Agent Dev Showcases",
+              "title": "dxagent Showcases",
               "type": "link"
             },
             {
@@ -361,42 +361,42 @@
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Model_Zoo/",
-              "title": "DX Model Zoo",
+              "title": "dxmodelzoo",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Compiler/",
-              "title": "DX Compiler",
+              "title": "dxcompiler",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_App/",
-              "title": "DX App",
+              "title": "dxapp",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Stream/",
-              "title": "DX Stream",
+              "title": "dxstream",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Monitor/",
-              "title": "DX Monitor",
+              "title": "dxmonitor",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Benchmark/",
-              "title": "DX Benchmark",
+              "title": "dxbenchmark",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_EdgeGuide/",
-              "title": "DX EdgeGuide",
+              "title": "dxedgeguide",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Agent_Dev/",
-              "title": "DX Agent Dev",
+              "title": "dxagent",
               "type": "link"
             },
             {
@@ -416,12 +416,12 @@
     {
       "id": "dx-compiler",
       "label": {
-        "en": "DX Compiler",
-        "ko": "DX Compiler",
-        "ja": "DX Compiler",
-        "zh-CN": "DX Compiler",
-        "zh-TW": "DX Compiler",
-        "es": "DX Compiler"
+        "en": "dxcompiler",
+        "ko": "dxcompiler",
+        "ja": "dxcompiler",
+        "zh-CN": "dxcompiler",
+        "zh-TW": "dxcompiler",
+        "es": "dxcompiler"
       },
       "icon": "compiler",
       "color": "green",
@@ -429,12 +429,12 @@
         {
           "id": "compiler",
           "label": {
-            "en": "DX Compiler",
-            "ko": "DX Compiler",
-            "ja": "DX Compiler",
-            "zh-CN": "DX Compiler",
-            "zh-TW": "DX Compiler",
-            "es": "DX Compiler"
+            "en": "dxcompiler",
+            "ko": "dxcompiler",
+            "ja": "dxcompiler",
+            "zh-CN": "dxcompiler",
+            "zh-TW": "dxcompiler",
+            "es": "dxcompiler"
           },
           "icon": "compiler",
           "files": [
@@ -485,7 +485,7 @@
             },
             {
               "path": "dx-compiler/README.md",
-              "title": "DEEPX DX-Compiler",
+              "title": "DEEPX dxcompiler",
               "size": 2588
             },
             {
@@ -535,12 +535,12 @@
     {
       "id": "dx-modelzoo",
       "label": {
-        "en": "DX Model Zoo",
-        "ko": "DX Model Zoo",
-        "ja": "DX Model Zoo",
-        "zh-CN": "DX Model Zoo",
-        "zh-TW": "DX Model Zoo",
-        "es": "DX Model Zoo"
+        "en": "dxmodelzoo",
+        "ko": "dxmodelzoo",
+        "ja": "dxmodelzoo",
+        "zh-CN": "dxmodelzoo",
+        "zh-TW": "dxmodelzoo",
+        "es": "dxmodelzoo"
       },
       "icon": "zoo",
       "color": "blue",
@@ -548,12 +548,12 @@
         {
           "id": "modelzoo",
           "label": {
-            "en": "DX Model Zoo",
-            "ko": "DX Model Zoo",
-            "ja": "DX Model Zoo",
-            "zh-CN": "DX Model Zoo",
-            "zh-TW": "DX Model Zoo",
-            "es": "DX Model Zoo"
+            "en": "dxmodelzoo",
+            "ko": "dxmodelzoo",
+            "ja": "dxmodelzoo",
+            "zh-CN": "dxmodelzoo",
+            "zh-TW": "dxmodelzoo",
+            "es": "dxmodelzoo"
           },
           "icon": "zoo",
           "files": [
@@ -569,12 +569,12 @@
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DXNN-SDK/DX-ModelZoo/02_01_Installation/",
-              "title": "Model Zoo Installation",
+              "title": "dxmodelzoo Installation",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DXNN-SDK/DX-ModelZoo/Quick_Start/",
-              "title": "Model Zoo Quickstart",
+              "title": "dxmodelzoo Quickstart",
               "type": "link"
             },
             {
@@ -594,12 +594,12 @@
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DXNN-SDK/DX-ModelZoo/DX-ModelZoo_Overview/",
-              "title": "Model Zoo Documentation",
+              "title": "dxmodelzoo Documentation",
               "type": "link"
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DXNN-SDK/DX-ModelZoo/04_01_CLI_Reference/",
-              "title": "Model Zoo CLI Reference",
+              "title": "dxmodelzoo CLI Reference",
               "type": "link"
             },
             {
@@ -797,12 +797,12 @@
         {
           "id": "dx-app",
           "label": {
-            "en": "DX App",
-            "ko": "DX App",
-            "ja": "DX App",
-            "zh-CN": "DX App",
-            "zh-TW": "DX App",
-            "es": "DX App"
+            "en": "dxapp",
+            "ko": "dxapp",
+            "ja": "dxapp",
+            "zh-CN": "dxapp",
+            "zh-TW": "dxapp",
+            "es": "dxapp"
           },
           "icon": "app",
           "files": [
@@ -891,12 +891,12 @@
         {
           "id": "dx-stream",
           "label": {
-            "en": "DX Stream",
-            "ko": "DX Stream",
-            "ja": "DX Stream",
-            "zh-CN": "DX Stream",
-            "zh-TW": "DX Stream",
-            "es": "DX Stream"
+            "en": "dxstream",
+            "ko": "dxstream",
+            "ja": "dxstream",
+            "zh-CN": "dxstream",
+            "zh-TW": "dxstream",
+            "es": "dxstream"
           },
           "icon": "stream",
           "files": [
@@ -1017,17 +1017,17 @@
             },
             {
               "path": "https://developer.deepx.ai/tech-docs/DXNN-SDK/DX-STREAM/Appendix_Build_on_OrangePi5Plus/",
-              "title": "Building DX-Stream on Orange Pi 5 Plus",
+              "title": "Building dxstream on Orange Pi 5 Plus",
               "type": "link"
             },
             {
               "path": "dx-runtime/dx_stream/README.md",
-              "title": "DX-Stream",
+              "title": "dxstream",
               "size": 2634
             },
             {
               "path": "dx-runtime/dx_stream/scripts/setup/README.md",
-              "title": "DX-Stream Modular Setup Scripts",
+              "title": "dxstream Modular Setup Scripts",
               "size": 4967
             },
             {

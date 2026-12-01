@@ -12,9 +12,9 @@ from tests.server_helpers import start_module_server  # noqa: E402
 
 LANGS = ("ko", "ja", "zh-CN", "es")
 IFRAME_MODULES = (
-    ("app", "dx_app", "DX_APP_PORT", "#dxToolbar"),
-    ("stream", "dx_stream", "DX_STREAM_PORT", "#dxToolbar"),
-    ("zoo", "dx_modelzoo", "DX_ZOO_PORT", ".mz-card"),
+    ("app", "dxapp", "DX_APP_PORT", "#dxToolbar"),
+    ("stream", "dxstream", "DX_STREAM_PORT", "#dxToolbar"),
+    ("zoo", "dxmodelzoo", "DX_ZOO_PORT", ".mz-card"),
 )
 
 
@@ -113,7 +113,7 @@ def test_launcher_lang_propagates_to_iframe(page, lang, launch_key, module, env_
 
 
 def test_iframe_lang_change_syncs_launcher_on_go_home(page):
-    mod_server, mod_port = start_module_server("dx_app")
+    mod_server, mod_port = start_module_server("dxapp")
     prev = os.environ.get("DX_APP_PORT")
     os.environ["DX_APP_PORT"] = str(mod_port)
     _purge_launcher_modules()
@@ -156,7 +156,7 @@ def test_iframe_lang_change_syncs_launcher_on_go_home(page):
 
 @pytest.mark.parametrize("lang", ("ko", "ja"))
 def test_tutorial_step_text_updates_on_lang_switch(page, lang):
-    server, port = start_module_server("dx_app")
+    server, port = start_module_server("dxapp")
     try:
         page.goto(f"http://127.0.0.1:{port}/", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_function(

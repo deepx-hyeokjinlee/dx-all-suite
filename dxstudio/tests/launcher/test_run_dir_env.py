@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 _PROBE = ("import json, launcher.launcher as L; "
-          "print(json.dumps({'ports': str(L.PORTS_DIR), 'pids': str(L._PIDFILE), 'app': L._port_file('dx_app')}))")
+          "print(json.dumps({'ports': str(L.PORTS_DIR), 'pids': str(L._PIDFILE), 'app': L._port_file('dxapp')}))")
 
 
 def _probe(env_extra):
@@ -36,4 +36,4 @@ def test_run_dir_env_moves_ports_and_pidfile(tmp_path):
     got = _probe({"DX_LAUNCHER_RUN_DIR": str(tmp_path)})
     assert got["ports"] == str(tmp_path / ".ports")
     assert got["pids"] == str(tmp_path / ".launcher_pids")
-    assert got["app"] == str(tmp_path / ".ports" / "dx_app.port")
+    assert got["app"] == str(tmp_path / ".ports" / "dxapp.port")

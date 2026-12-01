@@ -117,7 +117,7 @@ S['memory'] = ([R(3, 7, 18, 9, 2)], [R(3, 7, 18, 9, 2), P('M7 10.5v2M10.5 10.5v2
 S['disk'] = ([C(12, 12, 9)], [C(12, 12, 9), C(12, 12, 2.5), P('M15.5 6.5a7 7 0 0 1 2.2 2.8')])
 S['clock'] = ([C(12, 12, 9)], [C(12, 12, 9), P('M12 7v5l3.2 2')])
 
-# ── Tasks (icon = "task-<key>" in dx_modelzoo/core/config.py CATEGORIES) ──
+# ── Tasks (icon = "task-<key>" in dxmodelzoo/core/config.py CATEGORIES) ──
 CORNERS = 'M3 8V4.5A1.5 1.5 0 0 1 4.5 3H8M16 3h3.5A1.5 1.5 0 0 1 21 4.5V8M21 16v3.5a1.5 1.5 0 0 1-1.5 1.5H16M8 21H4.5A1.5 1.5 0 0 1 3 19.5V16'
 S['task-object_detection'] = ([R(7.5, 7.5, 9, 9, 1.5)], [P(CORNERS), R(7.5, 7.5, 9, 9, 1.5)])
 # The one main object of the frame: the corners frame it, a single subject sits in the middle.
@@ -161,8 +161,8 @@ S['task-panoptic_driving_perception'] = ([P('M8.5 3.5h7L20.5 20.5h-17z')],
     [P('M8.5 3.5 3.5 20.5M15.5 3.5l5 17'), P('M12 5v2M12 10.5v2.5M12 16.5v4')])
 S['task-3d_object_detection'] = ([R(3, 9, 12, 12, 1.5)],
     [R(3, 9, 12, 12, 1.5), P('M9 3h10.5A1.5 1.5 0 0 1 21 4.5V15'), P('M3.4 9.4 9 3.4M14.6 9.4 20.6 3.4M14.6 20.6l5.9-5.9'), P('M9 3v2.5M9 8v1')])
-# ── dx_app per-model task keys: renamed legacy keys reuse the same drawing under their own id, new tasks get
-#    new drawings. Same table as dx_modelzoo/core/config.py CATEGORIES and LEGACY_TO_TASK in shared/tasks.py. ──
+# ── dxapp per-model task keys: renamed legacy keys reuse the same drawing under their own id, new tasks get
+#    new drawings. Same table as dxmodelzoo/core/config.py CATEGORIES and LEGACY_TO_TASK in shared/tasks.py. ──
 S['task-image_classification'] = S['task-classification']
 S['task-oriented_object_detection'] = S['task-obb_detection']
 S['task-face_landmark'] = S['task-face_alignment']
@@ -205,7 +205,7 @@ S['user'] = ([C(12, 8, 3.8)], [C(12, 8, 3.8), P('M4.5 20.5a7.5 7.5 0 0 1 15 0')]
 
 S['plus'] = ([], [P('M12 5v14M5 12h14')])
 S['minus'] = ([], [P('M5 12h14')])
-# ── Graph Composer (dx_app) and the shared graph canvas toolbar ──
+# ── Graph Composer (dxapp) and the shared graph canvas toolbar ──
 S['graph'] = ([C(6, 7, 2.6), C(6, 17, 2.6), C(18, 12, 2.6)], [C(6, 7, 2.6), C(6, 17, 2.6), C(18, 12, 2.6), P('M8.5 8l7 3M8.5 16l7-3')])
 S['undo'] = ([], [P('M9 6.5 4.5 11 9 15.5'), P('M4.5 11H14a5 5 0 0 1 0 10h-2.5')])
 S['redo'] = ([], [P('M15 6.5l4.5 4.5-4.5 4.5'), P('M19.5 11H10a5 5 0 0 0 0 10h2.5')])
@@ -246,9 +246,9 @@ print(len(S), 'symbols')
 # Tab strips can be light or dark; a dark tile with accent lines reads on both.
 # Module name -> glyph. The launcher stands for the whole studio, so it gets the letters DX.
 FAV_DIR = __import__('pathlib').Path(__file__).resolve().parents[1] / 'shared/static/favicons'
-FAV = {'dx_app': 'app', 'dx_stream': 'stream', 'dx_modelzoo': 'zoo', 'dx_compiler': 'compiler',
-       'dx_benchmark': 'bench', 'dx_planner': 'edge', 'dx_monitor': 'monitor', 'dx_agent_dev': 'agent',
-       'dx_edge': 'cloud'}
+FAV = {'dxapp': 'app', 'dxstream': 'stream', 'dxmodelzoo': 'zoo', 'dxcompiler': 'compiler',
+       'dxbenchmark': 'bench', 'dxedgeguide': 'edge', 'dxmonitor': 'monitor', 'dxagent': 'agent',
+       'dxcloud': 'cloud'}
 FAV_BG, FAV_FG = '#0b1220', '#2997ff'
 FAV_DIR.mkdir(parents=True, exist_ok=True)
 def _fav(body):

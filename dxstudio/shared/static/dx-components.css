@@ -153,7 +153,7 @@
 .setup-card-title{font-weight:600;font-size:var(--fs-md);margin-bottom:4px}
 .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 
-/* ═══ Reference page ═══ (the .ref-* screen shared by dx_app and dx_stream) */
+/* ═══ Reference page ═══ (the .ref-* screen shared by dxapp and dxstream) */
 .ref-box{display:flex;align-items:flex-start;gap:8px;padding:12px 16px;border-radius:var(--radius);margin:12px 0;font-size:var(--fs-base);line-height:1.6}
 .ref-box-icon{font-size:var(--fs-lg);flex-shrink:0;margin-top:1px}
 .ref-card-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--sp-3)}

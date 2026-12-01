@@ -1,6 +1,6 @@
-"""NPU telemetry sources for modules other than DX Monitor — never native runtime imports.
+"""NPU telemetry sources for modules other than dxmonitor — never native runtime imports.
 
-DX Monitor owns the one NPU telemetry worker (dx_monitor/core/hardware_init.py). Under the
+dxmonitor owns the one NPU telemetry worker (dxmonitor/core/hardware_init.py). Under the
 launcher every module runs as its own process, so another module reads Monitor's
 ``/api/hw_status`` over loopback (:class:`MonitorTelemetry`) instead of starting a second
 worker that polls the same device. A source that cannot start is :class:`FailedTelemetry`:
@@ -37,7 +37,7 @@ class FailedTelemetry:
 
 
 class MonitorTelemetry:
-    """Read DX Monitor's telemetry over loopback; the port is re-read per request (Monitor may restart)."""
+    """Read dxmonitor's telemetry over loopback; the port is re-read per request (Monitor may restart)."""
 
     def __init__(self, port_file, timeout=1.0, opener=None):
         self.port_file = Path(port_file)
@@ -55,15 +55,15 @@ class MonitorTelemetry:
             with self._open(urllib.request.Request(self._url()), timeout=self.timeout) as response:
                 data = json.loads(response.read(256 * 1024).decode("utf-8"))
         except (OSError, ValueError) as error:
-            return _unavailable("DX Monitor telemetry unavailable: {}".format(error))
+            return _unavailable("dxmonitor telemetry unavailable: {}".format(error))
         if not isinstance(data, dict):
-            return _unavailable("DX Monitor telemetry unavailable: invalid response")
+            return _unavailable("dxmonitor telemetry unavailable: invalid response")
         telemetry = data.get("telemetry") if isinstance(data.get("telemetry"), dict) else {}
         mode = data.get("source_mode")
         diagnostics = telemetry.get("diagnostics") if isinstance(telemetry.get("diagnostics"), list) else []
         if data.get("mock") or mode not in _SOURCE_MODES:
             # Monitor's explicit demo mode (or an unknown mode) is not hardware data for this module.
-            return _unavailable("DX Monitor telemetry is not real hardware data (source_mode={})".format(mode),
+            return _unavailable("dxmonitor telemetry is not real hardware data (source_mode={})".format(mode),
                                 diagnostics)
         snapshot = {"available": bool(data.get("available")), "source_mode": mode,
                     "npus": data.get("npus") if isinstance(data.get("npus"), list) else [],
@@ -77,6 +77,6 @@ class MonitorTelemetry:
 
 
 def monitor_port_file():
-    """The launcher's DX Monitor port file, when this module runs under the launcher."""
+    """The launcher's dxmonitor port file, when this module runs under the launcher."""
     value = os.environ.get("DX_MONITOR_PORT_FILE", "").strip()
     return Path(value) if value else None

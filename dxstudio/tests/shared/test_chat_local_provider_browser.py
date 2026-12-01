@@ -20,7 +20,7 @@ from tests.server_helpers import start_module_server  # noqa: E402
 def page():
     from playwright.sync_api import sync_playwright
 
-    srv, port = start_module_server("dx_app")
+    srv, port = start_module_server("dxapp")
     pw = sync_playwright().start()
     br = pw.chromium.launch(headless=True)
     ctx = br.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")

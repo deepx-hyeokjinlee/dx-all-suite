@@ -6,15 +6,15 @@ from tools.i18n_audit.config import LANGUAGES
 REQUIRED_MODULES = frozenset(
     {
         "launcher",
-        "dx_app",
-        "dx_stream",
-        "dx_modelzoo",
-        "dx_compiler",
-        "dx_planner",
-        "dx_benchmark",
-        "dx_monitor",
-        "dx_agent_dev",
-        "dx_edge",
+        "dxapp",
+        "dxstream",
+        "dxmodelzoo",
+        "dxcompiler",
+        "dxedgeguide",
+        "dxbenchmark",
+        "dxmonitor",
+        "dxagent",
+        "dxcloud",
         "shared",
     }
 )

@@ -4,12 +4,12 @@ from pathlib import Path
 
 _THIS_DIR = Path(__file__).resolve().parent
 _PROJECT_ROOT = _THIS_DIR.parent.parent
-_DX_APP_TEMPLATE = _PROJECT_ROOT / "dx_app" / "templates" / "index.html"
-_DX_APP_COMPILER_JS = _PROJECT_ROOT / "dx_app" / "static" / "js" / "compiler.js"
-_DX_APP_I18N_JS = _PROJECT_ROOT / "dx_app" / "static" / "js" / "i18n.js"
-_DX_APP_OUTPUTS_JS = _PROJECT_ROOT / "dx_app" / "static" / "js" / "outputs.js"
-_DX_APP_INFERENCE_JS = _PROJECT_ROOT / "dx_app" / "static" / "js" / "inference.js"
-_DX_COMPILER_I18N_JS = _PROJECT_ROOT / "dx_compiler" / "static" / "js" / "compiler-i18n.js"
+_DX_APP_TEMPLATE = _PROJECT_ROOT / "dxapp" / "templates" / "index.html"
+_DX_APP_COMPILER_JS = _PROJECT_ROOT / "dxapp" / "static" / "js" / "compiler.js"
+_DX_APP_I18N_JS = _PROJECT_ROOT / "dxapp" / "static" / "js" / "i18n.js"
+_DX_APP_OUTPUTS_JS = _PROJECT_ROOT / "dxapp" / "static" / "js" / "outputs.js"
+_DX_APP_INFERENCE_JS = _PROJECT_ROOT / "dxapp" / "static" / "js" / "inference.js"
+_DX_COMPILER_I18N_JS = _PROJECT_ROOT / "dxcompiler" / "static" / "js" / "compiler-i18n.js"
 _CHAT_WIDGET_JS = _PROJECT_ROOT / "shared" / "chat" / "static" / "chat-widget.js"
 _SDK_LIBRARY_JS = _PROJECT_ROOT / "launcher" / "static" / "sdk-library.js"
 _LAUNCHER_PY = _PROJECT_ROOT / "launcher" / "launcher.py"
@@ -46,8 +46,8 @@ def test_release_brand_entries_include_spanish_translations():
     compiler_i18n = _DX_COMPILER_I18N_JS.read_text(encoding="utf-8")
     sdk_library = _SDK_LIBRARY_JS.read_text(encoding="utf-8")
 
-    assert "es:" in _js_object_body(dx_app_i18n, "DX EdgeGuide")
-    assert "es:" in _js_object_body(compiler_i18n, "DX Compiler")
+    assert "es:" in _js_object_body(dx_app_i18n, "dxedgeguide")
+    assert "es:" in _js_object_body(compiler_i18n, "dxcompiler")
     assert re.search(r"subtitle\s*:\s*\{[^}]*\bes\s*:", sdk_library, re.S), (
         "SDK Library brand subtitle must include an es translation"
     )

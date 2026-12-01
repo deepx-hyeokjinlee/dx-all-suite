@@ -8,9 +8,9 @@ REPO = Path(__file__).resolve().parents[1]
 # NPU libs / a separate compiler venv), not the studio tree, so the editable
 # install cannot replace them. Everything else must resolve via `pip install -e .`.
 _ALLOWED_SOURCE_SYSPATH_INSERT = {
-    "dx_app/core/config.py",            # dx_engine/_pydxrt runtime site dirs
-    "dx_monitor/core/hardware_init.py", # dx-runtime venv / dx_rt python package
-    "dx_compiler/core/compile_worker.py",  # runs under the separate dx-compiler venv (no studio .pth)
+    "dxapp/core/config.py",            # dx_engine/_pydxrt runtime site dirs
+    "dxmonitor/core/hardware_init.py", # dx-runtime venv / dx_rt python package
+    "dxcompiler/core/compile_worker.py",  # runs under the separate dx-compiler venv (no studio .pth)
 }
 # outputs/ and var/ hold run artifacts (shared/paths.py), not Studio source; venv-dxstudio-infer is the
 # inference venv Setup creates in the tree (shared.runtime.STUDIO_INFER_VENV).
@@ -36,8 +36,8 @@ def test_pyproject_exists():
     assert (REPO / "pyproject.toml").exists()
 
 def test_core_subpackages_import_qualified():
-    for app in ["dx_app","dx_modelzoo","dx_stream","dx_compiler",
-                "dx_benchmark","dx_monitor","dx_planner","dx_agent_dev"]:
+    for app in ["dxapp","dxmodelzoo","dxstream","dxcompiler",
+                "dxbenchmark","dxmonitor","dxedgeguide","dxagent"]:
         assert importlib.import_module(f"{app}.core") is not None
 
 def test_shared_importable():

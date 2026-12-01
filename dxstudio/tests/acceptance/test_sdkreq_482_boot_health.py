@@ -15,7 +15,7 @@ from tests.acceptance.conftest import http_get, http_json, module_frame, wait_ho
 
 LEGACY_FIXED_PORTS = set(range(8080, 8100))
 # The module the watchdog checks kill: light to restart, nothing else depends on it.
-VICTIM = ("dx_benchmark", "benchmark", "benchmark")      # server id, health key, launcher JS key
+VICTIM = ("dxbenchmark", "benchmark", "benchmark")      # server id, health key, launcher JS key
 
 
 def _proxy_paths() -> dict:
@@ -44,7 +44,7 @@ def test_every_module_proxy_path_serves_its_page(studio):
         assert "text/html" in headers.get("Content-Type", ""), (server_id, headers)
         assert b"<html" in body[:4000].lower(), (server_id, body[:200])
     # A top-level visit to a module path gets the launcher shell, which then opens the module.
-    status, _, body = http_get(studio.base + "/zoo/", headers={"Sec-Fetch-Dest": "document", "Accept": "text/html"})
+    status, _, body = http_get(studio.base + "/dxmodelzoo/", headers={"Sec-Fetch-Dest": "document", "Accept": "text/html"})
     assert status == 200 and b"studioGrid" in body
 
 
@@ -111,7 +111,7 @@ def test_watchdog_restarts_a_killed_module_on_a_new_port_within_120s(studio):
     while time.monotonic() < deadline and studio.health()[key]["port"] != after["port"]:
         time.sleep(0.5)
     assert studio.health()[key] == {"port": after["port"], "alive": True}
-    assert http_get(studio.base + "/benchmark/", headers={"Sec-Fetch-Dest": "iframe"})[0] == 200
+    assert http_get(studio.base + "/dxbenchmark/", headers={"Sec-Fetch-Dest": "iframe"})[0] == 200
 
 
 def test_watchdog_gives_up_after_three_restarts_and_the_user_can_retry(studio, pages):

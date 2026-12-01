@@ -37,17 +37,17 @@ nav:
     - Installation and Launch: 01_Installation_and_Launch.md
     - The Hub: 02_The_Hub.md
   - Workflow:
-    - DX Model Zoo: 03_DX_Model_Zoo.md
-    - DX Compiler: 04_DX_Compiler.md
-    - DX App: 05_DX_App.md
-    - DX Stream: 06_DX_Stream.md
+    - dxmodelzoo: 03_DX_Model_Zoo.md
+    - dxcompiler: 04_DX_Compiler.md
+    - dxapp: 05_DX_App.md
+    - dxstream: 06_DX_Stream.md
   - Monitoring:
-    - DX Monitor: 07_DX_Monitor.md
-    - DX Benchmark: 08_DX_Benchmark.md
-    - DX EdgeGuide: 09_DX_EdgeGuide.md
+    - dxmonitor: 07_DX_Monitor.md
+    - dxbenchmark: 08_DX_Benchmark.md
+    - dxedgeguide: 09_DX_dxedgeguide.md
   - Development:
-    - DX Agent Dev: 10_DX_Agent_Dev.md
-    - DX Cloud (AWS): 13_DX_Edge_AWS.md
+    - dxagent: 10_DX_Agent_Dev.md
+    - dxcloud (AWS): 13_DX_Edge_AWS.md
   - Reference:
     - SDK Library and About: 11_SDK_Library_and_About.md
   - Appendix:

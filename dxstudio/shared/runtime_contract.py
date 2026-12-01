@@ -1,4 +1,4 @@
-"""Studio-owned pre-launch contracts for DX App and DX Stream."""
+"""Studio-owned pre-launch contracts for dxapp and dxstream."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -78,7 +78,7 @@ def validate_stream_contract(
         _path_check(
             "gst.plugin",
             plugin_dir / "libgstdxstream.so",
-            "Install the Studio-declared DX Stream GStreamer plugin.",
+            "Install the Studio-declared dxstream GStreamer plugin.",
         )
     ]
     for model in dict.fromkeys(_selected_assets(demo)):
@@ -151,7 +151,7 @@ def validate_app_contract(
     media_path: Path,
     executable_path: Path,
 ) -> ContractResult:
-    """Validate a selected DX App executable and its exact model/input pair."""
+    """Validate a selected dxapp executable and its exact model/input pair."""
     interpreter = Path(getattr(profile, "python_executable", ""))
     checks = (
         _path_check(
@@ -172,7 +172,7 @@ def validate_app_contract(
         _path_check(
             "app.executable",
             Path(executable_path),
-            "Build or select the requested DX App runner.",
+            "Build or select the requested dxapp runner.",
         ),
     )
     return ContractResult(checks)

@@ -2,7 +2,7 @@
 
 Why a fake *root* instead of monkeypatching ``run_inference``
 -------------------------------------------------------------
-``dx_app.core.inference.run_inference`` resolves everything it needs from
+``dxapp.core.inference.run_inference`` resolves everything it needs from
 ``DX_APP_ROOT`` (model registry, ``.dxnn`` file, C++ binary, sample input) and
 hands the annotated still back through the ``DXAPP_SAVE_IMAGE`` env var. All of
 those are already env-overridable (``shared/paths.py``), so pointing
@@ -28,7 +28,7 @@ CATEGORY = "object_detection"
 MODEL_FILE = f"assets/models/{MODEL_NAME}.dxnn"
 SAMPLE_IMAGE = "sample/img/sample_street.jpg"
 
-# Must satisfy dx_app/core/performance.py::_parse_perf:
+# Must satisfy dxapp/core/performance.py::_parse_perf:
 #   - a line containing "PERFORMANCE SUMMARY" opens the block
 #   - "<Step> <ms> ms <fps> FPS" rows feed the pipeline table
 #   - "Overall FPS : <n>" -> res["fps"], "Inference <ms> ms" -> res["latency"]
@@ -109,5 +109,5 @@ def build(root: Path) -> Path:
 
 
 def activate(root: Path) -> None:
-    """Point the studio at ``root``. MUST run before dx_app.core.config imports."""
+    """Point the studio at ``root``. MUST run before dxapp.core.config imports."""
     os.environ["DX_APP_ROOT"] = str(root)

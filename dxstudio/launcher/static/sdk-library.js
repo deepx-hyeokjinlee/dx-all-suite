@@ -734,7 +734,7 @@
   // trailing hard breaks to <br>, and rewrites BOTH markdown `![](rel)` and raw
   // HTML `<img src="rel">` doc-relative sources through the image endpoint.
   // ── Mermaid diagrams ──────────────────────────────────────────────────────
-  // Docs (e.g. Model Zoo architecture) use ```mermaid fences. The parser emits them as
+  // Docs (e.g. dxmodelzoo architecture) use ```mermaid fences. The parser emits them as
   // <pre class="mermaid-source">; here we turn each into an SVG once the doc mounts, using
   // the offline vendored mermaid.min.js. On failure, the original code block is kept visible.
   // The library (800 KB) loads the first time a doc has a diagram, so other launcher screens never pay for it.

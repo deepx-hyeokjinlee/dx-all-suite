@@ -20,7 +20,7 @@ SPECS: dict[str, dict] = {
         # ephemeral one — so the digits change every run. It is small enough to
         # sit near the 0.02% limit rather than over it, which is worse than a
         # clean failure: two of the four launcher shots flaked while the other
-        # two passed. Masked, like dx_monitor's telemetry.
+        # two passed. Masked, like dxmonitor's telemetry.
         "mask": ("#hubLauncherPort",),
     },
     # Five columns of this table depend on **what is installed locally** — models.js's
@@ -31,12 +31,12 @@ SPECS: dict[str, dict] = {
     #
     # The harness points at an empty models directory instead (DX_APP_MODELS_DIR in
     # tests/visual/conftest.py), so the picture is the same whatever is installed.
-    "dx_app": {"settle_ms": _DEFAULT_SETTLE_MS},
+    "dxapp": {"settle_ms": _DEFAULT_SETTLE_MS},
     # The Dashboard's status cards show how far THIS host is set up (NPU, plugin, models
     # 0/17 → 17/17, sample videos), so running Stream Setup would change 8 baselines with no
     # code change. The capture answers /api/status with one fixed host instead — the cards are
     # still drawn and compared, only their numbers do not come from the machine.
-    "dx_stream": {"settle_ms": _DEFAULT_SETTLE_MS, "routes": {"**/api/status": {
+    "dxstream": {"settle_ms": _DEFAULT_SETTLE_MS, "routes": {"**/api/status": {
         "npu": {"ok": True, "devices": ["/dev/dxrt0"]},
         "gstreamer": {"ok": True, "installed": True, "plugin": True},
         "models": {"ok": False, "total": 17, "installed": 0, "missing": [], "installed_list": [],
@@ -51,7 +51,7 @@ SPECS: dict[str, dict] = {
     # The Setup panel shows whether THIS host has dxcom and the samples (collapsed "Setup ready"
     # vs the expanded install steps), so installing dxcom would change 8 baselines with no code change.
     # The capture answers both status endpoints with one fixed, not-yet-set-up host.
-    "dx_compiler": {"settle_ms": _DEFAULT_SETTLE_MS, "routes": {
+    "dxcompiler": {"settle_ms": _DEFAULT_SETTLE_MS, "routes": {
         "**/setup/status": {
             "dx_com_installed": False, "dx_com_version": None, "venv_path": None, "venv_python": None,
             "sample_models": {name: {"downloaded": False, "onnx_path": None, "config_path": None}
@@ -62,22 +62,22 @@ SPECS: dict[str, dict] = {
         "**/feature-check": {"compile": False, "setup_available": True,
                              "capabilities": {"node_selection": False}, "warnings": []},
     }},
-    "dx_modelzoo": {
+    "dxmodelzoo": {
         "settle_ms": _DEFAULT_SETTLE_MS,
         # These elements render slightly differently on each run, landing at 0.0205-0.0274% —
         # just over the 0.02% limit, so the gate would go red at random. Raising the limit
         # would also pass real regressions, so only the unstable elements are masked.
         #   #sortSelect       a native <select>'s value rendering wobbles per host and per run
-        #   .mz-dx-app-status the dx_app connection dot — its colour follows the poll result
+        #   .mz-dx-app-status the dxapp connection dot — its colour follows the poll result
         #   #catalogSubtitle  "synced <date>" — the date changes whenever the gitignored local
         #                     catalog cache is rebuilt, unrelated to code. The header chip covers
-        #                     the count; tests/dx_modelzoo/test_catalog_freshness.py the date.
+        #                     the count; tests/dxmodelzoo/test_catalog_freshness.py the date.
         "mask": ("#sortSelect", ".mz-dx-app-status", "#catalogSubtitle"),
     },
-    "dx_benchmark": {"settle_ms": _DEFAULT_SETTLE_MS},
-    "dx_planner": {
+    "dxbenchmark": {"settle_ms": _DEFAULT_SETTLE_MS},
+    "dxedgeguide": {
         "settle_ms": _DEFAULT_SETTLE_MS,
-        # Same failure as dx_modelzoo's #sortSelect, visible on the 1320-wide axis
+        # Same failure as dxmodelzoo's #sortSelect, visible on the 1320-wide axis
         # where TARGET FPS comes into frame: Chromium draws a native
         # <select>'s value through the host font stack, and the resolution wobbles
         # between runs of one commit. Measured — five captures of the same commit
@@ -88,14 +88,14 @@ SPECS: dict[str, dict] = {
         # for each to scroll into a viewport and go red.
         "mask": (".ops-select",),
     },
-    "dx_agent_dev": {
+    "dxagent": {
         "settle_ms": _DEFAULT_SETTLE_MS,
         # Showcase thumbnails are animated/lazily decoded, so a capture lands on
         # whichever frame happened to be up. Two captures taken back-to-back agree;
         # captures minutes apart drift 0.97-2.16%, so a stored baseline would not match.
         "mask": (".example-thumb",),
     },
-    "dx_monitor": {
+    "dxmonitor": {
         "settle_ms": _DEFAULT_SETTLE_MS,
         # Live NPU/system telemetry. Unmasked this module drifts 0.0788% between
         # two captures of the same commit; masked it is pixel-identical.
@@ -170,7 +170,7 @@ def responsive_baseline_name(module: str, width: int) -> str:
 # payloads (the catalog would show what THIS host has installed, the memory bar THIS host's NPU) and opens one
 # shipped example. ko is the locale axis here instead of es: the canvas draws CJK text itself (DX CJK fonts), which
 # a landing page never does.
-_GRAPH_FIX = Path(__file__).resolve().parents[1] / "dx_app" / "fixtures" / "graph"
+_GRAPH_FIX = Path(__file__).resolve().parents[1] / "dxapp" / "fixtures" / "graph"
 
 
 def _fixture(name: str):
@@ -179,7 +179,7 @@ def _fixture(name: str):
 
 PAGE_SPECS: dict[str, dict] = {
     "dx_app_graph": {
-        "module": "dx_app",
+        "module": "dxapp",
         "settle_ms": _DEFAULT_SETTLE_MS,
         "routes": {
             "**/api/graph/catalog*": _fixture("catalog.json"),
@@ -193,7 +193,7 @@ PAGE_SPECS: dict[str, dict] = {
     # Phase 2: a scenario template with logic blocks, its zone block selected (the inspector's schema form and zone
     # preview), the Templates and Logic palette groups, the run panel's Run once / Live tabs.
     "dx_app_graph_logic": {
-        "module": "dx_app",
+        "module": "dxapp",
         "settle_ms": _DEFAULT_SETTLE_MS,
         "routes": {
             "**/api/graph/catalog*": _fixture("visual_catalog_logic.json"),
@@ -208,7 +208,7 @@ PAGE_SPECS: dict[str, dict] = {
     },
     # Phase 3: the Export C++ project dialog over the cascade example, with the recorded plan (one model, one stub).
     "dx_app_graph_export": {
-        "module": "dx_app",
+        "module": "dxapp",
         "settle_ms": _DEFAULT_SETTLE_MS,
         "routes": {
             "**/api/graph/catalog*": _fixture("catalog.json"),

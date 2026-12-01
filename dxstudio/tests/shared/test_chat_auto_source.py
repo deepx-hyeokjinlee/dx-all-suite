@@ -37,7 +37,7 @@ def env(tmp_path, monkeypatch):
             p.write_text(json.dumps(rel[2]))
 
         def ask(self, lang="en"):
-            return "".join(E.ChatEngine(app_name="dx_app").stream("hello?", lang=lang))
+            return "".join(E.ChatEngine(app_name="dxapp").stream("hello?", lang=lang))
     return Env()
 
 
@@ -80,7 +80,7 @@ def test_a_saved_config_wins(env, monkeypatch):
 def test_status_reports_source_and_agents(env):
     E = importlib.import_module("shared.chat.engine")
     env.cli("claude", answer="x"); env.login("claude")
-    status = E.ChatEngine(app_name="dx_app").get_config_status()
+    status = E.ChatEngine(app_name="dxapp").get_config_status()
     assert status["configured"] is False
     assert status["source"] == {"kind": "auto", "provider": "agent-cli", "agent": "claude", "model": None}
     assert [a["name"] for a in status["agents"]][0] == "claude"

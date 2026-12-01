@@ -1,8 +1,8 @@
 """The home runs the agent without leaving the page — on the module's API.
 
-The home gets its own agent surface and dx_agent_dev keeps its own. That is two
+The home gets its own agent surface and dxagent keeps its own. That is two
 UIs, and it must not become two implementations: the launcher already reverse
-proxies the module at `/agent/`, so the home calls the same endpoints the module
+proxies the module at `/dxagent/`, so the home calls the same endpoints the module
 calls. Nothing about running an agent is reimplemented here.
 
 What is genuinely new is only the rendering. The stream is already typed —
@@ -44,14 +44,14 @@ def rule(selector: str) -> str:
 
 def test_the_home_calls_the_modules_endpoints_through_the_proxy():
     src = console()
-    for path in ("/agent/api/agent/run", "/agent/api/agent/cancel"):
+    for path in ("/dxagent/api/agent/run", "/dxagent/api/agent/cancel"):
         assert path in src, f"the home must reach the module at {path}"
 
 
 def test_no_new_server_route_was_added_for_this():
     """If the home needed its own agent endpoint, there would be two of them.
 
-    The launcher already proxies dx_agent_dev; adding a route here would mean
+    The launcher already proxies dxagent; adding a route here would mean
     the module's API and the home's could drift apart.
     """
     launcher = (ROOT / "launcher" / "launcher.py").read_text(encoding="utf-8")
@@ -60,10 +60,11 @@ def test_no_new_server_route_was_added_for_this():
     )
 
 
-def test_the_module_is_untouched_by_this_feature():
-    """dx_agent_dev keeps its own console. This branch does not edit it."""
+def test_home_consumes_the_module_api_without_loading_its_console_source():
+    """dxagent keeps its own console and the home uses its HTTP API."""
     src = console()
-    assert "dx_agent_dev/" not in src
+    assert "dxagent/static/" not in src
+    assert "dxagent/server.py" not in src
 
 
 # ── the split ───────────────────────────────────────────────────
@@ -131,7 +132,7 @@ def test_setup_is_decided_before_the_run_not_during_it():
     assert "is-running" in src, "nothing marks the view as busy"
     assert "agentChoice" in src, "the console must read the choice, not re-collect it"
     # Source comments may name the endpoint, so match the call itself.
-    assert "fetch('/agent/api/agent/models" not in src, (
+    assert "fetch('/dxagent/api/agent/models" not in src, (
         "the console must not fetch options — that endpoint needs ?agent= and "
         "returns no agent list"
     )
@@ -161,7 +162,7 @@ def test_sign_in_state_comes_from_the_adapter_that_owns_it():
     """
     setup = (ROOT / "launcher" / "static" / "home-agent-setup.js").read_text(encoding="utf-8")
     # The paths are built from one API base, so match the base and the route.
-    assert "'/agent/api/agent'" in setup, "the setup must go through the module's proxy"
+    assert "'/dxagent/api/agent'" in setup, "the setup must go through the module's proxy"
     assert "'/login/status?agent='" in setup, "the login hint must come from the module"
     assert "=== true" in setup and "=== false" in setup, (
         "unknown sign-in state must not be reported as signed out"

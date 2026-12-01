@@ -15,25 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 REQUIRED_LANGS = {"en", "ko", "ja", "zh-CN", "zh-TW"}
 BRAND_ALLOWLIST = {
     "dxstudio": "official product name",
-    "DX App": "official product name",
-    "DX Stream": "official product name",
+    "dxapp": "official product name",
+    "dxstream": "official product name",
     "DX Sandbox": "official product name",
-    "DX Model Zoo": "official product name",
-    "DX Compiler": "official product name",
-    "DX EdgeGuide": "official product name",
-    "DX Benchmark": "official product name",
-    "DX Monitor": "official product name",
+    "dxmodelzoo": "official product name",
+    "dxcompiler": "official product name",
+    "dxedgeguide": "official product name",
+    "dxbenchmark": "official product name",
+    "dxmonitor": "official product name",
     "SDK Library": "official product/documentation feature name",
 }
 MODULE_BRIDGE_FILES = {
-    "dx_app": ["dx_app/static/js/lang-refresh.js"],
-    "dx_stream": ["dx_stream/static/js/stream-lang-refresh.js"],
-    "dx_modelzoo": ["dx_modelzoo/static/js/i18n.js"],
-    "dx_compiler": ["dx_compiler/static/js/compiler-i18n.js"],
-    "dx_planner": ["dx_planner/static/js/i18n.js"],
-    "dx_benchmark": ["dx_benchmark/static/js/app.js"],
-    "dx_monitor": ["dx_monitor/static/js/i18n.js", "dx_monitor/static/js/dashboard.js"],
-    "dx_agent_dev": ["dx_agent_dev/static/js/console.js"],
+    "dxapp": ["dxapp/static/js/lang-refresh.js"],
+    "dxstream": ["dxstream/static/js/stream-lang-refresh.js"],
+    "dxmodelzoo": ["dxmodelzoo/static/js/i18n.js"],
+    "dxcompiler": ["dxcompiler/static/js/compiler-i18n.js"],
+    "dxedgeguide": ["dxedgeguide/static/js/i18n.js"],
+    "dxbenchmark": ["dxbenchmark/static/js/app.js"],
+    "dxmonitor": ["dxmonitor/static/js/i18n.js", "dxmonitor/static/js/dashboard.js"],
+    "dxagent": ["dxagent/static/js/console.js"],
 }
 SHARED_I18N = "shared/static/i18n.js"
 
@@ -56,7 +56,7 @@ def _read_module_source(module: str) -> str:
 
 
 def test_planner_i18n_js_has_commas_before_spanish_entries():
-    source = _read("dx_planner/static/js/i18n.js")
+    source = _read("dxedgeguide/static/js/i18n.js")
     missing = re.findall(r"'zh-TW':\s*'(?:\\.|[^'\\])*'\s*\n\s*es:", source)
     assert not missing, missing[:5]
 
@@ -117,17 +117,17 @@ def test_sdk_library_brand_subtitle_has_spanish():
 def test_shared_chat_error_response_supports_six_languages(lang, expected):
     from shared.chat.engine import ChatEngine
 
-    text = "".join(ChatEngine("dx_app")._error_response("Boom", "detail", lang=lang))
+    text = "".join(ChatEngine("dxapp")._error_response("Boom", "detail", lang=lang))
     assert expected in text
 
 
 @pytest.mark.parametrize(
     "template",
     [
-        "dx_compiler/templates/base.html",
-        "dx_benchmark/templates/index.html",
-        "dx_monitor/templates/index.html",
-        "dx_planner/templates/index.html",
+        "dxcompiler/templates/base.html",
+        "dxbenchmark/templates/index.html",
+        "dxmonitor/templates/index.html",
+        "dxedgeguide/templates/index.html",
     ],
 )
 def test_release_module_templates_start_with_english_lang(template):
@@ -190,7 +190,7 @@ class TestModuleBridgePatterns:
             "(DXI18n.onLangChange, _DX_I18N_CALLBACKS.push(...), or dx-lang-change listener)"
         )
 
-    @pytest.mark.parametrize("module", ["dx_app", "dx_modelzoo", "dx_stream"])
+    @pytest.mark.parametrize("module", ["dxapp", "dxmodelzoo", "dxstream"])
     def test_module_has_own_message_listener(self, module):
         """Modules with own postMessage handling or DXI18n.onLangChange must have local bridge."""
         source = _read_module_source(module)
@@ -210,30 +210,30 @@ class TestNoKoreanDefaults:
     """Critical: modules must not default to Korean."""
 
     def test_dx_stream_does_not_default_to_korean(self):
-        source = _read("dx_stream/static/js/stream-app.js") + _read("dx_stream/static/js/tutorial.js")
+        source = _read("dxstream/static/js/stream-app.js") + _read("dxstream/static/js/tutorial.js")
         assert "|| 'ko'" not in source, (
-            "dx_stream defaults to Korean — must use 'en'"
+            "dxstream defaults to Korean — must use 'en'"
         )
         assert '|| "ko"' not in source, (
-            "dx_stream defaults to Korean — must use 'en'"
+            "dxstream defaults to Korean — must use 'en'"
         )
 
     def test_dx_benchmark_tutorial_does_not_default_to_korean(self):
-        source = _read("dx_benchmark/static/js/tutorial.js")
+        source = _read("dxbenchmark/static/js/tutorial.js")
         assert "|| 'ko'" not in source, (
-            "dx_benchmark tutorial defaults to Korean — must use 'en'"
+            "dxbenchmark tutorial defaults to Korean — must use 'en'"
         )
         assert '|| "ko"' not in source, (
-            "dx_benchmark tutorial defaults to Korean — must use 'en'"
+            "dxbenchmark tutorial defaults to Korean — must use 'en'"
         )
 
     def test_dx_benchmark_i18n_does_not_default_to_korean(self):
-        source = _read("dx_benchmark/static/js/i18n.js")
+        source = _read("dxbenchmark/static/js/i18n.js")
         assert "|| 'ko'" not in source, (
-            "dx_benchmark i18n defaults to Korean — must use 'en'"
+            "dxbenchmark i18n defaults to Korean — must use 'en'"
         )
         assert '|| "ko"' not in source, (
-            "dx_benchmark i18n defaults to Korean — must use 'en'"
+            "dxbenchmark i18n defaults to Korean — must use 'en'"
         )
 
     def test_shared_tutorial_init_does_not_default_to_korean(self):
@@ -268,7 +268,7 @@ class TestCSSLanguageMarkers:
 
         Five per-language <span>s toggled by CSS would leak raw HTML into toasts and confirm dialogs, which use
         textContent, and a language without a span would show blank."""
-        source = _read("dx_stream/static/js/stream-app.js")
+        source = _read("dxstream/static/js/stream-app.js")
         body = source[source.index("_L: function("):]
         body = body[: body.index("}") + 1]
         assert "class=\"ko\"" not in body and "<span" not in body
@@ -280,15 +280,15 @@ class TestNoHardcodedCriticalText:
 
     def test_dx_monitor_dashboard_uses_i18n_for_labels(self):
         """Dashboard status labels should use T() or statusLabel() not raw strings."""
-        source = _read("dx_monitor/static/js/dashboard.js")
+        source = _read("dxmonitor/static/js/dashboard.js")
         # statusLabel function should exist for translatable labels
         assert "statusLabel(" in source or "T(" in source or "_t(" in source, (
-            "dx_monitor dashboard has no i18n function calls for status labels"
+            "dxmonitor dashboard has no i18n function calls for status labels"
         )
 
     def test_dx_benchmark_app_uses_i18n(self):
         """BenchApp empty states should use _t() or T()."""
-        source = _read("dx_benchmark/static/js/app.js")
+        source = _read("dxbenchmark/static/js/app.js")
         assert "_t(" in source or "T(" in source, (
-            "dx_benchmark app.js has no i18n function for user-visible text"
+            "dxbenchmark app.js has no i18n function for user-visible text"
         )

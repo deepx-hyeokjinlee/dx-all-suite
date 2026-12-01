@@ -1,4 +1,4 @@
-"""SDKREQ-481 [Benchmark] performance dashboard — DX Benchmark inside a real ./launcher.sh studio.
+"""SDKREQ-481 [Benchmark] performance dashboard — dxbenchmark inside a real ./launcher.sh studio.
 
 Benchmark shows the bundled benchmark data set (it does not run benchmarks itself).
 """

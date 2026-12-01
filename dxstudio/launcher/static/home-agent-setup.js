@@ -4,7 +4,7 @@
  * is signed in. Visible before you run, because a control you can only reach
  * after starting is a control you cannot use to decide whether to start.
  *
- * Every value here comes from dx_agent_dev. `GET /api/agent/status` already
+ * Every value here comes from dxagent. `GET /api/agent/status` already
  * returns, per detected agent: name, models, default_model, reasoning_efforts,
  * default_effort and authenticated. That is the whole form. Nothing is
  * hard-coded on this side — the effort levels in particular differ per agent
@@ -20,7 +20,7 @@
 
   var ns = window.DXLauncher = window.DXLauncher || {};
 
-  var API = '/agent/api/agent';
+  var API = '/dxagent/api/agent';
   var _agents = [];          // [{name, models, default_model, reasoning_efforts, default_effort, authenticated}]
   var _current = null;
 
@@ -179,7 +179,7 @@
 
   /* ── load ────────────────────────────────────────────────── */
 
-  /* One request is not enough. Home can open while the launcher is still starting modules; Agent Dev
+  /* One request is not enough. Home can open while the launcher is still starting modules; dxagent
      is not up yet and the proxy answers 502, and giving up there would hide the model picker depending
      on when the page loaded. Retry until it is ready (up to ~30 s), and ask once more on the
      studio-ready signal (dxstudio-ready). */
@@ -258,7 +258,7 @@
     out.textContent = parts.join(' \u00B7 ');
   }
 
-  /* What the console posts to /api/agent/run. mode takes Agent Dev's two values — Interactive (asks and
+  /* What the console posts to /api/agent/run. mode takes dxagent's two values — Interactive (asks and
      stops, continues on a reply) and Autopilot (runs to the end without asking). */
   function choice() {
     return {

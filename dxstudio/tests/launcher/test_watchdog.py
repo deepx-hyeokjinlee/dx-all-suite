@@ -116,7 +116,7 @@ class TestRestartEndpoint(unittest.TestCase):
             _handle_module_restart, _LAUNCHER_PROXY_PORTS,
         )
         # Register a fake module that's in _LAUNCHER_PROXY_PORTS
-        key = "dx_app"
+        key = "dxapp"
         port = _LAUNCHER_PROXY_PORTS[key]
         mock_proc = MagicMock(poll=MagicMock(return_value=1), pid=99996)
         _register_module(key, port=port, cwd="/fake", proc=mock_proc)
@@ -165,8 +165,8 @@ class TestModuleStatusAPI(unittest.TestCase):
             _register_module, _watchdog_registry, get_module_watchdog_status,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=None), pid=99995)
-        _register_module("dx_stream", port=59994, cwd="/fake", proc=mock_proc)
-        status = get_module_watchdog_status("dx_stream")
+        _register_module("dxstream", port=59994, cwd="/fake", proc=mock_proc)
+        status = get_module_watchdog_status("dxstream")
         self.assertIn("status", status)
         self.assertEqual(status["status"], "alive")
 
@@ -176,10 +176,10 @@ class TestModuleStatusAPI(unittest.TestCase):
             _register_module, get_module_watchdog_status,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=None), pid=99990)
-        _register_module("dx_app", port=59994, cwd="/fake/dx_app", proc=mock_proc)
-        status = get_module_watchdog_status("dx_app")
+        _register_module("dxapp", port=59994, cwd="/fake/dxapp", proc=mock_proc)
+        status = get_module_watchdog_status("dxapp")
         self.assertIn("path", status)
-        self.assertEqual(status["path"], "/app/")
+        self.assertEqual(status["path"], "/dxapp/")
 
 
 class TestModuleKeyAliases(unittest.TestCase):
@@ -200,12 +200,12 @@ class TestModuleKeyAliases(unittest.TestCase):
         """MODULE_KEY_ALIASES must map all JS short keys to dx_* keys."""
         from launcher.launcher import MODULE_KEY_ALIASES
         expected = {
-            "app": "dx_app",
-            "stream": "dx_stream",
-            "zoo": "dx_modelzoo",
-            "compiler": "dx_compiler",
-            "planner": "dx_planner",
-            "benchmark": "dx_benchmark",
+            "app": "dxapp",
+            "stream": "dxstream",
+            "zoo": "dxmodelzoo",
+            "compiler": "dxcompiler",
+            "planner": "dxedgeguide",
+            "benchmark": "dxbenchmark",
         }
         for short, canonical in expected.items():
             self.assertEqual(MODULE_KEY_ALIASES.get(short), canonical,
@@ -217,10 +217,10 @@ class TestModuleKeyAliases(unittest.TestCase):
             _register_module, get_module_watchdog_status,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=None), pid=99989)
-        _register_module("dx_app", port=59991, cwd="/fake/dx_app", proc=mock_proc)
+        _register_module("dxapp", port=59991, cwd="/fake/dxapp", proc=mock_proc)
         status = get_module_watchdog_status("app")
         self.assertEqual(status["status"], "alive")
-        self.assertEqual(status["module"], "dx_app")
+        self.assertEqual(status["module"], "dxapp")
 
     def test_restart_via_short_key(self):
         """_handle_module_restart accepts short JS key and restarts correctly."""
@@ -228,13 +228,13 @@ class TestModuleKeyAliases(unittest.TestCase):
             _register_module, _handle_module_restart, _LAUNCHER_PROXY_PORTS,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=1), pid=99988)
-        _register_module("dx_app", port=_LAUNCHER_PROXY_PORTS["dx_app"],
-                         cwd="/fake/dx_app", proc=mock_proc)
+        _register_module("dxapp", port=_LAUNCHER_PROXY_PORTS["dxapp"],
+                         cwd="/fake/dxapp", proc=mock_proc)
         from launcher.launcher import _watchdog_registry
-        _watchdog_registry["dx_app"]["status"] = "unavailable"
+        _watchdog_registry["dxapp"]["status"] = "unavailable"
         result = _handle_module_restart("app")
         self.assertTrue(result["ok"])
-        self.assertEqual(result["module"], "dx_app")
+        self.assertEqual(result["module"], "dxapp")
 
     def test_dx_prefix_keys_still_work(self):
         """Existing dx_* keys must continue to work."""
@@ -243,11 +243,11 @@ class TestModuleKeyAliases(unittest.TestCase):
             _LAUNCHER_PROXY_PORTS,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=None), pid=99987)
-        _register_module("dx_stream", port=_LAUNCHER_PROXY_PORTS["dx_stream"],
-                         cwd="/fake/dx_stream", proc=mock_proc)
-        status = get_module_watchdog_status("dx_stream")
+        _register_module("dxstream", port=_LAUNCHER_PROXY_PORTS["dxstream"],
+                         cwd="/fake/dxstream", proc=mock_proc)
+        status = get_module_watchdog_status("dxstream")
         self.assertEqual(status["status"], "alive")
-        result = _handle_module_restart("dx_stream")
+        result = _handle_module_restart("dxstream")
         self.assertTrue(result["ok"])
 
     def test_status_path_via_short_key(self):
@@ -256,10 +256,10 @@ class TestModuleKeyAliases(unittest.TestCase):
             _register_module, get_module_watchdog_status,
         )
         mock_proc = MagicMock(poll=MagicMock(return_value=None), pid=99986)
-        _register_module("dx_modelzoo", port=59993, cwd="/fake/dx_modelzoo", proc=mock_proc)
+        _register_module("dxmodelzoo", port=59993, cwd="/fake/dxmodelzoo", proc=mock_proc)
         status = get_module_watchdog_status("zoo")
         self.assertIn("path", status)
-        self.assertEqual(status["path"], "/zoo/")
+        self.assertEqual(status["path"], "/dxmodelzoo/")
 
 
 class TestWatchdogRestartFiring(unittest.TestCase):
@@ -504,11 +504,11 @@ class TestWatchdogConcurrencySafety(unittest.TestCase):
         import launcher.launcher as lmod
         proc = MagicMock(pid=77112)
         proc.poll.return_value = None
-        _register_module("dx_app", port=59812, cwd="/fake", proc=proc)
+        _register_module("dxapp", port=59812, cwd="/fake", proc=proc)
         with patch.object(lmod, "_is_port_open", return_value=True), \
                 patch.object(lmod, "_do_module_restart") as restart:
             _watchdog_check_once()
-            _handle_module_restart("dx_app")
+            _handle_module_restart("dxapp")
         restart.assert_called_once()
 
     def test_handle_restart_skips_when_already_restarting(self):
@@ -519,7 +519,7 @@ class TestWatchdogConcurrencySafety(unittest.TestCase):
             _register_module, _watchdog_registry,
             _handle_module_restart, _LAUNCHER_PROXY_PORTS, _watchdog_lock,
         )
-        key = "dx_app"
+        key = "dxapp"
         port = _LAUNCHER_PROXY_PORTS[key]
         mock_proc = MagicMock(poll=MagicMock(return_value=1), pid=77010)
         _register_module(key, port=port, cwd="/fake", proc=mock_proc)
@@ -551,7 +551,7 @@ class TestWatchdogConcurrencySafety(unittest.TestCase):
             _register_module, _watchdog_registry,
             _handle_module_restart, _LAUNCHER_PROXY_PORTS, _watchdog_lock,
         )
-        key = "dx_app"
+        key = "dxapp"
         port = _LAUNCHER_PROXY_PORTS[key]
         mock_proc = MagicMock(poll=MagicMock(return_value=1), pid=77006)
         _register_module(key, port=port, cwd="/fake", proc=mock_proc)
@@ -624,20 +624,19 @@ class TestProcsKeyConsistency(unittest.TestCase):
         _watchdog_stop()
         # Clean up any test keys from _procs
         for k in list(_procs.keys()):
-            if "DX App" in k or k == "dx_app":
+            if "dxapp" in k or k == "dxapp":
                 del _procs[k]
         os.environ.pop("DX_WATCHDOG_POLL_SECONDS", None)
         os.environ.pop("DX_WATCHDOG_RESTART_DEADLINE_SECONDS", None)
 
-    def test_stale_display_name_removed_after_restart(self):
-        """After watchdog restart via canonical key, the stale display-name
-        entry in _procs should be cleaned up."""
+    def test_identical_display_and_module_name_keeps_the_process_after_restart(self):
+        """Standard names share one process entry, which restart must retain."""
         from launcher.launcher import (
             _register_module, _procs, _do_module_restart, _watchdog_registry,
         )
         # Simulate initial boot: _procs has display name
-        display_name = "DX App"
-        canonical = "dx_app"
+        display_name = "dxapp"
+        canonical = "dxapp"
         mock_proc = MagicMock(poll=MagicMock(return_value=1), pid=88810)
         _procs[display_name] = mock_proc
         _register_module(canonical, port=59910, cwd="/fake", proc=mock_proc)
@@ -655,11 +654,8 @@ class TestProcsKeyConsistency(unittest.TestCase):
 
             _do_module_restart(canonical, entry)
 
-            # Stale display-name entry must not remain
-            self.assertNotIn(display_name, _procs,
-                             "Stale display-name key must be removed from _procs")
-            # Canonical key should exist
             self.assertIn(canonical, _procs)
+            self.assertIs(_procs[canonical], new_proc)
 
 
 class TestRetryModuleLaunchContract(unittest.TestCase):

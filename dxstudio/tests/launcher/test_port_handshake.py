@@ -18,14 +18,14 @@ def _launcher_mod():
 
 def test_await_reported_port_reads_int(tmp_path):
     launcher = _launcher_mod()
-    pf = tmp_path / "dx_app.port"
+    pf = tmp_path / "dxapp.port"
     pf.write_text("54321")
     assert launcher._await_reported_port(str(pf), timeout=2) == 54321
 
 
 def test_await_reported_port_waits_then_reads(tmp_path):
     launcher = _launcher_mod()
-    pf = tmp_path / "dx_stream.port"
+    pf = tmp_path / "dxstream.port"
 
     def _writer():
         time.sleep(0.3)
@@ -43,8 +43,8 @@ def test_await_reported_port_timeout_returns_none(tmp_path):
 
 def test_port_file_path_under_ports_dir():
     launcher = _launcher_mod()
-    p = Path(launcher._port_file("dx_app"))
-    assert p.name == "dx_app.port"
+    p = Path(launcher._port_file("dxapp"))
+    assert p.name == "dxapp.port"
     assert p.parent.name == ".ports"
 
 
@@ -54,7 +54,7 @@ def test_referer_targets_are_server_ids_resolved_via_live_map():
     launcher = _launcher_mod()
     targets = launcher.LauncherHandler._SUBAPP_REFERER_TARGETS
     ids = {sid for _prefix, sid, _inj in targets}
-    assert {"dx_app", "dx_modelzoo", "dx_stream", "dx_compiler", "dx_agent_dev"} <= ids
+    assert {"dxapp", "dxmodelzoo", "dxstream", "dxcompiler", "dxagent"} <= ids
     for _prefix, sid, _inj in targets:
         assert sid in launcher._LAUNCHER_PROXY_PORTS, f"{sid} not in proxy map"
 
@@ -70,7 +70,7 @@ def test_restart_updates_entry_to_new_ephemeral_port(monkeypatch):
         def poll(self):
             return 0
 
-    sid = "dx_stream"
+    sid = "dxstream"
     launcher._LAUNCHER_PROXY_PORTS[sid] = 41111
     entry = {
         "port": 41111,

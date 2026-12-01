@@ -1,6 +1,6 @@
 """The shared chrome icons are drawn on screen from the sprite.
 
-Checks the launcher and one module (dx_app); the toolbar, chat and tutorial list are the same code in both.
+Checks the launcher and one module (dxapp); the toolbar, chat and tutorial list are the same code in both.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def browser():
     pw.stop()
 
 
-@pytest.fixture(scope="module", params=["launcher", "dx_app"])
+@pytest.fixture(scope="module", params=["launcher", "dxapp"])
 def page(browser, request):
     srv, port = start_module_server(request.param)
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")

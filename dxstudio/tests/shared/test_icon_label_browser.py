@@ -16,7 +16,7 @@ from tests.server_helpers import start_module_server  # noqa: E402
 def test_an_icon_label_keeps_its_icon_across_a_language_switch():
     from playwright.sync_api import sync_playwright
 
-    srv, port = start_module_server("dx_compiler")
+    srv, port = start_module_server("dxcompiler")
     pw = sync_playwright().start()
     br = pw.chromium.launch(headless=True)
     try:

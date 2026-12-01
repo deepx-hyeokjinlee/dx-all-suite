@@ -74,8 +74,8 @@ def test_the_launcher_menu_switches_the_whole_studio(pages, lang, home):
     page.locator(f'.dx-lang-menu .dx-lang-item[data-lang="{lang}"]').click()
     page.wait_for_function("(l) => document.documentElement.lang === l", arg=lang, timeout=15000)
     compiler.wait_for_function("(l) => window.DXI18n && DXI18n.lang === l", arg=lang, timeout=15000)
-    page.evaluate("() => DXLauncher.launch('dx_monitor')")
-    monitor = module_frame(page, "dx_monitor")
+    page.evaluate("() => DXLauncher.launch('dxmonitor')")
+    monitor = module_frame(page, "dxmonitor")
     monitor.wait_for_function("(l) => window.DXI18n && DXI18n.lang === l", arg=lang, timeout=15000)
     page.wait_for_function(
         "(t) => document.querySelector('#navTabs .nav-tab.home-btn')?.title === t", arg=home, timeout=15000)

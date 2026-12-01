@@ -5,7 +5,7 @@
  * Usage:
  *   <link rel="stylesheet" href="/static/shared/chat-widget.css">
  *   <script src="/static/shared/chat-widget.js"></script>
- *   <script>DXChat.init({ appName: 'dx_app' });</script>
+ *   <script>DXChat.init({ appName: 'dxapp' });</script>
  */
 
 window._DX_CHAT_I18N = window._DX_CHAT_I18N || {
@@ -80,77 +80,77 @@ window._DX_CHAT_HEADER_TITLES = window._DX_CHAT_HEADER_TITLES || {
     'zh-CN': 'dxstudio 帮助',
     'zh-TW': 'dxstudio 說明',
   },
-  dx_app: {
-    en: 'DX App Help',
-    ko: 'DX App 도움말',
-    ja: 'DX Appヘルプ',
-    es: 'Ayuda DX App',
-    'zh-CN': 'DX App 帮助',
-    'zh-TW': 'DX App 說明',
+  dxapp: {
+    en: 'dxapp Help',
+    ko: 'dxapp 도움말',
+    ja: 'dxappヘルプ',
+    es: 'Ayuda dxapp',
+    'zh-CN': 'dxapp 帮助',
+    'zh-TW': 'dxapp 說明',
   },
-  dx_stream: {
-    en: 'DX Stream Help',
-    ko: 'DX Stream 도움말',
-    ja: 'DX Streamヘルプ',
-    es: 'Ayuda DX Stream',
-    'zh-CN': 'DX Stream 帮助',
-    'zh-TW': 'DX Stream 說明',
+  dxstream: {
+    en: 'dxstream Help',
+    ko: 'dxstream 도움말',
+    ja: 'dxstreamヘルプ',
+    es: 'Ayuda dxstream',
+    'zh-CN': 'dxstream 帮助',
+    'zh-TW': 'dxstream 說明',
   },
-  dx_compiler: {
-    en: 'DX Compiler Help',
-    ko: 'DX Compiler 도움말',
-    ja: 'DX Compilerヘルプ',
-    es: 'Ayuda DX Compiler',
-    'zh-CN': 'DX Compiler 帮助',
-    'zh-TW': 'DX Compiler 說明',
+  dxcompiler: {
+    en: 'dxcompiler Help',
+    ko: 'dxcompiler 도움말',
+    ja: 'dxcompilerヘルプ',
+    es: 'Ayuda dxcompiler',
+    'zh-CN': 'dxcompiler 帮助',
+    'zh-TW': 'dxcompiler 說明',
   },
-  dx_planner: {
-    en: 'DX EdgeGuide Help',
-    ko: 'DX EdgeGuide 도움말',
-    ja: 'DX EdgeGuideヘルプ',
-    es: 'Ayuda DX EdgeGuide',
-    'zh-CN': 'DX EdgeGuide 帮助',
-    'zh-TW': 'DX EdgeGuide 說明',
+  dxedgeguide: {
+    en: 'dxedgeguide Help',
+    ko: 'dxedgeguide 도움말',
+    ja: 'dxedgeguideヘルプ',
+    es: 'Ayuda dxedgeguide',
+    'zh-CN': 'dxedgeguide 帮助',
+    'zh-TW': 'dxedgeguide 說明',
   },
-  dx_benchmark: {
-    en: 'DX Benchmark Help',
-    ko: 'DX Benchmark 도움말',
-    ja: 'DX Benchmarkヘルプ',
-    es: 'Ayuda DX Benchmark',
-    'zh-CN': 'DX Benchmark 帮助',
-    'zh-TW': 'DX Benchmark 說明',
+  dxbenchmark: {
+    en: 'dxbenchmark Help',
+    ko: 'dxbenchmark 도움말',
+    ja: 'dxbenchmarkヘルプ',
+    es: 'Ayuda dxbenchmark',
+    'zh-CN': 'dxbenchmark 帮助',
+    'zh-TW': 'dxbenchmark 說明',
   },
-  dx_monitor: {
-    en: 'DX Monitor Help',
-    ko: 'DX Monitor 도움말',
-    ja: 'DX Monitorヘルプ',
-    es: 'Ayuda DX Monitor',
-    'zh-CN': 'DX Monitor 帮助',
-    'zh-TW': 'DX Monitor 說明',
+  dxmonitor: {
+    en: 'dxmonitor Help',
+    ko: 'dxmonitor 도움말',
+    ja: 'dxmonitorヘルプ',
+    es: 'Ayuda dxmonitor',
+    'zh-CN': 'dxmonitor 帮助',
+    'zh-TW': 'dxmonitor 說明',
   },
-  dx_modelzoo: {
-    en: 'DX Model Zoo Help',
-    ko: 'DX Model Zoo 도움말',
-    ja: 'DX Model Zooヘルプ',
-    es: 'Ayuda DX Model Zoo',
-    'zh-CN': 'DX Model Zoo 帮助',
-    'zh-TW': 'DX Model Zoo 說明',
+  dxmodelzoo: {
+    en: 'dxmodelzoo Help',
+    ko: 'dxmodelzoo 도움말',
+    ja: 'dxmodelzooヘルプ',
+    es: 'Ayuda dxmodelzoo',
+    'zh-CN': 'dxmodelzoo 帮助',
+    'zh-TW': 'dxmodelzoo 說明',
   },
-  dx_agent_dev: {
-    en: 'Agent Dev Help',
-    ko: 'Agent Dev 도움말',
-    ja: 'Agent Devヘルプ',
-    es: 'Ayuda Agent Dev',
-    'zh-CN': 'Agent Dev 帮助',
-    'zh-TW': 'Agent Dev 說明',
+  dxagent: {
+    en: 'dxagent Help',
+    ko: 'dxagent 도움말',
+    ja: 'dxagentヘルプ',
+    es: 'Ayuda dxagent',
+    'zh-CN': 'dxagent 帮助',
+    'zh-TW': 'dxagent 說明',
   },
-  dx_edge: {
-    en: 'DX Cloud Help',
-    ko: 'DX Cloud 도움말',
-    ja: 'DX Cloudヘルプ',
-    es: 'Ayuda DX Cloud',
-    'zh-CN': 'DX Cloud 帮助',
-    'zh-TW': 'DX Cloud 說明',
+  dxcloud: {
+    en: 'dxcloud Help',
+    ko: 'dxcloud 도움말',
+    ja: 'dxcloudヘルプ',
+    es: 'Ayuda dxcloud',
+    'zh-CN': 'dxcloud 帮助',
+    'zh-TW': 'dxcloud 說明',
   },
   sdk_library: {
     en: 'SDK Library Help',
@@ -213,7 +213,7 @@ const DXChat = (() => {
       }
       return;
     }
-    _appName = (opts && opts.appName) || 'dx_app';
+    _appName = (opts && opts.appName) || 'dxapp';
     _headerTitle = (opts && opts.headerTitle)
       || (window._DX_CHAT_HEADER_TITLES && window._DX_CHAT_HEADER_TITLES[_appName])
       || null;
@@ -457,7 +457,7 @@ const DXChat = (() => {
     if (_open) {
       _els.input.focus();
       _scrollBottom();
-      _checkConfig();   // who answers can change elsewhere (Home · Agent Dev pick the Studio agent) — read it again
+      _checkConfig();   // who answers can change elsewhere (Home · dxagent pick the Studio agent) — read it again
     }
   }
 
@@ -833,13 +833,13 @@ const DXChat = (() => {
 
   // Model chooser — three controls share the "Model" row:
   //   settingsModelSelect   primary styled dropdown (API presets / agent list / local models)
-  //   agentModelSelect      agent-cli only: the chosen agent's model list (like dx_agent_dev)
+  //   agentModelSelect      agent-cli only: the chosen agent's model list (like dxagent)
   //   settingsModel (text)  free-text override (API "Custom…" / custom endpoint / no-runtime)
   function _fetchAgentModels(agent, current) {
     var sel = _els.agentModelSelect;
     if (!sel) return;
-    // Cross-module: /agent/* is proxied to dx_agent_dev by the launcher (same origin).
-    fetch('/agent/api/agent/models?agent=' + encodeURIComponent(agent))
+    // Cross-module: /agent/* is proxied to dxagent by the launcher (same origin).
+    fetch('/dxagent/api/agent/models?agent=' + encodeURIComponent(agent))
       .then(function (r) { return r.json(); })
       .then(function (d) {
         /* Drop a list that arrives late for another agent — otherwise a slow copilot list could land under
@@ -1059,7 +1059,19 @@ const DXChat = (() => {
 
   function _loadHistory() {
     try {
-      const raw = sessionStorage.getItem('dx-chat-history-' + _appName);
+      const legacyNames = {
+        dxapp: 'dx_app', dxstream: 'dx_stream', dxmodelzoo: 'dx_modelzoo',
+        dxcompiler: 'dx_compiler', dxedgeguide: 'dx_planner', dxbenchmark: 'dx_benchmark',
+        dxmonitor: 'dx_monitor', dxagent: 'dx_agent_dev', dxcloud: 'dx_edge',
+      };
+      const key = 'dx-chat-history-' + _appName;
+      let raw = sessionStorage.getItem(key);
+      if (raw === null && legacyNames[_appName]) {
+        raw = sessionStorage.getItem('dx-chat-history-' + legacyNames[_appName]);
+        if (raw !== null) {
+          try { sessionStorage.setItem(key, raw); } catch (e) { /* keep readable history if storage is full */ }
+        }
+      }
       _history = raw ? JSON.parse(raw) : [];
     } catch (e) {
       _history = [];

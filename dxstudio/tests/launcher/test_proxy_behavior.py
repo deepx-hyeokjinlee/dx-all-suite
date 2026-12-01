@@ -65,11 +65,11 @@ def test_proxy_preserves_reverse_proxy_forwarded_host(live_server, monkeypatch):
     target = ThreadingHTTPServer(("127.0.0.1", 0), TargetHandler)
     thread = threading.Thread(target=target.serve_forever, daemon=True)
     thread.start()
-    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dx_app", target.server_address[1])
+    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dxapp", target.server_address[1])
     try:
         resp = _get(
             live_server["base"],
-            "/app/api/health",
+            "/dxapp/api/health",
             headers={"X-Forwarded-Host": "studio.example.com", "X-Forwarded-Proto": "https"},
         )
         assert resp.status == 200
@@ -99,9 +99,9 @@ def test_proxy_does_not_inject_auth_fetch_bridge(live_server, monkeypatch):
     target = ThreadingHTTPServer(("127.0.0.1", 0), TargetHandler)
     thread = threading.Thread(target=target.serve_forever, daemon=True)
     thread.start()
-    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dx_app", target.server_address[1])
+    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dxapp", target.server_address[1])
     try:
-        resp = _get(live_server["base"], "/app/")
+        resp = _get(live_server["base"], "/dxapp/")
         html = resp.read().decode()
     finally:
         target.shutdown()
@@ -137,7 +137,7 @@ class _ChunkedTarget(BaseHTTPRequestHandler):
         self.wfile.flush()
 
 
-@pytest.mark.parametrize("path", ["/app/api/chat", "/app/api/stream_lines"])
+@pytest.mark.parametrize("path", ["/dxapp/api/chat", "/dxapp/api/stream_lines"])
 def test_a_streamed_response_ends_and_headers_are_not_doubled(live_server, monkeypatch, path):
     """A Chat answer relayed by the proxy must end where the module's stream ends, with no duplicated headers
     (Server / Date / Cache-Control / X-Accel-Buffering). A de-chunked stream relayed with neither a length nor
@@ -148,7 +148,7 @@ def test_a_streamed_response_ends_and_headers_are_not_doubled(live_server, monke
 
     target = ThreadingHTTPServer(("127.0.0.1", 0), _ChunkedTarget)
     threading.Thread(target=target.serve_forever, daemon=True).start()
-    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dx_app", target.server_address[1])
+    monkeypatch.setitem(lmod._LAUNCHER_PROXY_PORTS, "dxapp", target.server_address[1])
     host, port = live_server["base"].rsplit("/", 1)[-1].split(":")
     conn = http.client.HTTPConnection(host, int(port), timeout=5)
     try:

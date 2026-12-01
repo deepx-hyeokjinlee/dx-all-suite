@@ -122,7 +122,7 @@ def test_nav_tab_config_contains_expected_entries():
     config_match = re.search(r"NAV_TAB_CONFIG\s*=\s*\[(.*?)\];", src, re.DOTALL)
     assert config_match, "NAV_TAB_CONFIG must exist"
     config_body = config_match.group(1)
-    expected_apps = ["app", "stream", "zoo", "compiler", "planner", "benchmark", "dx_monitor", "sdk-library", "about"]
+    expected_apps = ["app", "stream", "zoo", "compiler", "planner", "benchmark", "dxmonitor", "sdk-library", "about"]
     for app_name in expected_apps:
         assert f"'{app_name}'" in config_body or f'"{app_name}"' in config_body, \
             f"NAV_TAB_CONFIG must include {app_name}"
@@ -331,7 +331,7 @@ class TestShowSdkRouteContract:
         expected = [
             "sdk-library", "about",
             "app", "stream", "zoo",
-            "compiler", "planner", "benchmark", "dx_monitor",
+            "compiler", "planner", "benchmark", "dxmonitor",
         ]
         for name in expected:
             assert f"'{name}'" in config_body or f'"{name}"' in config_body, \
@@ -399,7 +399,7 @@ def test_show_sdk_does_not_commit_history_on_popstate():
 
 
 def test_renamed_module_paths_still_open_the_module():
-    """DX Cloud moved from /edge/ to /cloud/; old bookmarks and refreshes must land there, not home."""
+    """dxcloud moved from /edge/ to /cloud/; old bookmarks and refreshes must land there, not home."""
     import json
     import shutil
     import subprocess
@@ -415,21 +415,21 @@ def test_renamed_module_paths_still_open_the_module():
     assert "legacyPath(" in restore
     assert "history.replaceState" in restore, "the address bar must switch to the new path"
     script = ("var window = {}; " + state + "\nvar ns = window.DXLauncher;\n" + fn.group(0)
-              + "\nconsole.log(JSON.stringify(['/edge', '/edge/', '/edge/guide', '/cloud/', '/edgeguide', '/']"
+              + "\nconsole.log(JSON.stringify(['/edge', '/edge/', '/edge/guide', '/dxcloud/', '/edgeguide', '/']"
               + ".map(legacyPath)));")
     out = subprocess.run([node, "-e", script], capture_output=True, text=True, check=True).stdout
-    assert json.loads(out) == ["/cloud", "/cloud/", "/cloud/guide", "/cloud/", "/edgeguide", "/"]
+    assert json.loads(out) == ["/dxcloud", "/dxcloud/", "/dxcloud/guide", "/dxcloud/", "/edgeguide", "/"]
 
 
 def test_the_address_bar_uses_the_module_path_not_its_js_key():
-    """DX Cloud's JS key is 'edge' but its path is /cloud/; clicking it must put /cloud in the URL."""
+    """dxcloud's JS key is 'edge' but its path is /cloud/; clicking it must put /cloud in the URL."""
     frame = _read("launcher-app-frame.js")
     assert "var historyUrl = '/' + appKey;" not in frame
     assert re.search(r"var historyUrl = ns\.APP_PATHS\[appKey\]", frame)
 
 
 def test_deep_links_into_a_module_keep_their_subpath_and_hash():
-    """/cloud/guide#compiler-cfn-3 opened directly must load that page and step, also after the boot-ready reload."""
+    """/dxcloud/guide#compiler-cfn-3 opened directly must load that page and step, also after the boot-ready reload."""
     frame = _read("launcher-app-frame.js")
     restore = re.search(r"function\s+restoreFromLocation\b.*?_showHome\(\);", frame, re.DOTALL).group(0)
     assert re.search(r"_showApp\(appKey, \{[^}]*hash: loc\.hash", restore), "restore must pass the URL hash on"

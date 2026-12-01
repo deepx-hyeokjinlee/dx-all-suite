@@ -310,7 +310,7 @@
 
   // ── Shared HW stream (single EventSource owned by the launcher shell) ───────
   // The NPU-monitor widget is injected into every module page AND this shell. If
-  // each opened its own EventSource to /dx_monitor/api/hw_stream, the kept-alive
+  // each opened its own EventSource to /dxmonitor/api/hw_stream, the kept-alive
   // module iframes would hold one permanent connection EACH; a handful exhausts the
   // browser's ~6-connections-per-origin limit (all modules are proxied through one
   // origin), and then module navigation + health-checks starve and time out. So the
@@ -328,7 +328,7 @@
   function _startHwPoll() {
     if (_hwPoll) return;
     _hwPoll = setInterval(function () {
-      fetch('/dx_monitor/api/hw_status', { cache: 'no-store' })
+      fetch('/dxmonitor/api/hw_status', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(_dispatchHw)
         .catch(function () {});
@@ -341,7 +341,7 @@
     _hwStarted = true;
     (function connect() {
       try {
-        _hwSse = new EventSource('/dx_monitor/api/hw_stream');
+        _hwSse = new EventSource('/dxmonitor/api/hw_stream');
       } catch (e) { _startHwPoll(); return; }
       _hwSse.onmessage = function (ev) {
         _stopHwPoll();   // live stream restored — drop the fallback poll
@@ -792,7 +792,7 @@
 
         if (!needsLoad) {
           finishModuleEntry(appKey, iframe);
-          /* The page was kept, not loaded: tell it it is on screen again (Agent Dev picks up a run started
+          /* The page was kept, not loaded: tell it it is on screen again (dxagent picks up a run started
              elsewhere while it was hidden). */
           try { iframe.contentWindow.postMessage({ type: 'dx-module-shown' }, '*'); } catch (e) {}
           return;
@@ -890,15 +890,15 @@
      980px, fits at 1440). Emoji and a "DX " prefix carry no information here:
      everything on this strip is DX, and the home module list already shows icons. */
   var NAV_TAB_LABELS = {
-    app: 'App',
-    stream: 'Stream',
-    zoo: 'Model Zoo',
-    compiler: 'Compiler',
-    planner: 'EdgeGuide',
-    benchmark: 'Benchmark',
-    dx_monitor: 'Monitor',
-    agent: 'Agent Dev',
-    edge: 'Cloud',
+    app: 'dxapp',
+    stream: 'dxstream',
+    zoo: 'dxmodelzoo',
+    compiler: 'dxcompiler',
+    planner: 'dxedgeguide',
+    benchmark: 'dxbenchmark',
+    dxmonitor: 'dxmonitor',
+    agent: 'dxagent',
+    edge: 'dxcloud',
     'sdk-library': 'SDK Library',
     about: 'About',
   };
@@ -909,7 +909,7 @@
     { app: 'compiler', label: NAV_TAB_LABELS.compiler, action: function() { launch('compiler'); }, activeClass: 'active' },
     { app: 'planner', label: NAV_TAB_LABELS.planner, action: function() { launch('planner'); }, activeClass: 'active' },
     { app: 'benchmark', label: NAV_TAB_LABELS.benchmark, action: function() { launch('benchmark'); }, activeClass: 'active' },
-    { app: 'dx_monitor', label: NAV_TAB_LABELS.dx_monitor, action: function() { launch('dx_monitor'); }, activeClass: 'active' },
+    { app: 'dxmonitor', label: NAV_TAB_LABELS.dxmonitor, action: function() { launch('dxmonitor'); }, activeClass: 'active' },
     { app: 'agent', label: NAV_TAB_LABELS.agent, action: function() { launch('agent'); }, activeClass: 'active' },
     { app: 'edge', label: NAV_TAB_LABELS.edge, action: function() { launch('edge'); }, activeClass: 'active' },
     { app: 'sdk-library', label: NAV_TAB_LABELS['sdk-library'], action: showSdkLibrary, activeClass: 'active' },
@@ -917,28 +917,28 @@
   ];
   var MODULE_LABEL_LANGS = ['en', 'ko', 'ja', 'zh-CN', 'zh-TW', 'es'];
   var MODULE_LABEL_MATRIX = {
-    app: { en: 'DX App', ko: 'DX App', ja: 'DX App', 'zh-CN': 'DX App', 'zh-TW': 'DX App', es: 'DX App' },
-    stream: { en: 'DX Stream', ko: 'DX Stream', ja: 'DX Stream', 'zh-CN': 'DX Stream', 'zh-TW': 'DX Stream', es: 'DX Stream' },
-    zoo: { en: 'Model Zoo', ko: 'Model Zoo', ja: 'Model Zoo', 'zh-CN': 'Model Zoo', 'zh-TW': 'Model Zoo', es: 'Model Zoo' },
-    compiler: { en: 'Compiler', ko: 'Compiler', ja: 'コンパイラ', 'zh-CN': '编译器', 'zh-TW': '編譯器', es: 'Compilador' },
-    planner: { en: 'EdgeGuide', ko: 'EdgeGuide', ja: 'EdgeGuide', 'zh-CN': 'EdgeGuide', 'zh-TW': 'EdgeGuide', es: 'EdgeGuide' },
-    benchmark: { en: 'Benchmark', ko: 'Benchmark', ja: 'ベンチマーク', 'zh-CN': 'Benchmark', 'zh-TW': 'Benchmark', es: 'Benchmark' },
-    dx_monitor: { en: 'Monitor', ko: 'Monitor', ja: 'モニター', 'zh-CN': '监控', 'zh-TW': '監控', es: 'Monitor' },
-    agent: { en: 'Agent Dev', ko: 'Agent Dev', ja: 'Agent Dev', 'zh-CN': 'Agent Dev', 'zh-TW': 'Agent Dev', es: 'Agent Dev' },
-    edge: { en: 'Cloud', ko: 'Cloud', ja: 'Cloud', 'zh-CN': 'Cloud', 'zh-TW': 'Cloud', es: 'Cloud' },
+    app: { en: 'dxapp', ko: 'dxapp', ja: 'dxapp', 'zh-CN': 'dxapp', 'zh-TW': 'dxapp', es: 'dxapp' },
+    stream: { en: 'dxstream', ko: 'dxstream', ja: 'dxstream', 'zh-CN': 'dxstream', 'zh-TW': 'dxstream', es: 'dxstream' },
+    zoo: { en: 'dxmodelzoo', ko: 'dxmodelzoo', ja: 'dxmodelzoo', 'zh-CN': 'dxmodelzoo', 'zh-TW': 'dxmodelzoo', es: 'dxmodelzoo' },
+    compiler: { en: 'dxcompiler', ko: 'dxcompiler', ja: 'dxcompiler', 'zh-CN': 'dxcompiler', 'zh-TW': 'dxcompiler', es: 'dxcompiler' },
+    planner: { en: 'dxedgeguide', ko: 'dxedgeguide', ja: 'dxedgeguide', 'zh-CN': 'dxedgeguide', 'zh-TW': 'dxedgeguide', es: 'dxedgeguide' },
+    benchmark: { en: 'dxbenchmark', ko: 'dxbenchmark', ja: 'dxbenchmark', 'zh-CN': 'dxbenchmark', 'zh-TW': 'dxbenchmark', es: 'dxbenchmark' },
+    dxmonitor: { en: 'dxmonitor', ko: 'dxmonitor', ja: 'dxmonitor', 'zh-CN': 'dxmonitor', 'zh-TW': 'dxmonitor', es: 'dxmonitor' },
+    agent: { en: 'dxagent', ko: 'dxagent', ja: 'dxagent', 'zh-CN': 'dxagent', 'zh-TW': 'dxagent', es: 'dxagent' },
+    edge: { en: 'dxcloud', ko: 'dxcloud', ja: 'dxcloud', 'zh-CN': 'dxcloud', 'zh-TW': 'dxcloud', es: 'dxcloud' },
     'sdk-library': { en: 'SDK Library', ko: 'SDK 라이브러리', ja: 'SDK ライブラリ', 'zh-CN': 'SDK 库', 'zh-TW': 'SDK 庫', es: 'Biblioteca SDK' },
     about: { en: 'About DEEPX', ko: 'DEEPX 소개', ja: 'DEEPXについて', 'zh-CN': '关于 DEEPX', 'zh-TW': '關於 DEEPX', es: 'Acerca de DEEPX' },
   };
   var MODULE_ORBITAL_MATRIX = {
-    app: { en: 'DX App', ko: 'DX App', ja: 'DX App', 'zh-CN': 'DX App', 'zh-TW': 'DX App', es: 'DX App' },
-    stream: { en: 'DX Stream', ko: 'DX Stream', ja: 'DX Stream', 'zh-CN': 'DX Stream', 'zh-TW': 'DX Stream', es: 'DX Stream' },
-    zoo: { en: 'DX Model Zoo', ko: 'DX Model Zoo', ja: 'DX Model Zoo', 'zh-CN': 'DX Model Zoo', 'zh-TW': 'DX Model Zoo', es: 'DX Model Zoo' },
-    compiler: { en: 'DX Compiler', ko: 'DX Compiler', ja: 'DX Compiler', 'zh-CN': 'DX Compiler', 'zh-TW': 'DX Compiler', es: 'DX Compiler' },
-    planner: { en: 'DX EdgeGuide', ko: 'DX EdgeGuide', ja: 'DX EdgeGuide', 'zh-CN': 'DX EdgeGuide', 'zh-TW': 'DX EdgeGuide', es: 'DX EdgeGuide' },
-    benchmark: { en: 'DX Benchmark', ko: 'DX Benchmark', ja: 'DX Benchmark', 'zh-CN': 'DX Benchmark', 'zh-TW': 'DX Benchmark', es: 'DX Benchmark' },
-    dx_monitor: { en: 'DX Monitor', ko: 'DX Monitor', ja: 'DX Monitor', 'zh-CN': 'DX Monitor', 'zh-TW': 'DX Monitor', es: 'DX Monitor' },
-    agent: { en: 'DX Agent Dev', ko: 'DX Agent Dev', ja: 'DX Agent Dev', 'zh-CN': 'DX Agent Dev', 'zh-TW': 'DX Agent Dev', es: 'DX Agent Dev' },
-    edge: { en: 'DX Cloud', ko: 'DX Cloud', ja: 'DX Cloud', 'zh-CN': 'DX Cloud', 'zh-TW': 'DX Cloud', es: 'DX Cloud' },
+    app: { en: 'dxapp', ko: 'dxapp', ja: 'dxapp', 'zh-CN': 'dxapp', 'zh-TW': 'dxapp', es: 'dxapp' },
+    stream: { en: 'dxstream', ko: 'dxstream', ja: 'dxstream', 'zh-CN': 'dxstream', 'zh-TW': 'dxstream', es: 'dxstream' },
+    zoo: { en: 'dxmodelzoo', ko: 'dxmodelzoo', ja: 'dxmodelzoo', 'zh-CN': 'dxmodelzoo', 'zh-TW': 'dxmodelzoo', es: 'dxmodelzoo' },
+    compiler: { en: 'dxcompiler', ko: 'dxcompiler', ja: 'dxcompiler', 'zh-CN': 'dxcompiler', 'zh-TW': 'dxcompiler', es: 'dxcompiler' },
+    planner: { en: 'dxedgeguide', ko: 'dxedgeguide', ja: 'dxedgeguide', 'zh-CN': 'dxedgeguide', 'zh-TW': 'dxedgeguide', es: 'dxedgeguide' },
+    benchmark: { en: 'dxbenchmark', ko: 'dxbenchmark', ja: 'dxbenchmark', 'zh-CN': 'dxbenchmark', 'zh-TW': 'dxbenchmark', es: 'dxbenchmark' },
+    dxmonitor: { en: 'dxmonitor', ko: 'dxmonitor', ja: 'dxmonitor', 'zh-CN': 'dxmonitor', 'zh-TW': 'dxmonitor', es: 'dxmonitor' },
+    agent: { en: 'dxagent', ko: 'dxagent', ja: 'dxagent', 'zh-CN': 'dxagent', 'zh-TW': 'dxagent', es: 'dxagent' },
+    edge: { en: 'dxcloud', ko: 'dxcloud', ja: 'dxcloud', 'zh-CN': 'dxcloud', 'zh-TW': 'dxcloud', es: 'dxcloud' },
     'sdk-library': MODULE_LABEL_MATRIX['sdk-library'],
     about: MODULE_LABEL_MATRIX.about,
   };
@@ -949,7 +949,7 @@
     'pm-compiler': 'compiler',
     'pm-edgeguide': 'planner',
     'pm-benchmark': 'benchmark',
-    'pm-monitor': 'dx_monitor',
+    'pm-monitor': 'dxmonitor',
     'pm-agent-dev': 'agent',
     'pm-dx-edge': 'edge',
     'pm-sdk-library': 'sdk-library',
@@ -981,15 +981,15 @@
   }
 
   var STATUS_DOT_LABELS = {
-    statusLabelApp: 'App',
-    statusLabelStream: 'Stream',
-    statusLabelZoo: 'Zoo',
-    statusLabelCompiler: 'Compiler',
-    statusLabelPlanner: 'EdgeGuide',
-    statusLabelBenchmark: 'Benchmark',
-    statusLabelMonitor: 'Monitor',
-    statusLabelAgent: 'Agent',
-    statusLabelEdge: 'Cloud',
+    statusLabelApp: 'dxapp',
+    statusLabelStream: 'dxstream',
+    statusLabelZoo: 'dxmodelzoo',
+    statusLabelCompiler: 'dxcompiler',
+    statusLabelPlanner: 'dxedgeguide',
+    statusLabelBenchmark: 'dxbenchmark',
+    statusLabelMonitor: 'dxmonitor',
+    statusLabelAgent: 'dxagent',
+    statusLabelEdge: 'dxcloud',
   };
   var STATUS_DOT_CONFIG = [
     { labelId: 'statusLabelApp', label: STATUS_DOT_LABELS.statusLabelApp },
@@ -1179,7 +1179,7 @@
     compiler: 'compiler',
     planner: 'planner',
     benchmark: 'benchmark',
-    dx_monitor: 'monitor',
+    dxmonitor: 'monitor',
     agent: 'agent',
     edge: 'edge'
   };
@@ -1290,7 +1290,7 @@
 
   function resolveModuleHealth(appKey, opts) {
     var force = opts && opts.forceHealth;
-    var healthKey = appKey === 'dx_monitor' ? 'monitor' : appKey;
+    var healthKey = appKey === 'dxmonitor' ? 'monitor' : appKey;
     var status = ns._healthStatus && ns._healthStatus[healthKey];
     var stale = !ns._healthCheckedAt || Date.now() - ns._healthCheckedAt > MODULE_HEALTH_STALE_MS;
 
@@ -1326,10 +1326,10 @@
 
   function moduleDisplayName(appKey) {
     var names = {
-      app: 'DX App', stream: 'DX Stream',
-      zoo: 'DX Model Zoo', compiler: 'DX Compiler', planner: 'DX EdgeGuide',
-      benchmark: 'DX Benchmark', dx_monitor: 'DX Monitor',
-      agent: 'DX Agent Dev', edge: 'DX Cloud'
+      app: 'dxapp', stream: 'dxstream',
+      zoo: 'dxmodelzoo', compiler: 'dxcompiler', planner: 'dxedgeguide',
+      benchmark: 'dxbenchmark', dxmonitor: 'dxmonitor',
+      agent: 'dxagent', edge: 'dxcloud'
     };
     return names[appKey] || appKey;
   }

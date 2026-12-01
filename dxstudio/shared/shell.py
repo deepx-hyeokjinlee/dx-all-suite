@@ -23,16 +23,16 @@ class Module:
 
 # Same order and paths as _SPLASH_MODULES in launcher/static/launcher-state.js.
 MODULES: tuple[Module, ...] = (
-    Module("app", "DX App", "app", "/app/"),
-    Module("stream", "DX Stream", "stream", "/stream/"),
-    Module("zoo", "DX Model Zoo", "zoo", "/zoo/"),
-    Module("compiler", "DX Compiler", "compiler", "/compiler/"),
-    Module("edge", "DX EdgeGuide", "edge", "/planner/"),
-    Module("bench", "DX Benchmark", "bench", "/benchmark/"),
-    Module("monitor", "DX Monitor", "monitor", "/dx_monitor/"),
-    Module("agent", "DX Agent Dev", "agent", "/agent/"),
-    # "edge" is taken by DX EdgeGuide (dx_planner), so DX Cloud is "cloud" here.
-    Module("cloud", "DX Cloud", "cloud", "/cloud/"),
+    Module("app", "dxapp", "app", "/dxapp/"),
+    Module("stream", "dxstream", "stream", "/dxstream/"),
+    Module("zoo", "dxmodelzoo", "zoo", "/dxmodelzoo/"),
+    Module("compiler", "dxcompiler", "compiler", "/dxcompiler/"),
+    Module("edge", "dxedgeguide", "edge", "/dxedgeguide/"),
+    Module("bench", "dxbenchmark", "bench", "/dxbenchmark/"),
+    Module("monitor", "dxmonitor", "monitor", "/dxmonitor/"),
+    Module("agent", "dxagent", "agent", "/dxagent/"),
+    # "edge" is taken by dxedgeguide (dxedgeguide), so dxcloud is "cloud" here.
+    Module("cloud", "dxcloud", "cloud", "/dxcloud/"),
 )
 
 _BY_KEY = {m.key: m for m in MODULES}
@@ -47,7 +47,7 @@ def render_rail(active_key: str) -> str:
     if active_key not in _BY_KEY:
         raise ValueError(f"unknown module: {active_key!r}")
 
-    # Module names (DX App etc.) are product names and are not translated. Every other
+    # Module names (dxapp etc.) are product names and are not translated. Every other
     # human-readable string goes out as data-i18n-* so shared/static/i18n.js can
     # translate it into the 6 locales.
     items = []
@@ -84,12 +84,12 @@ def render_header(
     (brand.js inserts the visible text — writing both would show the name twice).
 
     header_extra goes right of the page name, inside the header's left group — the
-    place for page-level status (e.g. dx_modelzoo's model count). Like toolbar_extra
+    place for page-level status (e.g. dxmodelzoo's model count). Like toolbar_extra
     it is trusted markup owned by the module and is not escaped.
 
     .toolbar is where DXToolbar.init attaches. There must be exactly one in the
     document (contract: tests/test_shared_css_foundation.py); module-specific controls
-    (e.g. the dx_app notification bell) go inside it via toolbar_extra — outside it
+    (e.g. the dxapp notification bell) go inside it via toolbar_extra — outside it
     they would not line up with the buttons DXToolbar creates.
 
     toolbar_extra is trusted markup owned by the module and is not escaped.
@@ -188,7 +188,7 @@ def apply(html: str, spec: ShellSpec | None) -> str:
 def context(spec: "ShellSpec | None") -> dict[str, str]:
     """Slot name → markup.
 
-    For modules like dx_compiler whose own template engine substitutes `{{ var }}`
+    For modules like dxcompiler whose own template engine substitutes `{{ var }}`
     from a context. That engine's variable pattern overlaps our slot names, so
     rather than running apply() as well, the slots go into the render context.
     """

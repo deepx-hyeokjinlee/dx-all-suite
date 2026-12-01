@@ -83,7 +83,7 @@ def test_module_startup_can_migrate_settings_concurrently(user_home):
 
 @pytest.mark.parametrize("managed_by", ["dxstudio", "dx-ai-studio"])
 def test_existing_cloud_stacks_stay_visible(managed_by):
-    from dx_edge.core.aws_compile import stack_row
+    from dxcloud.core.aws_compile import stack_row
 
     row = stack_row({"StackName": "existing", "StackStatus": "CREATE_IN_PROGRESS",
                      "CreationTime": datetime(2026, 12, 1),

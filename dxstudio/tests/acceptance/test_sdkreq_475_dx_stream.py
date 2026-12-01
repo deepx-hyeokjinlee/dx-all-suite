@@ -1,6 +1,6 @@
-"""SDKREQ-475 [DX Stream] pipelines and demos — Studio's Stream module inside a real ./launcher.sh studio.
+"""SDKREQ-475 [dxstream] pipelines and demos — Studio's Stream module inside a real ./launcher.sh studio.
 
-The live demo runs on the NPU through GStreamer and needs DX Stream's own sample models; when Stream setup
+The live demo runs on the NPU through GStreamer and needs dxstream's own sample models; when Stream setup
 has not installed them the AC is NOT RUN with the count it reports. Starting a pipeline is answered by the
 test (its UI and request are what the AC is about); the demo AC covers a real run.
 """
@@ -31,7 +31,7 @@ def _nav(frame, page_id):
 
 
 def _api(studio, path):
-    return json.loads(http_get(studio.base + "/stream" + path, timeout=60, headers={"Sec-Fetch-Dest": "empty"})[2])
+    return json.loads(http_get(studio.base + "/dxstream" + path, timeout=60, headers={"Sec-Fetch-Dest": "empty"})[2])
 
 
 def test_eight_tabs_open_on_the_dashboard_and_switch_pages(pages):
@@ -86,8 +86,8 @@ def test_a_demo_runs_live_on_the_npu_and_stops(pages, studio):
     if not ready:
         st = _api(studio, "/api/status")
         models = st.get("models", {})
-        pytest.skip(f"NOT RUN: no DX Stream demo is ready on this board (Stream sample models "
-                    f"{models.get('installed')}/{models.get('total')} installed; DX Stream > Setup > download-models)")
+        pytest.skip(f"NOT RUN: no dxstream demo is ready on this board (Stream sample models "
+                    f"{models.get('installed')}/{models.get('total')} installed; dxstream > Setup > download-models)")
     page, frame = _stream(pages)
     _nav(frame, "demo")
     demo = ready[0]

@@ -51,7 +51,7 @@
     }
     root.style.setProperty('--dx-brand-accent', opts.accent || 'var(--accent, #2997ff)');
     root.innerHTML = [
-      '<span class="dx-brand-prefix">DX</span>',
+      /^dx[a-z]+$/.test(opts.name || '') ? '' : '<span class="dx-brand-prefix">DX</span>',
       '<span class="dx-brand-copy">',
       '  <span class="dx-brand-name"></span>',
       '  <small class="dx-brand-subtitle"></small>',

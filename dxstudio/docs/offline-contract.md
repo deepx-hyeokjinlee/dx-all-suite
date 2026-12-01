@@ -13,16 +13,16 @@
 문제는 경계가 코드에 흩어져 있고 어디에도 적혀 있지 않았다는 것이다:
 
 * `shared/about_sync.py` — docstring 에 "general-net only" 라고 스스로 적어둠
-* `dx_app/core/modelzoo.py:82` — "air-gapped/offline box 에서는 실패하므로 6초로 제한"
+* `dxapp/core/modelzoo.py:82` — "air-gapped/offline box 에서는 실패하므로 6초로 제한"
 * `shared/runtime_installer.py`, `shared/chat/providers.py`,
-  `dx_modelzoo/metadata/adapters.py` — 전부 외부로 나감
+  `dxmodelzoo/metadata/adapters.py` — 전부 외부로 나감
 
 각 파일은 자기 사정을 안다. 그런데 **새 의존이 들어왔을 때 그것이 위반인지 판단할
 근거**가 없었다. 무엇을 막을지 모르면 게이트를 만들 수 없다.
 
 ## 전제 — 확인이 필요하다
 
-`dx_app` 은 "엣지 AI: 오프라인 운영 지원 — 인터넷 없이도 동작" 이라고 말한다
+`dxapp` 은 "엣지 AI: 오프라인 운영 지원 — 인터넷 없이도 동작" 이라고 말한다
 (`static/js/i18n.js:1022`). 이 문서는 그것이 **추론**을 가리킨다고 읽는다 — NPU 는
 로컬에서 돌므로. 스튜디오 전체(모델 탐색·다운로드·에이전트·챗)는 인터넷이 필요한
 것이 맞다고 본다.
@@ -66,12 +66,12 @@
 
 | 무엇 | 어디 |
 |---|---|
-| 모델 다운로드 | `dx_app/core/modelzoo.py` (sdk.deepx.ai) |
-| 카탈로그 동기화 | `dx_modelzoo/metadata/adapters.py` |
+| 모델 다운로드 | `dxapp/core/modelzoo.py` (sdk.deepx.ai) |
+| 카탈로그 동기화 | `dxmodelzoo/metadata/adapters.py` |
 | 챗 / SDK Help | `shared/chat/providers.py` |
 | About 뉴스 갱신 | `shared/about_sync.py` — 이미 "general-net only" |
 | 런타임 설치 | `shared/runtime_installer.py` |
-| Agent Dev 의 실제 실행 | CLI 에이전트가 각자 API 를 부른다 |
+| dxagent 의 실제 실행 | CLI 에이전트가 각자 API 를 부른다 |
 
 ## 새 코드를 쓸 때
 

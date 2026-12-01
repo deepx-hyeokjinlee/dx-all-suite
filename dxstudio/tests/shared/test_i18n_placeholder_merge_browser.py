@@ -1,6 +1,6 @@
 """Translations kept in _DX_I18N_PLACEHOLDERS reach T() and data-i18n too.
 
-dx_app's i18n.js closes _DX_I18N_DICT early; ~370 ordinary strings ("Waiting…", "Elapsed", "All Tasks" …) sit in
+dxapp's i18n.js closes _DX_I18N_DICT early; ~370 ordinary strings ("Waiting…", "Elapsed", "All Tasks" …) sit in
 _DX_I18N_PLACEHOLDERS. If only the placeholder pass read them, they would stay English in every language, and the
 `[data-i18n-placeholder]` pass must not write the English key back over a placeholder the first pass translated.
 """

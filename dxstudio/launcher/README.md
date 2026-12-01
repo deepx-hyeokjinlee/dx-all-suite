@@ -9,8 +9,8 @@ starts every module for you and lets you jump into any of them from one place.
 2. Wait for the boot screen — it starts all modules and clears when they are ready.
 3. Describe what you want in the prompt box and click **Build it** (it opens the right
    module, or runs the coding agent in place), or click a tool card to open it:
-   **DX App**, **DX Stream**, **DX Model Zoo**, **DX Compiler**, **DX EdgeGuide**,
-   **DX Benchmark**, **DX Monitor**, **DX Agent Dev**, **DX Cloud**.
+   **dxapp**, **dxstream**, **dxmodelzoo**, **dxcompiler**, **dxedgeguide**,
+   **dxbenchmark**, **dxmonitor**, **dxagent**, **dxcloud**.
 4. Also on the hub:
    - **SDK Library** — browse the DEEPX SDK documentation and brochures in-app.
    - **About DEEPX** — company, product, and news information.

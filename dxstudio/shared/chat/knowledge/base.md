@@ -13,12 +13,12 @@
 [AI Model Compile Environment - Host PC (x86_64)]
   ├── DX-COM (Compiler): ONNX → .dxnn 변환, INT8 Intelligent Quantization
   ├── Compilation Summary Report: dxcom --export_html, NPU/CPU 파티션 그래프 HTML 리포트
-  └── DX-ModelZoo: 사전 컴파일 모델 (.onnx + .json + .dxnn)
+  └── dxmodelzoo: 사전 컴파일 모델 (.onnx + .json + .dxnn)
 
 [AI Model Runtime Environment - Target Device (x86_64/aarch64)]
   ├── DX-RT (Runtime): C/C++/Python API, 모델 로딩/추론/모니터링
   ├── DX-APP: 태스크별 추론 예제, C++/Python 듀얼 템플릿
-  ├── DX-Stream: GStreamer 기반 13개 커스텀 플러그인, 실시간 영상 AI
+  ├── dxstream: GStreamer 기반 13개 커스텀 플러그인, 실시간 영상 AI
   ├── NPU Linux Driver: PCIe 커널 모듈 (dxrt_driver.ko, dx_dma.ko)
   └── Firmware: NPU 리소스 스케줄링 및 전력 관리
 ```
@@ -33,15 +33,15 @@ Studio 는 `./launcher.sh` 가 출력하는 주소 한 곳에서 연다 (기본 
 
 | 앱 | Studio 안의 위치 | 역할 |
 |----|------|------|
-| **DX App** | `/app/` | NPU 추론 실행, C++/Python 템플릿, 프로파일러 |
-| **DX Stream** | `/stream/` | GStreamer 비디오 파이프라인, WebRTC, 13개 커스텀 엘리먼트 |
-| **DX Model Zoo** | `/zoo/` | NPU 최적화 모델 카탈로그, 인퍼런스 데모, YAML 오케스트레이션 |
-| **DX Compiler** | `/compiler/` | ONNX → .dxnn 컴파일 GUI, 그래프 뷰어 |
-| **DX Planner (EdgeGuide)** | `/planner/` | 실측 YOLO26 벤치마크 기반 NPU 제품(DX-M1/H1 등) 추천 |
-| **DX Benchmark** | `/benchmark/` | YOLO26 하드웨어 벤치마크 결과 뷰어 (읽기 전용, 실행은 CLI) |
-| **DX Monitor** | `/dx_monitor/` | NPU/시스템 실시간 하드웨어 모니터링 대시보드 |
-| **DX Agent Dev** | `/agent/` | 자연어 명령으로 NPU 앱을 빌드하는 대화형 에이전트 콘솔 |
-| **DX Cloud** | `/cloud/` | AWS 클라우드 컴파일 (DEEPX Compiler 스택에 ONNX+JSON 업로드 → .dxnn) 과 AWS Marketplace(Compiler · Greengrass Solution) 안내 |
+| **dxapp** | `/dxapp/` | NPU 추론 실행, C++/Python 템플릿, 프로파일러 |
+| **dxstream** | `/dxstream/` | GStreamer 비디오 파이프라인, WebRTC, 13개 커스텀 엘리먼트 |
+| **dxmodelzoo** | `/dxmodelzoo/` | NPU 최적화 모델 카탈로그, 인퍼런스 데모, YAML 오케스트레이션 |
+| **dxcompiler** | `/dxcompiler/` | ONNX → .dxnn 컴파일 GUI, 그래프 뷰어 |
+| **DX Planner (dxedgeguide)** | `/dxedgeguide/` | 실측 YOLO26 벤치마크 기반 NPU 제품(DX-M1/H1 등) 추천 |
+| **dxbenchmark** | `/dxbenchmark/` | YOLO26 하드웨어 벤치마크 결과 뷰어 (읽기 전용, 실행은 CLI) |
+| **dxmonitor** | `/dxmonitor/` | NPU/시스템 실시간 하드웨어 모니터링 대시보드 |
+| **dxagent** | `/dxagent/` | 자연어 명령으로 NPU 앱을 빌드하는 대화형 에이전트 콘솔 |
+| **dxcloud** | `/dxcloud/` | AWS 클라우드 컴파일 (DEEPX Compiler 스택에 ONNX+JSON 업로드 → .dxnn) 과 AWS Marketplace(Compiler · Greengrass Solution) 안내 |
 | **NPU Monitor** (rail 버튼) | 모든 화면의 왼쪽 rail 아래 온도계 | NPU 온도 · 클럭 · 전력을 어느 화면에서나 바로 본다 (펼치면 코어별 그래프) |
 
 ### 에코시스템 파트너
@@ -108,8 +108,8 @@ lsmod | grep dxrt           # dxrt_driver, dx_dma 모듈 로드 확인
 | `/dev/dxrt*` 없음 | 드라이버 미설치/미로드 | `sudo ./build.sh -c install --reload` + `sudo reboot` |
 | `dxrt-cli -s` 실패 | DX-RT 미설치 | `./install.sh`로 런타임 설치 |
 | NPU 미감지 (앱) | 드라이버 미설치 | 각 앱 Setup 탭에서 드라이버 설치 |
-| 컴파일 실패 | dxcom 미설치 | `which dxcom`으로 확인, DX-Compiler 설치 필요 |
-| 모델 로드 실패 | `.dxnn` 파일 누락 | Model Zoo에서 다운로드 또는 Compiler로 변환 |
+| 컴파일 실패 | dxcom 미설치 | `which dxcom`으로 확인, dxcompiler 설치 필요 |
+| 모델 로드 실패 | `.dxnn` 파일 누락 | dxmodelzoo에서 다운로드 또는 Compiler로 변환 |
 | DX-RT ≥ 3.0.0 필요 | 버전 불일치 | 최신 DX-RT 설치 (모델 포맷 v7+ 필요) |
 | 포트 충돌 | 이미 실행 중 | `lsof -i :포트번호`로 확인 후 종료 |
 | X11/Wayland GUI 안 뜸 | Headless 환경 | `--no-display` 옵션 사용, 또는 DISPLAY 환경변수 설정 |
@@ -160,8 +160,8 @@ lsmod | grep dxrt           # dxrt_driver, dx_dma 모듈 로드 확인
 | DX-M1M | AI Accelerator | M.2 2242 (PCIe Gen3 x4) | 25 TOPS | M1과 같은 NPU core, 약 3W. NPU memory 1.92 GiB (LPDDR4) — 큰 model은 안 들어갈 수 있음 |
 | DX-H1 Quattro | AI Accelerator | PCIe Gen3 x16 (4×4 bifurcation) | 100 TOPS | M1 chip 4개(chip당 3.92 GiB LPDDR5x), 고성능 서버/엣지. M1에서 도는 model은 그대로 돈다 |
 
-- Model Zoo 상세 → Specification → **Supported hardware**: DX-M1 · DX-H1 Quattro. DX-M1M 지원 여부는 model별로
-  DX Model Zoo가 기록하면 표시된다 (그 전에는 "아직 확인되지 않음").
+- dxmodelzoo 상세 → Specification → **Supported hardware**: DX-M1 · DX-H1 Quattro. DX-M1M 지원 여부는 model별로
+  dxmodelzoo가 기록하면 표시된다 (그 전에는 "아직 확인되지 않음").
 
 ### NPU 모니터링 (`dxrt-cli`)
 - `dxrt-cli -s`: NPU 상태 요약 (온도, 전압, 클럭, DRAM 사용량)
@@ -188,8 +188,8 @@ DX-Tutorials (https://github.com/DEEPX-AI/dx-tutorials) — Jupyter Lab 기반:
 | T01 | Getting Started | SDK 설치 및 검증 |
 | T02 | DX-APP | 이미지/영상/카메라 추론 실행 |
 | T03 | E2E AI Workflow | YOLOv7로 Forklift-Worker 감지기 구현 |
-| T04 | DX-STREAM | DX-Stream 파이프라인 통합 |
-| T05 | DX-Compiler | 다양한 모델 컴파일 실습 |
+| T04 | DX-STREAM | dxstream 파이프라인 통합 |
+| T05 | dxcompiler | 다양한 모델 컴파일 실습 |
 | T10 | DEMO-PaddleOCRv5 | E2E OCR 파이프라인 구현 |
 
 ```bash

@@ -33,13 +33,13 @@ from urllib.parse import urlsplit
 
 RELEASE_ROUTES: list[str] = [
     "/",
-    "/app/",
-    "/stream/",
-    "/zoo/",
-    "/compiler/",
-    "/planner/",
-    "/benchmark/",
-    "/dx_monitor/",
+    "/dxapp/",
+    "/dxstream/",
+    "/dxmodelzoo/",
+    "/dxcompiler/",
+    "/dxedgeguide/",
+    "/dxbenchmark/",
+    "/dxmonitor/",
     "/sdk-library",
     "/about",
 ]
@@ -71,7 +71,7 @@ BLOCKER_CATEGORIES: set[str] = {"page_error", "status_error"}
 LOCAL_API_SMOKE_CHECKS = (
     ("local_api_health", "GET", "/api/health", {200}),
     ("local_api_auth_status", "GET", "/api/auth/status", {200}),
-    ("local_api_dx_app_status", "GET", "/api/modules/dx_app/status", {200}),
+    ("local_api_dx_app_status", "GET", "/api/modules/dxapp/status", {200}),
     ("local_api_chat_config", "GET", "/api/chat/config", {200}),
 )
 

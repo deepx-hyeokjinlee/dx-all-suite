@@ -186,7 +186,7 @@ def test_links_that_lead_nowhere_are_plain_text(viewer):
 
 
 def test_a_heading_with_its_own_id_is_found_and_the_id_is_not_shown(viewer):
-    """`## Graph Composer {#graph-composer}` (MkDocs attr_list) — dxstudio's own DX App manual uses it."""
+    """`## Graph Composer {#graph-composer}` (MkDocs attr_list) — dxstudio's own dxapp manual uses it."""
     page, port, _ = viewer
     _open(page, port, "docs/guide.md")
     titles = page.evaluate("[...document.querySelectorAll('#sdkViewerBody h2')].map(h => h.textContent)")

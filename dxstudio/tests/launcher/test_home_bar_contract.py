@@ -22,7 +22,7 @@ PRIMARY = [
 SECONDARY = [
     ("Tech Docs", "https://developer.deepx.ai/tech-docs/", "API references and guides for the SDK"),
     ("Documents", "https://developer.deepx.ai/document-download/", "Datasheets, manuals and application notes"),
-    ("Model Zoo", "https://developer.deepx.ai/modelzoo/", "The full catalogue on developer.deepx.ai"),
+    ("dxmodelzoo", "https://developer.deepx.ai/modelzoo/", "The full catalogue on developer.deepx.ai"),
     ("GitHub", "https://github.com/DEEPX-AI", "DEEPX-AI source code and examples"),
     ("deepx.ai", "https://deepx.ai", "Company, products and news"),
 ]

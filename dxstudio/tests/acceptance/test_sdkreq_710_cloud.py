@@ -1,6 +1,6 @@
-"""SDKREQ-710 [DX Cloud] AWS Compiler and Greengrass — DX Cloud inside a real ./launcher.sh studio.
+"""SDKREQ-710 [dxcloud] AWS Compiler and Greengrass — dxcloud inside a real ./launcher.sh studio.
 
-DX Cloud talks to AWS through the studio server (boto3 and the user's AWS CLI profile). The UI checks run
+dxcloud talks to AWS through the studio server (boto3 and the user's AWS CLI profile). The UI checks run
 against a fake AWS account: the page's /cloud/api/aws/* calls are answered by FakeAws below, so they run
 on any board and never create, bill or delete anything. What the real server says without boto3 is
 checked against the real server. A real AWS round trip (read-only calls) runs only when a usable AWS
@@ -117,7 +117,7 @@ def _cloud(pages, aws=None, lang="en"):
     page.goto(pages.studio.base + "/", wait_until="domcontentloaded")
     wait_home(page)
     page.locator('#studioGrid .orbital-card[data-app="edge"]').click()
-    page.wait_for_function("() => DXLauncher.currentApp === 'edge' && location.pathname.startsWith('/cloud')")
+    page.wait_for_function("() => DXLauncher.currentApp === 'edge' && location.pathname.startsWith('/dxcloud')")
     return page, module_frame(page, "edge", ready="#edgeSetup")
 
 
@@ -127,7 +127,7 @@ def _state(frame, step_id):
 
 def test_entry_from_home_shows_both_solutions_and_the_status_bar(pages):
     page, frame = _cloud(pages, FakeAws())
-    assert page.evaluate("() => DXLauncher.APP_PATHS.edge") == "/cloud/"
+    assert page.evaluate("() => DXLauncher.APP_PATHS.edge") == "/dxcloud/"
     tabs = [t.strip() for t in frame.locator(".edge-tab").all_inner_texts()]
     assert tabs == ["DEEPX Compiler Solution", "DEEPX Greengrass Solution"], tabs
     for chip in ("Profile", "Region", "Account", "Subs", "Stacks"):
@@ -151,7 +151,7 @@ def test_setup_is_a_numbered_flow_that_unlocks_step_by_step(pages):
 
 
 def test_aws_status_names_the_profile_and_region_and_without_boto3_says_how_to_install_it(pages, studio):
-    st = json.loads(http_get(studio.base + "/cloud/api/aws/status", headers={"Sec-Fetch-Dest": "empty"})[2])
+    st = json.loads(http_get(studio.base + "/dxcloud/api/aws/status", headers={"Sec-Fetch-Dest": "empty"})[2])
     assert set(st) >= {"boto3", "profiles", "default_region"}, st
     assert st["default_region"]
     page, frame = _cloud(pages, FakeAws())
@@ -256,7 +256,7 @@ def test_aws_cli_setup_guide_and_the_console_guide_page(pages):
     links = frame.locator('a[href^="guide#"]').evaluate_all("els => els.map(e => e.getAttribute('href'))")
     assert {"guide#compiler", "guide#greengrass"} <= set(links), links
     frame.locator('a[href="guide#compiler"]').click()
-    frame.wait_for_url(re.compile(r"/cloud/guide"), timeout=15000)
+    frame.wait_for_url(re.compile(r"/dxcloud/guide"), timeout=15000)
     frame.locator("#guideMain").wait_for(timeout=15000)
     frame.wait_for_function("() => document.querySelectorAll('#guideMain img').length > 0 &&"
                             " document.getElementById('guideMain').innerText.length > 500", timeout=15000)
@@ -284,7 +284,7 @@ def test_a_real_aws_account_answers_read_only_calls(studio):
     need("aws")
     q = "?region=ap-northeast-2"
     for path in ("identity", "subscription", "stacks"):
-        status, _, body = http_get(studio.base + f"/cloud/api/aws/{path}{q}", timeout=60,
+        status, _, body = http_get(studio.base + f"/dxcloud/api/aws/{path}{q}", timeout=60,
                                    headers={"Sec-Fetch-Dest": "empty"})
         assert status == 200, (path, status, body[:300])
     assert probe("aws")[0]

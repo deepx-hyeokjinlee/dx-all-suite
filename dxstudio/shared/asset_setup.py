@@ -59,7 +59,7 @@ def _declaration(script, name, values=None):
 
 
 def demo_model_files(root):
-    """The .dxnn files dx_app's run_demo.sh launches (its quoted ``DEMO_MODEL=( … )`` array).
+    """The .dxnn files dxapp's run_demo.sh launches (its quoted ``DEMO_MODEL=( … )`` array).
 
     Read as text, like build.sh's own resolver (scripts/build_target_resolver.sh) — never sourced
     or executed. Quick Start downloads and requires only this set.
@@ -85,10 +85,10 @@ def demo_model_files(root):
 
 
 def demo_video_files(root):
-    """The videos dx_app's run_demo.sh plays (its ``DEMO_VIDEO=( … )`` array), relative to assets/videos.
+    """The videos dxapp's run_demo.sh plays (its ``DEMO_VIDEO=( … )`` array), relative to assets/videos.
 
     Read as text like DEMO_MODEL. Empty entries (image-only demos) and other folders are left out; a tree
-    without the array (an older dx_app, dx_stream) names none.
+    without the array (an older dxapp, dxstream) names none.
     """
     try:
         text = (Path(root) / "run_demo.sh").read_text(encoding="utf-8")
@@ -470,7 +470,7 @@ def main(argv=None):
     parser.add_argument("component", choices=("app", "stream"))
     parser.add_argument("--model", help="Install only one model named in the SDK manifest (no videos)")
     parser.add_argument("--demo", action="store_true",
-                        help="Install only the models dx_app's run_demo.sh launches, plus the videos")
+                        help="Install only the models dxapp's run_demo.sh launches, plus the videos")
     args = parser.parse_args(argv)
 
     def cancelled(signum, frame):

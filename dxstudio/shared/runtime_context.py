@@ -79,7 +79,7 @@ def resolve_launch_context(module: str, *, state_store: Optional[RuntimeStateSto
                            **facts) -> ActiveRuntimeContext:
     """The launch context for ``module`` exactly when the launch gate allows it.
 
-    The gate allows dx_stream when the journal is ACTIVE *or* when Stream's own contracts validate live;
+    The gate allows dxstream when the journal is ACTIVE *or* when Stream's own contracts validate live;
     the context must accept both, or a board that never ran the managed runtime transaction could not
     launch Stream at all (``profile.context``)."""
     from shared.runtime_gate import module_start_policy

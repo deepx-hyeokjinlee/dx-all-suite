@@ -1,8 +1,8 @@
 """Fixtures for the inference E2E triple gate.
 
-``DX_APP_ROOT`` is read at *import* time by ``shared.paths`` -> ``dx_app.core.config``
+``DX_APP_ROOT`` is read at *import* time by ``shared.paths`` -> ``dxapp.core.config``
 (which also freezes ``BUILD_DIR`` and ``CATEGORIES``). It therefore has to be set
-before anything imports ``dx_app`` — module level here, not inside a fixture.
+before anything imports ``dxapp`` — module level here, not inside a fixture.
 
 Because of that import-time freeze this package must run in its OWN pytest
 process (``scripts/run_ci.sh`` runs it isolated, exactly like the Playwright
@@ -29,7 +29,7 @@ from tests.e2e import fake_app_root, npu_app_root
 TRACE_DIR = Path(__file__).resolve().parents[2] / "var" / "e2e-traces"
 
 # Which DX_APP_ROOT this process gets is decided ONCE, here, because
-# dx_app.core.config freezes BUILD_DIR/CATEGORIES on first import. The two tiers
+# dxapp.core.config freezes BUILD_DIR/CATEGORIES on first import. The two tiers
 # therefore cannot share a pytest process — run them as separate invocations
 # (run_ci.sh already does: stage 6 is `-m e2e_mock`).
 NPU_TARGET = npu_app_root.resolve()
@@ -45,13 +45,13 @@ else:
 
 fake_app_root.activate(_FIXTURE_ROOT)
 
-# Result images go to a temp dir so test runs do not pile files into the user's DX App Outputs.
+# Result images go to a temp dir so test runs do not pile files into the user's dxapp Outputs.
 _OUTPUTS = Path(tempfile.mkdtemp(prefix="dx-e2e-outputs-"))
 atexit.register(shutil.rmtree, _OUTPUTS, True)
 os.environ["DX_STUDIO_OUTPUTS"] = str(_OUTPUTS)
 
 for _name in [n for n in sys.modules
-              if n == "dx_app" or n.startswith("dx_app.")
+              if n == "dxapp" or n.startswith("dxapp.")
               or n in ("shared.paths", "shared.catalog_sources")]:
     del sys.modules[_name]
 # ---------------------------------------------------------------------------
@@ -66,7 +66,7 @@ def fixture_app_root() -> Path:
 def npu_model() -> str:
     """The registry model name the NPU tier will drive, or skip with the reason.
 
-    Resolution happened at import time (DX_APP_ROOT must be bound before dx_app
+    Resolution happened at import time (DX_APP_ROOT must be bound before dxapp
     is imported), so this only reports the outcome.
     """
     if NPU_TARGET is None:
@@ -85,10 +85,10 @@ def npu_model() -> str:
 
 @pytest.fixture(scope="session")
 def dx_app_server():
-    """Live dx_app HTTP server bound to the fixture root, on an ephemeral port."""
+    """Live dxapp HTTP server bound to the fixture root, on an ephemeral port."""
     from tests.server_helpers import start_module_server
 
-    server, port = start_module_server("dx_app")
+    server, port = start_module_server("dxapp")
     try:
         yield f"http://127.0.0.1:{port}"
     finally:

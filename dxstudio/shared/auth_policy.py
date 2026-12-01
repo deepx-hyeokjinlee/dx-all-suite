@@ -3,15 +3,24 @@ from __future__ import annotations
 
 # Launcher proxy prefix → module server id
 _PROXY_PREFIX_MAP: dict[str, str] = {
-    "/app": "dx_app",
-    "/stream": "dx_stream",
-    "/zoo": "dx_modelzoo",
-    "/compiler": "dx_compiler",
-    "/planner": "dx_planner",
-    "/benchmark": "dx_benchmark",
-    "/dx_monitor": "dx_monitor",
-    "/agent": "dx_agent_dev",
-    "/cloud": "dx_edge",
+    "/dxapp": "dxapp",
+    "/dxstream": "dxstream",
+    "/dxmodelzoo": "dxmodelzoo",
+    "/dxcompiler": "dxcompiler",
+    "/dxedgeguide": "dxedgeguide",
+    "/dxbenchmark": "dxbenchmark",
+    "/dxmonitor": "dxmonitor",
+    "/dxagent": "dxagent",
+    "/dxcloud": "dxcloud",
+    "/app": "dxapp",
+    "/stream": "dxstream",
+    "/zoo": "dxmodelzoo",
+    "/compiler": "dxcompiler",
+    "/planner": "dxedgeguide",
+    "/benchmark": "dxbenchmark",
+    "/dx_monitor": "dxmonitor",
+    "/agent": "dxagent",
+    "/cloud": "dxcloud",
     "/chat": "shared_chat",
 }
 

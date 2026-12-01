@@ -28,8 +28,8 @@ BASELINE_PATH = ROOT / "config" / "css_token_baseline.json"
 SCAN_GLOBS = (
     "launcher/static/*.css",
     "launcher/static/*.js",
-    "dx_*/static/css/*.css",
-    "dx_*/static/js/*.js",
+    "dx*/static/css/*.css",
+    "dx*/static/js/*.js",
     "shared/static/*.css",
     "shared/static/*.js",
     "shared/chat/static/*.css",

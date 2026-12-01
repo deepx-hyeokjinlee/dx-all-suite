@@ -17,7 +17,7 @@
 .dx-surface-active { box-shadow: var(--surface-active-shadow); }
 .dx-text-glow { text-shadow: var(--text-glow-accent); }
 
-/* ═══ Diagnostics (shared by dx_app, dx_stream) ═══ */
+/* ═══ Diagnostics (shared by dxapp, dxstream) ═══ */
 .diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .diag-card{padding:12px 12px;border-radius:var(--radius);border:1px solid var(--border-subtle)}
 .diag-card-ok{background:rgba(63,185,80,.06);border-color:rgba(63,185,80,.2)}
@@ -32,7 +32,7 @@
 
 /* ═══ Layout / text utilities ═══ (shared by every module) */
 .flex{display:flex}
-/* between · items-c · ml8 are still used by dx_app page headers. */
+/* between · items-c · ml8 are still used by dxapp page headers. */
 .between{justify-content:space-between}
 .items-c{align-items:center}
 .ml8{margin-left:var(--sp-2)}

@@ -1,6 +1,6 @@
 """Task icons are drawn on screen from the sprite.
 
-Model Zoo (cards, list filter, detail), the Planner task buttons and the dx_app result hints all use the same
+dxmodelzoo (cards, list filter, detail), the Planner task buttons and the dxapp result hints all use the same
 `task-<key>` table.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ def _hrefs(page, sel):
 
 
 def test_model_zoo_cards_filters_and_detail_use_task_symbols(browser):
-    srv, ctx, page = _page(browser, "dx_modelzoo")
+    srv, ctx, page = _page(browser, "dxmodelzoo")
     try:
         page.wait_for_selector(".mz-card .mz-card-cat svg.dx-ico", timeout=15000)
         cats = _hrefs(page, ".mz-card .mz-card-cat")
@@ -59,7 +59,7 @@ def test_model_zoo_cards_filters_and_detail_use_task_symbols(browser):
 
 
 def test_planner_task_buttons_draw_task_symbols(browser):
-    srv, ctx, page = _page(browser, "dx_planner")
+    srv, ctx, page = _page(browser, "dxedgeguide")
     try:
         page.wait_for_selector(".task-btn svg.task-icon", state="attached", timeout=10000)
         names = _hrefs(page, ".task-grid")
@@ -71,7 +71,7 @@ def test_planner_task_buttons_draw_task_symbols(browser):
 
 
 def test_dx_app_result_hint_leads_with_the_task_symbol(browser):
-    srv, ctx, page = _page(browser, "dx_app")
+    srv, ctx, page = _page(browser, "dxapp")
     try:
         page.wait_for_function("() => typeof window.renderInferenceResult === 'function'", timeout=10000)
         out = page.evaluate("""() => { const el = document.createElement('div'); document.body.appendChild(el);

@@ -195,7 +195,7 @@ def test_a_failed_probe_is_cached_for_the_process_until_setup_clears_it(monkeypa
 
 
 def test_setup_steps_clear_the_media_cache_when_they_finish():
-    source = (Path(__file__).resolve().parents[2] / "dx_app" / "core" / "setup_steps.py").read_text()
+    source = (Path(__file__).resolve().parents[2] / "dxapp" / "core" / "setup_steps.py").read_text()
     assert "media_python.cache_clear()" in source
 
 

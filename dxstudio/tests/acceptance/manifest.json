@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "about": "dxstudio acceptance (SQA) suite: Jira ticket -> TestRail case -> AC (current product wording) -> pytest node ids. Run with: bash scripts/run_ci.sh --acceptance=<all|ticket|alias,...>. requires: npu, camera, dx_com, llm, aws, browser, dx_app (built, with models), dx_rt (dx-runtime), dx_compiler (sample models + dx_com).",
+ "about": "dxstudio acceptance (SQA) suite: Jira ticket -> TestRail case -> AC (current product wording) -> pytest node ids. Run with: bash scripts/run_ci.sh --acceptance=<all|ticket|alias,...>. requires: npu, camera, dx_com, llm, aws, browser, dxapp (built, with models), dx_rt (dx-runtime), dxcompiler (sample models + dx_com).",
  "tickets": [
   {
    "key": "SDKREQ-473",
@@ -28,7 +28,7 @@
     },
     {
      "id": "473-AC3",
-     "title": "Home에 launcher에 등록된 모든 모듈 카드(현재 9개: DX App, DX Stream, DX Model Zoo, DX Compiler, DX Benchmark, DX EdgeGuide, DX Monitor, DX Agent Dev, DX Cloud)와 SDK Library·About DEEPX 카드가 표시되고, 모듈 카드를 클릭하면 그 모듈이 launcher 안에 열리며 주소가 `/<모듈 경로>`로 바뀐다.",
+     "title": "Home에 launcher에 등록된 모든 모듈 카드(현재 9개: dxapp, dxstream, dxmodelzoo, dxcompiler, dxbenchmark, dxedgeguide, dxmonitor, dxagent, dxcloud)와 SDK Library·About DEEPX 카드가 표시되고, 모듈 카드를 클릭하면 그 모듈이 launcher 안에 열리며 주소가 `/<모듈 경로>`로 바뀐다.",
      "requires": [
       "browser"
      ],
@@ -38,7 +38,7 @@
     },
     {
      "id": "473-AC4",
-     "title": "모든 모듈 화면의 공유 toolbar에 Language·Theme·Tutorial 버튼이 있고, Settings(⚙)는 DX App·DX Stream에만 있다.",
+     "title": "모든 모듈 화면의 공유 toolbar에 Language·Theme·Tutorial 버튼이 있고, Settings(⚙)는 dxapp·dxstream에만 있다.",
      "requires": [
       "browser"
      ],
@@ -58,7 +58,7 @@
     },
     {
      "id": "473-AC6",
-     "title": "상단 Nav(Home + 모듈 9개 + SDK Library + About)로 이동하고, Esc는 Home으로 돌아가며, Alt+1~9로 모듈을 연다(1 App, 2 Stream, 3 Model Zoo, 4 Compiler, 5 EdgeGuide, 6 Benchmark, 7 Monitor, 8 Agent Dev, 9 Cloud; launcher에 focus가 있을 때).",
+     "title": "상단 Nav(Home + 모듈 9개 + SDK Library + About)로 이동하고, Esc는 Home으로 돌아가며, Alt+1~9로 모듈을 연다(1 App, 2 Stream, 3 dxmodelzoo, 4 Compiler, 5 dxedgeguide, 6 Benchmark, 7 Monitor, 8 dxagent, 9 Cloud; launcher에 focus가 있을 때).",
      "requires": [
       "browser"
      ],
@@ -78,7 +78,7 @@
     },
     {
      "id": "473-AC8",
-     "title": "직접 URL(`/zoo`, `/app`, `/about`, `/sdk-library?doc=…`)과 F5로 같은 화면·문서가 다시 열리고, launcher가 재기동되면(launcher_boot 변경) Home 탭이 스스로 새로고침된다.",
+     "title": "직접 URL(`/dxmodelzoo`, `/dxapp`, `/about`, `/sdk-library?doc=…`)과 F5로 같은 화면·문서가 다시 열리고, launcher가 재기동되면(launcher_boot 변경) Home 탭이 스스로 새로고침된다.",
      "requires": [
       "browser"
      ],
@@ -93,7 +93,7 @@
    "key": "SDKREQ-474",
    "alias": "app",
    "testrail": "C18232",
-   "title": "[DX App] 통합 워크플로",
+   "title": "[dxapp] 통합 워크플로",
    "ac": [
     {
      "id": "474-AC1",
@@ -119,7 +119,7 @@
      "id": "474-AC3",
      "title": "모델: 카탈로그 검색과 카테고리 필터, Detail 창(카테고리·.dxnn 파일), Run 버튼으로 추론 실행 페이지에 그 모델이 선택된다.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
@@ -141,7 +141,7 @@
      "title": "NPU 추론: 샘플 이미지로 추론을 실행하면 Result 패널에 결과 이미지와 FPS가 표시된다.",
      "requires": [
       "npu",
-      "dx_app",
+      "dxapp",
       "dx_rt",
       "browser"
      ],
@@ -155,7 +155,7 @@
      "requires": [
       "camera",
       "npu",
-      "dx_app",
+      "dxapp",
       "dx_rt",
       "browser"
      ],
@@ -168,7 +168,7 @@
      "title": "데모 실행: 준비된 데모 카드를 실행하면 stage에 결과 이미지와 지표가 표시된다(NPU).",
      "requires": [
       "npu",
-      "dx_app",
+      "dxapp",
       "dx_rt",
       "browser"
      ],
@@ -180,7 +180,7 @@
      "id": "474-AC8",
      "title": "벤치마크: 모델을 골라 시작하면 결과 표(PASS/FPS/Latency)와 FPS 차트가 표시된다.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
@@ -191,12 +191,12 @@
      "id": "474-AC9",
      "title": "A/B 비교: slot 2/4/6/8을 고르고 slot별 모델로 '전체 실행'하면 slot별 결과와 비교표가 표시되며, 실패한 slot은 이유를 표시한다.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_474_dx_app.py::test_ab_compare_has_two_to_eight_slots_and_shows_each_result",
-      "tests/dx_app/test_compare_browser.py::test_a_failed_slot_says_why"
+      "tests/dxapp/test_compare_browser.py::test_a_failed_slot_says_why"
      ]
     },
     {
@@ -217,8 +217,8 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_474_dx_app.py::test_lab_offers_its_flows_and_opens_graph_composer",
-      "tests/dx_app/test_lab_flows_browser.py::test_experiment_polls_to_the_end_and_shows_throughput",
-      "tests/dx_app/test_lab_flows_browser.py::test_safety_center_rolls_back_only_after_the_typed_confirmation"
+      "tests/dxapp/test_lab_flows_browser.py::test_experiment_polls_to_the_end_and_shows_throughput",
+      "tests/dxapp/test_lab_flows_browser.py::test_safety_center_rolls_back_only_after_the_typed_confirmation"
      ]
     },
     {
@@ -228,8 +228,8 @@
       "browser"
      ],
      "tests": [
-      "tests/dx_app/test_graph_composer_browser.py::test_projects_save_and_open_again",
-      "tests/dx_app/test_graph_composer_browser.py::test_check_errors_are_pinned_and_block_the_run"
+      "tests/dxapp/test_graph_composer_browser.py::test_projects_save_and_open_again",
+      "tests/dxapp/test_graph_composer_browser.py::test_check_errors_are_pinned_and_block_the_run"
      ]
     },
     {
@@ -237,7 +237,7 @@
      "title": "그래프 Composer NPU 실행: 예제 그래프를 '한 번 실행'하면 결과와 노드별 시간이 표시된다.",
      "requires": [
       "npu",
-      "dx_app",
+      "dxapp",
       "dx_rt",
       "browser"
      ],
@@ -269,7 +269,7 @@
    "key": "SDKREQ-475",
    "alias": "stream",
    "testrail": "C18233",
-   "title": "[DX Stream] 파이프라인 · 데모",
+   "title": "[dxstream] 파이프라인 · 데모",
    "ac": [
     {
      "id": "475-AC1",
@@ -299,7 +299,7 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_475_dx_stream.py::test_demo_cards_filter_by_category",
-      "tests/dx_stream/test_stream_audit_browser.py::test_a_refused_demo_start_says_why_in_the_page_language"
+      "tests/dxstream/test_stream_audit_browser.py::test_a_refused_demo_start_says_why_in_the_page_language"
      ]
     },
     {
@@ -340,7 +340,7 @@
    "key": "SDKREQ-476",
    "alias": "agent",
    "testrail": "C18234",
-   "title": "[Agent Dev] 에이전트 콘솔",
+   "title": "[dxagent] 에이전트 콘솔",
    "ac": [
     {
      "id": "476-AC1",
@@ -364,7 +364,7 @@
     },
     {
      "id": "476-AC3",
-     "title": "Target(Suite·dx-runtime·dx_app·dx_stream·dx-compiler)을 고르면 실행 요청에 담긴다.",
+     "title": "Target(Suite·dx-runtime·dx_app·dxstream·dx-compiler)을 고르면 실행 요청에 담긴다.",
      "requires": [
       "browser"
      ],
@@ -408,7 +408,7 @@
    "key": "SDKREQ-477",
    "alias": "zoo",
    "testrail": "C18235",
-   "title": "[Model Zoo] 모델 탐색 · Inference",
+   "title": "[dxmodelzoo] 모델 탐색 · Inference",
    "ac": [
     {
      "id": "477-AC1",
@@ -435,7 +435,7 @@
      "id": "477-AC3",
      "title": "모델 상세 7개 섹션: Key Facts, Specification(Accuracy Matrix·Runtime Performance), How to Compile DXNN, Use Case & Description, Example, Demo Usage(C++·Python·CLI 탭), Legal Information.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
@@ -444,9 +444,9 @@
     },
     {
      "id": "477-AC4",
-     "title": "다운로드: ONNX·Q-Lite·Q-Pro badge, Artifacts 표(ONNX, Q-Lite DXNN/JSON, Q-Pro DXNN/JSON) 링크, DX App이 켜져 있으면 'Download Q-Lite/Q-Pro' 버튼.",
+     "title": "다운로드: ONNX·Q-Lite·Q-Pro badge, Artifacts 표(ONNX, Q-Lite DXNN/JSON, Q-Pro DXNN/JSON) 링크, dxapp이 켜져 있으면 'Download Q-Lite/Q-Pro' 버튼.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
@@ -455,10 +455,10 @@
     },
     {
      "id": "477-AC5",
-     "title": "Run Inference(NPU): 다운로드된 모델을 기본 이미지로 실행하면 DX App을 거쳐 결과 이미지가 표시된다.",
+     "title": "Run Inference(NPU): 다운로드된 모델을 기본 이미지로 실행하면 dxapp을 거쳐 결과 이미지가 표시된다.",
      "requires": [
       "npu",
-      "dx_app",
+      "dxapp",
       "dx_rt",
       "browser"
      ],
@@ -468,9 +468,9 @@
     },
     {
      "id": "477-AC6",
-     "title": "DX App이 꺼져 있으면 Run Inference 버튼이 비활성화되고 'DX App is not running' 안내가 보인다.",
+     "title": "dxapp이 꺼져 있으면 Run Inference 버튼이 비활성화되고 'dxapp is not running' 안내가 보인다.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
@@ -481,12 +481,12 @@
      "id": "477-AC7",
      "title": "'Save as HTML'로 모델 정보를 HTML 파일로 저장한다.",
      "requires": [
-      "dx_app",
+      "dxapp",
       "browser"
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_477_model_zoo.py::test_save_as_html_downloads_the_model_card",
-      "tests/dx_modelzoo/test_model_card_export_browser.py::test_save_as_html_in_korean"
+      "tests/dxmodelzoo/test_model_card_export_browser.py::test_save_as_html_in_korean"
      ]
     }
    ]
@@ -501,7 +501,7 @@
      "id": "478-AC1",
      "title": "그래프 뷰어 탭 6개(Input·Prepared·Surgery·Partition·Quant Diagnosis·DXNN). 컴파일 전에는 Input만 열린다.",
      "requires": [
-      "dx_compiler",
+      "dxcompiler",
       "browser"
      ],
      "tests": [
@@ -512,7 +512,7 @@
      "id": "478-AC2",
      "title": "패널 4개: Explorer(카테고리별 node tree)·Search(node/tensor)·Node Details·Legend.",
      "requires": [
-      "dx_compiler",
+      "dxcompiler",
       "browser"
      ],
      "tests": [
@@ -523,7 +523,7 @@
      "id": "478-AC3",
      "title": "Zoom In/Out/Fit으로 보기가 바뀌고, Collapse/Expand All 버튼이 있다(subgraph가 있을 때 활성).",
      "requires": [
-      "dx_compiler",
+      "dxcompiler",
       "browser"
      ],
      "tests": [
@@ -534,7 +534,7 @@
      "id": "478-AC4",
      "title": "컴파일: 진행률·현재 단계·로그가 표시되고 끝나면 'Compilation Complete'와 함께 Summary 저장·.dxnn 다운로드 버튼이 켜진다(실패 시 'Compilation Failed').",
      "requires": [
-      "dx_compiler",
+      "dxcompiler",
       "browser"
      ],
      "tests": [
@@ -549,7 +549,7 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_478_compiler.py::test_without_dx_com_compile_is_locked_with_a_clear_reason",
-      "tests/dx_compiler/test_setup_steps_browser.py::test_without_the_sdk_the_next_step_is_open_and_compile_says_why"
+      "tests/dxcompiler/test_setup_steps_browser.py::test_without_the_sdk_the_next_step_is_open_and_compile_says_why"
      ]
     },
     {
@@ -557,7 +557,7 @@
      "title": "실제 dx_com 컴파일로 .dxnn이 만들어지고 Summary(HTML)를 저장할 수 있다.",
      "requires": [
       "dx_com",
-      "dx_compiler",
+      "dxcompiler",
       "browser"
      ],
      "tests": [
@@ -566,7 +566,7 @@
     },
     {
      "id": "478-AC7",
-     "title": "Agentic Auto Compile: 비대화형(autopilot)·대화형(interactive) 버튼이 Agent Dev에 target `dx-compiler`로 실행을 요청한다.",
+     "title": "Agentic Auto Compile: 비대화형(autopilot)·대화형(interactive) 버튼이 dxagent에 target `dx-compiler`로 실행을 요청한다.",
      "requires": [
       "browser"
      ],
@@ -580,7 +580,7 @@
    "key": "SDKREQ-479",
    "alias": "edgeguide",
    "testrail": "C18237",
-   "title": "[EdgeGuide] 제품 추천",
+   "title": "[dxedgeguide] 제품 추천",
    "ac": [
     {
      "id": "479-AC1",
@@ -610,7 +610,7 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_479_edgeguide.py::test_recommendation_ranks_dx_products_with_a_chart_and_explains_the_method",
-      "tests/dx_planner/test_recommend_explain_browser.py::test_english_methodology_explains_the_plus_and_the_limit"
+      "tests/dxedgeguide/test_recommend_explain_browser.py::test_english_methodology_explains_the_plus_and_the_limit"
      ]
     },
     {
@@ -625,7 +625,7 @@
     },
     {
      "id": "479-AC5",
-     "title": "Benchmark의 EdgeGuide 버튼으로 열면 task·size·ORT 조건으로 바로 추천 결과가 나온다.",
+     "title": "Benchmark의 dxedgeguide 버튼으로 열면 task·size·ORT 조건으로 바로 추천 결과가 나온다.",
      "requires": [
       "browser"
      ],
@@ -754,7 +754,7 @@
     },
     {
      "id": "481-AC5",
-     "title": "헤더의 'DX EdgeGuide' 버튼이 지금 조건(task·size·ORT)으로 EdgeGuide를 연다.",
+     "title": "헤더의 'dxedgeguide' 버튼이 지금 조건(task·size·ORT)으로 dxedgeguide를 연다.",
      "requires": [
       "browser"
      ],
@@ -781,7 +781,7 @@
     },
     {
      "id": "482-AC2",
-     "title": "launcher에 등록된 모든 모듈 proxy 경로(`/app/ /stream/ /zoo/ /compiler/ /planner/ /benchmark/ /dx_monitor/ /agent/ /cloud/`)가 모듈 페이지를 응답한다.",
+     "title": "launcher에 등록된 모든 모듈 proxy 경로(`/dxapp/ /stream/ /zoo/ /compiler/ /planner/ /benchmark/ /dxmonitor/ /agent/ /cloud/`)가 모듈 페이지를 응답한다.",
      "requires": [],
      "tests": [
       "tests/acceptance/test_sdkreq_482_boot_health.py::test_every_module_proxy_path_serves_its_page"
@@ -941,7 +941,7 @@
    "ac": [
     {
      "id": "485-AC1",
-     "title": "launcher에 등록된 모든 모듈(현재 9개)의 공유 toolbar에 Language·Theme·Tutorial 버튼이 있고 Settings(⚙)는 DX App·DX Stream에만 있다.",
+     "title": "launcher에 등록된 모든 모듈(현재 9개)의 공유 toolbar에 Language·Theme·Tutorial 버튼이 있고 Settings(⚙)는 dxapp·dxstream에만 있다.",
      "requires": [
       "browser"
      ],
@@ -961,7 +961,7 @@
     },
     {
      "id": "485-AC3",
-     "title": "launcher에 등록된 모든 모듈(현재 9개, DX Cloud 포함)에 chat floating button이 있고, panel 열기·AI 설정(⚙)·닫기가 된다.",
+     "title": "launcher에 등록된 모든 모듈(현재 9개, dxcloud 포함)에 chat floating button이 있고, panel 열기·AI 설정(⚙)·닫기가 된다.",
      "requires": [
       "browser"
      ],
@@ -1065,11 +1065,11 @@
    "key": "SDKREQ-710",
    "alias": "cloud",
    "testrail": null,
-   "title": "[DX Cloud] AWS Compiler · Greengrass",
+   "title": "[dxcloud] AWS Compiler · Greengrass",
    "ac": [
     {
      "id": "710-AC1",
-     "title": "Home의 DX Cloud 카드(Alt+9)로 `/cloud`가 열리고, 두 솔루션 탭(DEEPX Compiler Solution·DEEPX Greengrass Solution)과 상태 칩(Profile·Region·Account·Subscription·Stacks)이 표시된다.",
+     "title": "Home의 dxcloud 카드(Alt+9)로 `/dxcloud`가 열리고, 두 솔루션 탭(DEEPX Compiler Solution·DEEPX Greengrass Solution)과 상태 칩(Profile·Region·Account·Subscription·Stacks)이 표시된다.",
      "requires": [
       "browser"
      ],
@@ -1095,9 +1095,9 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_aws_status_names_the_profile_and_region_and_without_boto3_says_how_to_install_it",
-      "tests/dx_edge/test_server.py::test_status_endpoint",
-      "tests/dx_edge/test_server.py::test_missing_boto3_is_a_json_error_with_a_hint",
-      "tests/dx_edge/test_without_boto3.py::test_status_reports_boto3_missing_with_the_install_hint"
+      "tests/dxcloud/test_server.py::test_status_endpoint",
+      "tests/dxcloud/test_server.py::test_missing_boto3_is_a_json_error_with_a_hint",
+      "tests/dxcloud/test_without_boto3.py::test_status_reports_boto3_missing_with_the_install_hint"
      ]
     },
     {
@@ -1108,7 +1108,7 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_marketplace_subscription_is_checked_per_solution",
-      "tests/dx_edge/test_server.py::test_subscription_endpoint"
+      "tests/dxcloud/test_server.py::test_subscription_endpoint"
      ]
     },
     {
@@ -1119,9 +1119,9 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_a_compiler_stack_is_created_and_deleted_only_after_typing_its_name",
-      "tests/dx_edge/test_server.py::test_create_stack_hands_the_body_to_the_core",
-      "tests/dx_edge/test_server.py::test_delete_stack_passes_the_typed_confirmation",
-      "tests/dx_edge/test_server.py::test_stack_posts_cross_origin_are_refused"
+      "tests/dxcloud/test_server.py::test_create_stack_hands_the_body_to_the_core",
+      "tests/dxcloud/test_server.py::test_delete_stack_passes_the_typed_confirmation",
+      "tests/dxcloud/test_server.py::test_stack_posts_cross_origin_are_refused"
      ]
     },
     {
@@ -1132,9 +1132,9 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_cloud_compile_uploads_the_model_and_shows_the_workflow_log",
-      "tests/dx_edge/test_server.py::test_compile_hands_the_files_to_the_core_and_ignores_a_client_bucket",
-      "tests/dx_edge/test_server.py::test_compile_log_endpoint",
-      "tests/dx_edge/test_server.py::test_compile_cross_origin_is_refused"
+      "tests/dxcloud/test_server.py::test_compile_hands_the_files_to_the_core_and_ignores_a_client_bucket",
+      "tests/dxcloud/test_server.py::test_compile_log_endpoint",
+      "tests/dxcloud/test_server.py::test_compile_cross_origin_is_refused"
      ]
     },
     {
@@ -1145,7 +1145,7 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_the_job_list_shows_every_compile_and_downloads_its_dxnn",
-      "tests/dx_edge/test_server.py::test_jobs_endpoint"
+      "tests/dxcloud/test_server.py::test_jobs_endpoint"
      ]
     },
     {
@@ -1156,31 +1156,31 @@
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_greengrass_tab_lists_devices_and_generates_an_install_script",
-      "tests/dx_edge/test_server.py::test_greengrass_devices_endpoint",
-      "tests/dx_edge/test_server.py::test_greengrass_install_script_endpoint"
+      "tests/dxcloud/test_server.py::test_greengrass_devices_endpoint",
+      "tests/dxcloud/test_server.py::test_greengrass_install_script_endpoint"
      ]
     },
     {
      "id": "710-AC9",
-     "title": "AWS CLI 설정 안내(설치·자격 증명·확인·필요 권한)와 AWS Console guide 페이지(`/cloud/guide`, 두 탭에서 링크)가 열린다.",
+     "title": "AWS CLI 설정 안내(설치·자격 증명·확인·필요 권한)와 AWS Console guide 페이지(`/dxcloud/guide`, 두 탭에서 링크)가 열린다.",
      "requires": [
       "browser"
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_aws_cli_setup_guide_and_the_console_guide_page",
-      "tests/dx_edge/test_server.py::test_console_guide_page_is_served_and_linked_from_both_tabs"
+      "tests/dxcloud/test_server.py::test_console_guide_page_is_served_and_linked_from_both_tabs"
      ]
     },
     {
      "id": "710-AC10",
-     "title": "튜토리얼: toolbar Tutorial로 DX Cloud 투어를 시작하고, 투어는 AWS에 쓰는 버튼을 누르지 않는다.",
+     "title": "튜토리얼: toolbar Tutorial로 dxcloud 투어를 시작하고, 투어는 AWS에 쓰는 버튼을 누르지 않는다.",
      "requires": [
       "browser"
      ],
      "tests": [
       "tests/acceptance/test_sdkreq_710_cloud.py::test_the_tutorial_guides_through_dx_cloud_without_pressing_aws_buttons",
-      "tests/dx_edge/test_tutorial.py::test_tour_never_clicks_aws_write_buttons",
-      "tests/dx_edge/test_tutorial.py::test_targets_exist_in_rendered_page"
+      "tests/dxcloud/test_tutorial.py::test_tour_never_clicks_aws_write_buttons",
+      "tests/dxcloud/test_tutorial.py::test_targets_exist_in_rendered_page"
      ]
     },
     {

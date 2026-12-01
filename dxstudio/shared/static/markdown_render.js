@@ -1,6 +1,6 @@
 /**
- * DX Agent Dev — assistant markdown → HTML (GFM-lite + Mermaid + spec mode)
- * Used by the Agent Dev console (console.js) and the launcher home's working view (home-console.js)
+ * dxagent — assistant markdown → HTML (GFM-lite + Mermaid + spec mode)
+ * Used by the dxagent console (console.js) and the launcher home's working view (home-console.js)
  * — one renderer so an answer reads the same in both. Exported as window.DXMarkdownRender.
  */
 (function (global) {

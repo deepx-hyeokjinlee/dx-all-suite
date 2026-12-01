@@ -1,7 +1,7 @@
 """Tests that read the installed DEEPX SDK (dx-runtime/dx_app, its graph engine, the suite's submodules).
 
 Studio is often checked out without them: a clone whose submodules are not initialised, or a board with an older
-dx_app. A test that needs one says which with `require()`, and is skipped with that reason instead of failing on
+dxapp. A test that needs one says which with `require()`, and is skipped with that reason instead of failing on
 someone else's missing tree.
 
 DX_TESTS_REQUIRE_SDK=1 turns those skips into failures — on a board that has the release SDK installed, every one of
@@ -36,16 +36,16 @@ def dx_app_root() -> Path:
 
 
 def require_dx_app(*rel: str) -> Path:
-    """The installed dx_app root, with each of `rel` (paths under it) present."""
+    """The installed dxapp root, with each of `rel` (paths under it) present."""
     root = dx_app_root()
-    require(root.is_dir(), f"dx_app is not installed ({root})")
+    require(root.is_dir(), f"dxapp is not installed ({root})")
     for r in rel:
-        require((root / r).exists(), f"dx_app has no {r} ({root})")
+        require((root / r).exists(), f"dxapp has no {r} ({root})")
     return root
 
 
 def require_graph_examples() -> Path:
-    """dx_app's sample graphs (src/cpp_example/multi_model_graph/*.json, the per-model dx_app)."""
+    """dxapp's sample graphs (src/cpp_example/multi_model_graph/*.json, the per-model dxapp)."""
     d = require_dx_app() / "src" / "cpp_example" / "multi_model_graph"
-    require(d.is_dir() and any(d.glob("*.json")), f"dx_app ships no sample graphs in {d} (a dx_app before them)")
+    require(d.is_dir() and any(d.glob("*.json")), f"dxapp ships no sample graphs in {d} (a dxapp before them)")
     return d

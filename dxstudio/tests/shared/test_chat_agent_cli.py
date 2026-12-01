@@ -1,6 +1,6 @@
 """CLI-backed chat provider ("agent-cli"): chat through a logged-in coding-agent CLI.
 
-One claude login covers both the chatbot and dx_agent_dev (no separate API key).
+One claude login covers both the chatbot and dxagent (no separate API key).
 provider="agent-cli", model=<agent name> (claude/opencode/…).
 """
 from unittest.mock import patch
@@ -192,6 +192,6 @@ def test_a_cli_out_of_quota_is_a_rate_limit(monkeypatch, said):
 def test_a_rate_limited_cli_gets_no_sign_in_line():
     import importlib
     E = importlib.import_module("shared.chat.engine")
-    text = E.ChatEngine(app_name="dx_app")._api_error_text(
+    text = E.ChatEngine(app_name="dxapp")._api_error_text(
         "agent-cli", E.ChatAPIError("rate_limit", "team reached its usage limit", 1), "en", agent="cursor")
     assert "limit" in text and "cursor-agent login" not in text

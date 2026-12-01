@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Optional
+from shared.module_names import MODULE_NAME_ALIASES
 
 from shared.runtime_profile import ContractCheck
 from shared.runtime_state import RuntimePhase, RuntimeStateStore
 
 
-_INFERENCE_MODULES = frozenset({"dx_app", "dx_stream"})
+_INFERENCE_MODULES = frozenset({"dxapp", "dxstream"})
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,7 @@ def module_start_policy(
     state_store: Optional[RuntimeStateStore] = None,
 ) -> ModuleStartPolicy:
     """Permit setup/diagnostic modules while requiring an activated runtime for inference."""
+    module = MODULE_NAME_ALIASES.get(module, module)
     if module not in _INFERENCE_MODULES:
         return ModuleStartPolicy(allowed=True)
 
@@ -36,7 +38,7 @@ def module_start_policy(
         return ModuleStartPolicy(allowed=True)
 
     # Fast path failed (runtime not globally activated). Don't block this module for the OTHER
-    # module's broken half: allow it if ITS OWN launch contracts validate live (e.g. dx_stream
+    # module's broken half: allow it if ITS OWN launch contracts validate live (e.g. dxstream
     # runs when the GStreamer plugin is present even if the python inference venv isn't ready).
     # This live check runs only on the degraded path; the ACTIVE fast path above is unchanged.
     try:
@@ -57,6 +59,6 @@ def module_start_policy(
                 state.active_version or "missing",
             ),
             passed=False,
-            remediation="Run the DX-Runtime Dependencies step in DX Stream Setup, then try again.",
+            remediation="Run the DX-Runtime Dependencies step in dxstream Setup, then try again.",
         ),
     )

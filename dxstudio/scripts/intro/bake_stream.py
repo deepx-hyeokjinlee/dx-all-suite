@@ -3,11 +3,11 @@
 All 16 tiles share one color grade (the wall) so mixed sources look like one system, and boxes are stored as
 coordinates (detections.json) rather than baked into the image, so the page draws and animates them itself.
 
-The source is the official DEEPX sample video bundle the dx_stream demos use (not kept in the repo):
+The source is the official DEEPX sample video bundle the dxstream demos use (not kept in the repo):
 
     curl -s https://sdk.deepx.ai/res/video/sample_videos.tar.gz | tar -xz -C <videos>
 
-Inference runs the official Model Zoo yolov5-s 320 on DX-M1 through the dx_app example's factory (pre/post
+Inference runs the official dxmodelzoo yolov5-s 320 on DX-M1 through the dxapp example's factory (pre/post
 processor, default threshold), unchanged. Run it with the runtime venv that has dx_engine and the NPU:
 
     dx-runtime/venv-dx-runtime/bin/python3 scripts/intro/bake_stream.py \\
@@ -162,8 +162,8 @@ def main() -> int:
         "",
         f"`scripts/intro/bake_stream.py` 가 {datetime.date.today().isoformat()} 에 구웠다. 손으로 고치지 않는다.",
         "",
-        f"- 영상: DEEPX 공식 sample 영상 묶음 `{SOURCE_PACK}` (dx_stream demo 용, 1080p)",
-        f"- model: 공식 Model Zoo `{args.model.name}` (dx_app `Yolov5s_4Factory`, threshold {self_cfg(detect.config)})",
+        f"- 영상: DEEPX 공식 sample 영상 묶음 `{SOURCE_PACK}` (dxstream demo 용, 1080p)",
+        f"- model: 공식 dxmodelzoo `{args.model.name}` (dxapp `Yolov5s_4Factory`, threshold {self_cfg(detect.config)})",
         f"- 결과: 16칸 · box {total}개 · 시작 화면은 {HERO}번 칸 (`{SHOTS[HERO][0]}`)",
     ]
     if fps:

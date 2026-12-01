@@ -66,8 +66,8 @@ def _open(browser, port, hw):
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
     ctx.add_init_script(_SEEN)
     page = ctx.new_page()
-    page.route("**/dx_monitor/api/hw_stream", lambda route, *_: route.abort())
-    page.route("**/dx_monitor/api/hw_status", lambda route, *_: route.fulfill(
+    page.route("**/dxmonitor/api/hw_stream", lambda route, *_: route.abort())
+    page.route("**/dxmonitor/api/hw_status", lambda route, *_: route.fulfill(
         status=200, content_type="application/json", body=json.dumps(hw)))
     page.route("**/zoo/api/catalog", lambda route, *_: route.fulfill(
         status=200, content_type="application/json", body=json.dumps(CATALOG)))
@@ -145,8 +145,8 @@ def test_the_count_links_to_benchmark(live):
 def test_the_device_widget_opens_monitor(live):
     live.evaluate("() => { window.DXLauncher.launch = (app) => { window.__launched = app; }; }")
     live.click("#homeDevice")
-    assert live.evaluate("() => window.__launched") == "dx_monitor"
+    assert live.evaluate("() => window.__launched") == "dxmonitor"
     live.evaluate("() => { window.__launched = null; }")
     live.focus("#homeDevice")
     live.keyboard.press("Enter")
-    assert live.evaluate("() => window.__launched") == "dx_monitor"
+    assert live.evaluate("() => window.__launched") == "dxmonitor"

@@ -14,15 +14,15 @@ from tools.i18n_audit.config import LANGUAGES
 def test_browser_matrix_covers_all_modules():
     assert modules_in_matrix() == {
         "launcher",
-        "dx_app",
-        "dx_stream",
-        "dx_modelzoo",
-        "dx_compiler",
-        "dx_planner",
-        "dx_benchmark",
-        "dx_monitor",
-        "dx_agent_dev",
-        "dx_edge",
+        "dxapp",
+        "dxstream",
+        "dxmodelzoo",
+        "dxcompiler",
+        "dxedgeguide",
+        "dxbenchmark",
+        "dxmonitor",
+        "dxagent",
+        "dxcloud",
         "shared",
     }
 
@@ -56,7 +56,7 @@ class _FakePage:
 
 
 def test_modelzoo_entry_waits_for_async_catalog_count_before_sampling():
-    state = next(s for s in COPY_AUDIT_STATES if s.module == "dx_modelzoo" and s.state == "entry")
+    state = next(s for s in COPY_AUDIT_STATES if s.module == "dxmodelzoo" and s.state == "entry")
     page = _FakePage()
 
     wait_for_copy_audit_state_ready(page, state)
@@ -75,9 +75,9 @@ class _TimingOutPage:
 
 
 def test_state_readiness_timeout_reports_module_state_and_selector():
-    state = next(s for s in COPY_AUDIT_STATES if s.module == "dx_modelzoo" and s.state == "entry")
+    state = next(s for s in COPY_AUDIT_STATES if s.module == "dxmodelzoo" and s.state == "entry")
 
-    with pytest.raises(RuntimeError, match="dx_modelzoo/entry") as exc_info:
+    with pytest.raises(RuntimeError, match="dxmodelzoo/entry") as exc_info:
         wait_for_copy_audit_state_ready(_TimingOutPage(), state)
 
     message = str(exc_info.value)

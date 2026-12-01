@@ -29,10 +29,10 @@ def test_stale_copy_skips_brand_terms():
     from tools.i18n_audit.config import BRAND_TERMS
     brand = next(iter(BRAND_TERMS))
     record = AuditRecord(
-        module="dx_app",
+        module="dxapp",
         surface="js-i18n-dictionary",
         route_or_state="",
-        source_file="dx_app/static/js/i18n.js",
+        source_file="dxapp/static/js/i18n.js",
         selector_or_key=brand,
         text_role="label",
         texts={lang: brand for lang in ("en", "ja", "ko", "es", "zh-CN", "zh-TW")},

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 # Tests never run a real agent CLI (copilot · claude · cursor …). With this set, the adapter refuses to
 # run a real CLI from PATH (fake scripts still run); module server child processes inherit it. Without it,
 # a run that names no agent falls back to copilot and, on a machine where that CLI is installed and logged
-# in, really runs it. Contract: tests/dx_agent_dev/test_no_real_runs_in_tests.py
+# in, really runs it. Contract: tests/dxagent/test_no_real_runs_in_tests.py
 os.environ["DX_AGENT_NO_REAL_RUN"] = "1"
 
 # Tests never touch the user's Studio settings (~/.dxstudio: chat_config.json · agent.json); otherwise a

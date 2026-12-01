@@ -1,7 +1,7 @@
 """Coding-agent CLIs on this PC: which are installed and logged in, and which one Studio uses.
 
-Chat (shared/chat) and Agent Dev (dx_agent_dev) both read this, so the login rules live in one place.
-shared must not import dx_agent_dev (layering).
+Chat (shared/chat) and dxagent (dxagent) both read this, so the login rules live in one place.
+shared must not import dxagent (layering).
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-# Preference order when nothing was chosen (same as dx_agent_dev's degraded order and the chat CLI fallback).
+# Preference order when nothing was chosen (same as dxagent's degraded order and the chat CLI fallback).
 AGENT_ORDER = ("claude", "copilot", "cursor", "codex", "opencode")
 BINS = {"claude": "claude", "copilot": "copilot", "cursor": "cursor-agent", "codex": "codex", "opencode": "opencode"}
 LOGIN_HINTS = {"claude": "claude", "copilot": "copilot login", "cursor": "cursor-agent login",
@@ -92,7 +92,7 @@ def _studio_path() -> Path:
 
 
 def studio_agent() -> dict | None:
-    """The agent picked in Home or Agent Dev, or None when nobody picked one."""
+    """The agent picked in Home or dxagent, or None when nobody picked one."""
     try:
         data = json.loads(_studio_path().read_text(encoding="utf-8"))
     except (OSError, ValueError):

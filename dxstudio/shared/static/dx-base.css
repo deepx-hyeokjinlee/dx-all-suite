@@ -23,7 +23,7 @@ pre{background:var(--surface-page);border:1px solid var(--border-subtle);border-
 @keyframes dx-spin{to{transform:rotate(360deg)}}
 
 /* Accessibility — honor reduced-motion globally. Modules with their own
-   prefers-reduced-motion rules (launcher, dx_planner) keep them: their more
+   prefers-reduced-motion rules (launcher, dxedgeguide) keep them: their more
    specific selectors win, so this only fills the gaps. */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{

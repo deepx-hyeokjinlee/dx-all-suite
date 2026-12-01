@@ -20,15 +20,15 @@ def test_tutorial_records_cover_all_modules():
     records = extract_tutorial_records(ROOT)
     modules = {r.module for r in records}
     expected = {
-        "dx_app",
-        "dx_stream",
-        "dx_modelzoo",
-        "dx_planner",
-        "dx_benchmark",
-        "dx_monitor",
-        "dx_agent_dev",
-        "dx_compiler",
-        "dx_edge",
+        "dxapp",
+        "dxstream",
+        "dxmodelzoo",
+        "dxedgeguide",
+        "dxbenchmark",
+        "dxmonitor",
+        "dxagent",
+        "dxcompiler",
+        "dxcloud",
         "launcher",
     }
     missing = expected - modules
@@ -46,7 +46,7 @@ def test_tutorial_copy_no_missing_languages():
 def test_tutorial_js_has_no_dom_mock_markers():
     offenders = []
     for rel in ROOT.glob("**/static/js/tutorial.js"):
-        if "dx_agent_dev" in rel.parts:
+        if "dxagent" in rel.parts:
             continue
         src = rel.read_text(encoding="utf-8")
         if "data-dxt-tutorial-mock" in src:

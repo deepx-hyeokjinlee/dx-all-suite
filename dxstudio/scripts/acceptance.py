@@ -33,7 +33,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tests" / "acceptance" / "manifest.json"
-REQUIREMENTS = ("npu", "camera", "dx_com", "llm", "aws", "browser", "dx_app", "dx_rt", "dx_compiler")
+REQUIREMENTS = ("npu", "camera", "dx_com", "llm", "aws", "browser", "dxapp", "dx_rt", "dxcompiler")
 PASS, FAIL, NOT_RUN = "PASS", "FAIL", "NOT RUN"
 MIN_FREE_MB = 450           # stop before the board's disk fills up
 PROCESS_TIMEOUT = 1800

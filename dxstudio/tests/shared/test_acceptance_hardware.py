@@ -75,7 +75,7 @@ def test_an_unreadable_camera_is_reported_as_permission_denied_not_as_no_capture
 
 
 def _dx_app_tree(tmp_path, built=True, models=1):
-    root = tmp_path / "dx_app"
+    root = tmp_path / "dxapp"
     (root / "config").mkdir(parents=True)
     (root / "config" / "model_registry.json").write_text("[]")
     (root / "bin").mkdir()
@@ -90,7 +90,7 @@ def _dx_app_tree(tmp_path, built=True, models=1):
 
 
 @pytest.mark.parametrize(("built", "models", "ok", "says"), [
-    (True, 2, True, "2 models"), (False, 2, False, "not built"), (True, 0, False, "no dx_app models downloaded")])
+    (True, 2, True, "2 models"), (False, 2, False, "not built"), (True, 0, False, "no dxapp models downloaded")])
 def test_dx_app_is_a_prepared_board_s_dx_app(tmp_path, monkeypatch, built, models, ok, says):
     root = _dx_app_tree(tmp_path, built, models)
     monkeypatch.setattr(hw, "_studio_answer", lambda code, timeout=0: {"root": str(root),
@@ -100,10 +100,10 @@ def test_dx_app_is_a_prepared_board_s_dx_app(tmp_path, monkeypatch, built, model
 
 
 def test_a_checkout_without_the_dx_runtime_submodule_has_no_dx_app(tmp_path, monkeypatch):
-    monkeypatch.setattr(hw, "_studio_answer", lambda code, timeout=0: {"root": str(tmp_path / "dx_app"),
+    monkeypatch.setattr(hw, "_studio_answer", lambda code, timeout=0: {"root": str(tmp_path / "dxapp"),
                                                                         "models": str(tmp_path / "m")})
     ok, detail = hw.probe_dx_app()
-    assert not ok and "dx_app is not installed" in detail
+    assert not ok and "dxapp is not installed" in detail
 
 
 def test_dx_rt_is_a_python_with_dx_engine(monkeypatch):
@@ -122,7 +122,7 @@ def test_dx_compiler_needs_its_sample_models_and_dx_com_but_not_the_compile_disk
     (onnx / "MobileNetV2-1.onnx").write_bytes(b"")
     assert hw.probe_dx_compiler()[0]
     monkeypatch.setattr(hw, "_dx_com_status", lambda: {"ok": False, "v": None})
-    assert hw.probe_dx_compiler() == (False, "dx_com not installed (dx-compiler venv; DX Compiler > Setup)")
+    assert hw.probe_dx_compiler() == (False, "dx_com not installed (dx-compiler venv; dxcompiler > Setup)")
 
 
 def test_the_runner_accepts_every_kind_the_probes_answer():

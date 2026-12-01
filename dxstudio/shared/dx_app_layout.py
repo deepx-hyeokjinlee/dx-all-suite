@@ -1,6 +1,6 @@
-"""dx_app example layout — the one place that builds example paths.
+"""dxapp example layout — the one place that builds example paths.
 
-dx_app comes in two shapes:
+dxapp comes in two shapes:
 
 - **legacy**: ``src/<lang>_example/<task>/<model>/<model>_<variant>.{py,cpp}``
 - **per_model**: ``src/<lang>_example/<task>/<family>/<stem>/<stem>_<variant>.{py,cpp}`` — the stem is the
@@ -12,7 +12,7 @@ only the **example folder** differs. Callers pass (task, name) and the folder is
 Model files are looked up in ``assets/models`` and then in the suite's ``workspace/res/models`` (the same order as
 run_demo.sh / run_demo.py). A 0-byte file is a partial download and counts as missing.
 
-Contract: tests/dx_app/test_layout.py
+Contract: tests/dxapp/test_layout.py
 """
 from __future__ import annotations
 
@@ -138,9 +138,9 @@ def _registry_variants(root: str) -> dict:
 def example_name(root, task: str, name: str, model_file: str = "") -> str:
     """The caller's name → this tree's example name. Unknown names come back unchanged.
 
-    Model Zoo calls with a catalog id (`rtdetr_r18vd_6x_640x640`), older clients with the registry model_name
+    dxmodelzoo calls with a catalog id (`rtdetr_r18vd_6x_640x640`), older clients with the registry model_name
     (`yolo26n`). Per-model example names are .dxnn stems. Order: given name → model_file stem → registry variant.
-    (Contract: tests/dx_app/test_layout.py — without this, dx_app would borrow another model's binary of the same
+    (Contract: tests/dxapp/test_layout.py — without this, dxapp would borrow another model's binary of the same
     task.)"""
     if find(root, task, name):
         return name

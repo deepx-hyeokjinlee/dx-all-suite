@@ -20,34 +20,34 @@ Use the venv interpreter: `./.venv/bin/python -m pytest …`.
 | **E2E (NPU)** | the same triple gate against real DX-M1 inference | NPU + `DX_E2E_NPU_MODEL` |
 | **E2E (other)** | real compile / real CLI agents | `dx_com`, dx-runtime, or CLIs |
 
-Live-server tests bind a **`18xxx` port = `1` + the real port** (e.g. dx_app → 18080,
-dx_agent_dev → 18099) so they never collide with a running studio instance.
+Live-server tests bind a **`18xxx` port = `1` + the real port** (e.g. dxapp → 18080,
+dxagent → 18099) so they never collide with a running studio instance.
 
 ## Running the suites
 
 Run module suites **separately** — do not run `tests/launcher/` and
-`tests/dx_agent_dev/` in a single pytest invocation (their live servers collide on the
+`tests/dxagent/` in a single pytest invocation (their live servers collide on the
 `18xxx` range).
 
 ```bash
 ./.venv/bin/python -m pytest tests/launcher/ -q          # ~521 tests
-./.venv/bin/python -m pytest tests/dx_agent_dev/ -q      # ~228 tests (run alone)
-./.venv/bin/python -m pytest tests/dx_app/ -q
-./.venv/bin/python -m pytest tests/dx_stream/ --ignore=tests/dx_stream/benchmark -q  # ~273
-./.venv/bin/python -m pytest tests/dx_compiler/ -q
-./.venv/bin/python -m pytest tests/dx_modelzoo/ -q
-./.venv/bin/python -m pytest tests/dx_planner/ tests/dx_benchmark/ tests/dx_monitor/ -q
-./.venv/bin/python -m pytest tests/dx_edge/ -q          # AWS via botocore Stubber, no network
+./.venv/bin/python -m pytest tests/dxagent/ -q      # ~228 tests (run alone)
+./.venv/bin/python -m pytest tests/dxapp/ -q
+./.venv/bin/python -m pytest tests/dxstream/ --ignore=tests/dxstream/benchmark -q  # ~273
+./.venv/bin/python -m pytest tests/dxcompiler/ -q
+./.venv/bin/python -m pytest tests/dxmodelzoo/ -q
+./.venv/bin/python -m pytest tests/dxedgeguide/ tests/dxbenchmark/ tests/dxmonitor/ -q
+./.venv/bin/python -m pytest tests/dxcloud/ -q          # AWS via botocore Stubber, no network
 ./.venv/bin/python -m pytest tests/i18n_audit/ tests/shared/ tests/release/ -q
 ```
 
 ### Special test areas
 
-- **`tests/dx_stream/benchmark/`** — requires the sibling `dx-runtime/dx_stream` tree
+- **`tests/dxstream/benchmark/`** — requires the sibling `dx-runtime/dx_stream` tree
   on `sys.path`. If absent it no-ops (skips, ~121 tests). Excluded above via `--ignore`.
-- **`tests/dx_modelzoo/`** — the generated catalog is gitignored; the conftest
+- **`tests/dxmodelzoo/`** — the generated catalog is gitignored; the conftest
   bootstraps it, or generate manually:
-  `./.venv/bin/python dx_modelzoo/tools/sync_metadata.py --offline`.
+  `./.venv/bin/python dxmodelzoo/tools/sync_metadata.py --offline`.
 
 ### Markers (`pytest.ini`)
 
@@ -58,7 +58,7 @@ Run module suites **separately** — do not run `tests/launcher/` and
 
 Studio is often checked out without what a test reads from the installed SDK: a clone whose
 submodules (dx-runtime, dx-compiler, dx-modelzoo) are not checked out, or a board with an older
-dx_app. Such a test calls `tests/installed_sdk.py` (`require`, `require_dx_app`,
+dxapp. Such a test calls `tests/installed_sdk.py` (`require`, `require_dx_app`,
 `require_graph_examples`) and is **skipped with the reason** (`not installed here: …`) instead of
 failing. Everything else is hermetic: a test of Studio's own logic replaces the host's Xvfb, dx_com,
 categories and runtime context rather than reading them. So `bash scripts/run_ci.sh` passes on such a
@@ -88,12 +88,12 @@ bash scripts/run_ci.sh
      tests/shared/test_ci_contracts.py, tests/shared/test_studio_version_contracts.py,
      tests/release/
 1/7  Collection gate — tests/ --collect-only, must report 0 collection errors
-     (--ignore=tests/dx_stream/benchmark, tests/e2e, and the Playwright browser tests)
-2/7  Launcher suite (isolated — port collision with dx_agent_dev)
-3/7  Agent Dev suite (isolated — port collision with launcher)
+     (--ignore=tests/dxstream/benchmark, tests/e2e, and the Playwright browser tests)
+2/7  Launcher suite (isolated — port collision with dxagent)
+3/7  dxagent suite (isolated — port collision with launcher)
 4/7  i18n audit gate — bash scripts/i18n_audit_gate.sh
-5/7  Module + shared + root contract suites (no browser) — dx_app, dx_stream,
-     dx_compiler, dx_modelzoo, dx_planner, dx_benchmark, dx_monitor, shared,
+5/7  Module + shared + root contract suites (no browser) — dxapp, dxstream,
+     dxcompiler, dxmodelzoo, dxedgeguide, dxbenchmark, dxmonitor, shared,
      i18n_audit, tests/test_*.py
 6/7  Inference E2E triple gate — tests/e2e/ -m e2e_mock, in its OWN pytest process
      (its conftest rebinds DX_APP_ROOT at import time)
@@ -141,15 +141,15 @@ modified** — only the NPU binary is swapped, so the real `subprocess.Popen`, t
 
 #### The real-NPU tier
 
-`DX_E2E_NPU_MODEL` is a **registry name** from dx_app's `config/test_models.conf`
+`DX_E2E_NPU_MODEL` is a **registry name** from dxapp's `config/test_models.conf`
 (e.g. `yolov11n`), not a filename. The tier skips — with the specific reason — when
 the model is unknown, `/dev/dxrt0` is absent, or no `.dxnn` can be found.
 
 ```bash
-# The model is already installed (dx_app setup.sh has run): the real tree is used.
+# The model is already installed (dxapp setup.sh has run): the real tree is used.
 DX_E2E_NPU_MODEL=yolov11n ./.venv/bin/python -m pytest tests/e2e/ -m e2e_npu -q
 
-# The .dxnn lives elsewhere — e.g. a ModelZoo download cache. dx_app/assets/ is
+# The .dxnn lives elsewhere — e.g. a ModelZoo download cache. dxapp/assets/ is
 # root-owned on a provisioned board, so instead of needing sudo to drop a model in,
 # the fixture builds a symlink overlay and leaves the runtime tree untouched.
 DX_E2E_NPU_MODEL=yolov11n \
@@ -158,7 +158,7 @@ DX_E2E_NPU_MODEL_FILE=../workspace/res/models/yolo11-n_640x640.dxnn \
 ```
 
 Which root a process gets is decided ONCE at conftest import, because
-`dx_app.core.config` freezes `BUILD_DIR`/`CATEGORIES` on first import. The two tiers
+`dxapp.core.config` freezes `BUILD_DIR`/`CATEGORIES` on first import. The two tiers
 therefore cannot share a pytest process — run them as separate invocations, which
 `run_ci.sh` already does (stage 6 is `-m e2e_mock`).
 
@@ -224,7 +224,7 @@ bash scripts/run_ci.sh --coverage
 
 Measures **all ten** shipped packages (it used to measure only `shared` + `launcher`,
 which made eight well-tested modules look uncovered). The suites cannot share one pytest
-process — launcher and dx_agent_dev collide on the `18xxx` ports and `tests/e2e` rebinds
+process — launcher and dxagent collide on the `18xxx` ports and `tests/e2e` rebinds
 `DX_APP_ROOT` — so it runs four groups with `--cov-append` and reports once.
 
 **One source root, not ten.** `.coveragerc` sets `source = .` with `relative_files = True`,
@@ -233,7 +233,7 @@ declared root a file came from, so with ten roots every module's `server.py` ren
 `filename="server.py"` and the nine distinct files **collapsed into one entry** in
 `coverage.xml` — 9 files in the terminal report, 1 in the XML. Anything consuming that XML
 (SonarQube) attributes the coverage to whichever root resolves first and reports the other
-eight at 0%. A single root keeps the module in the path (`dx_app/server.py`), which is also
+eight at 0%. A single root keeps the module in the path (`dxapp/server.py`), which is also
 what `coverage_gate.py` splits on. A per-package `--cov=<pkg>` flag OVERRIDES the config's
 `source`, so adding one back re-creates the collapse; `tests/shared/test_ci_contracts.py`
 pins this.
@@ -247,30 +247,30 @@ across 152 files):
 
 | module | cover | | module | cover |
 |---|---|---|---|---|
-| dx_edge | 95.4% | | shared | 74.8% |
-| dx_planner | 91.7% | | | |
-| dx_benchmark | 91.2% | | launcher | 70.7% |
-| dx_monitor | 85.0% | | dx_stream | 68.7% |
-| dx_modelzoo | 83.8% | | dx_app | 68.2% |
-| dx_agent_dev | 79.9% | | dx_compiler | 64.5% |
+| dxcloud | 95.4% | | shared | 74.8% |
+| dxedgeguide | 91.7% | | | |
+| dxbenchmark | 91.2% | | launcher | 70.7% |
+| dxmonitor | 85.0% | | dxstream | 68.7% |
+| dxmodelzoo | 83.8% | | dxapp | 68.2% |
+| dxagent | 79.9% | | dxcompiler | 64.5% |
 
-`dx_compiler` is still the thinnest, but the biggest wins are now per-FILE rather than
+`dxcompiler` is still the thinnest, but the biggest wins are now per-FILE rather than
 per-module — the module averages hide a few very large, very uncovered files:
 
 | file | cover | uncovered statements |
 |---|---|---|
-| `dx_compiler/server.py` | 41.4% | 384 |
-| `dx_stream/server.py` | 55.1% | 365 |
-| `dx_app/core/live.py` | 17.3% | 337 |
+| `dxcompiler/server.py` | 41.4% | 384 |
+| `dxstream/server.py` | 55.1% | 365 |
+| `dxapp/core/live.py` | 17.3% | 337 |
 | `launcher/launcher.py` | 67.2% | 334 |
-| `dx_compiler/core/compiler_service.py` | 54.8% | 296 |
-| `dx_app/core/modelzoo.py` | 28.5% | 206 |
+| `dxcompiler/core/compiler_service.py` | 54.8% | 296 |
+| `dxapp/core/modelzoo.py` | 28.5% | 206 |
 
 The two `server.py` files and `compiler_service.py` are request handlers and dx_com
 orchestration — reachable with the fake-subprocess / live-test-server treatment already
-used by `tests/dx_compiler/test_setup_service.py` and `tests/dx_stream/test_server.py`.
-`dx_app/core/live.py` drives camera/RTSP capture and needs either a fake capture source or
-hardware. `dx_stream/core/webrtc.py` (42.7%) needs GStreamer GI bindings, which are absent
+used by `tests/dxcompiler/test_setup_service.py` and `tests/dxstream/test_server.py`.
+`dxapp/core/live.py` drives camera/RTSP capture and needs either a fake capture source or
+hardware. `dxstream/core/webrtc.py` (42.7%) needs GStreamer GI bindings, which are absent
 here.
 
 Additional helper/manual checks, not part of `run_ci.sh`:
@@ -333,7 +333,7 @@ directions: `test_no_module_exceeds_its_baseline` fails on a new literal, and
 was not tightened — stale headroom would silently re-admit the literals you removed.
 
 Baseline at the time the gate landed: **244 raw hex across 12 files**
-(`sdk-library.css` 95, `launcher/style.css` 52, `dx_compiler` 20, `dx_app` 20, …).
+(`sdk-library.css` 95, `launcher/style.css` 52, `dxcompiler` 20, `dxapp` 20, …).
 `shared/static/` is deliberately out of scope — `dx-tokens.css` is where the
 palette is *supposed* to live.
 
@@ -355,7 +355,7 @@ python -m scripts.i18n_span_gate --write  # re-record after a reduction
 ```
 
 29 groups remain, pinned in `config/i18n_span_baseline.json`. They stay because one
-key carries two different phrases and only a person can choose: `dx_stream` 'OK' is
+key carries two different phrases and only a person can choose: `dxstream` 'OK' is
 '정상' (a status) in the dictionary and '확인' (a button) in the markup.
 
 `config/i18n_key_gaps.json` pins the keys a dictionary cannot fill — the launcher's
@@ -394,9 +394,9 @@ current state, and a `..._has_no_stale_entries` test forces each entry to be rem
 as the migration lands, so the lint keeps catching the next regression:
 
 - `OWNED_COMPONENT_OVERRIDES` — shared owns the selector, a module overrides it
-  (`.btn`: dx_benchmark, dx_planner).
+  (`.btn`: dxbenchmark, dxedgeguide).
 - `UNOWNED_COMPONENTS` — no shared owner yet, modules each reinvent it
-  (`.card`: dx_app, dx_benchmark, dx_monitor, dx_stream).
+  (`.card`: dxapp, dxbenchmark, dxmonitor, dxstream).
 
 ### Global script scope (`tests/shared/test_static_script_scope.py`)
 
@@ -428,11 +428,11 @@ the default run, which is exactly the gap the `--browser` note below describes.
 ### Unified app shell (`tests/test_dx_shell.py`, `tests/shared/test_shell.py`)
 
 `shared/static/dx-shell.css` + `shared/shell.py` render one skeleton (56px module
-rail, 56px header, 42px page-tab row) that modules inherit. dx_app is the first
+rail, 56px header, 42px page-tab row) that modules inherit. dxapp is the first
 module on it. The contracts worth knowing about:
 
 - The shell's markup is injected **server-side** (`DXBaseHandler.shell_spec` →
-  `shared.shell.apply` inside `serve_template`), so any test that asserts on dx_app's
+  `shared.shell.apply` inside `serve_template`), so any test that asserts on dxapp's
   header, toolbar or brand slot must read the **rendered** HTML, not the template —
   see `rendered_dx_app_index()` in `tests/test_shared_css_foundation.py`.
 - Tab labels are never truncated. Overflow is a function of translation length, not
@@ -468,7 +468,7 @@ choice, which is the hardest case to notice by hand.
 
 ```bash
 DX_E2E_NPU_MODEL=<registry name> bash scripts/run_ci.sh --npu
-# model not under dx_app/assets/models (root-owned on a board)? add:
+# model not under dxapp/assets/models (root-owned on a board)? add:
 DX_E2E_NPU_MODEL_FILE=/path/to/model.dxnn
 ```
 
@@ -480,7 +480,7 @@ run on a board with a dead NPU would report green while proving nothing.
 `env -u DX_E2E_NPU_MODEL -u DX_E2E_NPU_MODEL_FILE -u DX_E2E_NPU_STRICT`. That is
 load-bearing: `tests/e2e/conftest.py` binds `DX_APP_ROOT` at import time and selects
 the NPU overlay whenever `DX_E2E_NPU_MODEL` is set, so without stripping them the
-mock tier looks for its fixture model in the real dx_app tree and the run fails its
+mock tier looks for its fixture model in the real dxapp tree and the run fails its
 own blocking stage (`model 'e2eyolo' is not in /api/models`).
 
 It runs in CI from `dxstudio-npu.yml`: nightly, on `workflow_dispatch`, and on a
@@ -496,7 +496,7 @@ compares each against a committed baseline:
 | `<engine>/<module>__<theme>__<locale>.png` | 9 modules x {dark, light} x {en, es} at 1280x800 | 36 |
 | `<engine>/<module>__w<width>.png` | 9 modules x {650, 860, 1150, 1320} at dark/en | 36 |
 | `<engine>/launcher__intro__<state>.png` | the intro at `hero`, `work` and `close` | 3 |
-| `<engine>/<page>__<theme>__<locale>.png` | pages behind a tab (`PAGE_SPECS`): DX App's Graph Composer, its logic template page and its Export C++ project dialog x {dark, light} x {en, ko} | 12 |
+| `<engine>/<page>__<theme>__<locale>.png` | pages behind a tab (`PAGE_SPECS`): dxapp's Graph Composer, its logic template page and its Export C++ project dialog x {dark, light} x {en, ko} | 12 |
 
 87 shots. `tests/visual/baseline_spec.py` is the source of truth for the axes and
 carries the reasoning for each one; do not restate the numbers here.
@@ -514,17 +514,17 @@ the harness:
   return visit (splash seen, panels remembered) — 48.8% of the launcher hub's pixels
   moved between two captures of the same commit until each got its own context.
 - **Masks are selector-specific, not limited to two modules.** Monitor telemetry
-  and Agent Dev showcase thumbnails motivated the original masks. The current
+  and dxagent showcase thumbnails motivated the original masks. The current
   `SPECS` in `tests/visual/baseline_spec.py` also masks host-dependent or unstable
-  launcher, Model Zoo and EdgeGuide elements:
+  launcher, dxmodelzoo and dxedgeguide elements:
 
   | Module | Masked selectors |
   |--------|------------------|
   | Launcher | `#hubLauncherPort` |
-  | DX Model Zoo | `#sortSelect`, `.mz-dx-app-status`, `#catalogSubtitle` |
-  | DX EdgeGuide (`dx_planner`) | `.ops-select` |
-  | DX Agent Dev | `.example-thumb` |
-  | DX Monitor | `#chart-area`, `#npu-topo`, `#sysinfo-table`, `#event-log`, `#event-count`, `#status-bar` |
+  | dxmodelzoo | `#sortSelect`, `.mz-dx-app-status`, `#catalogSubtitle` |
+  | dxedgeguide (`dxedgeguide`) | `.ops-select` |
+  | dxagent | `.example-thumb` |
+  | dxmonitor | `#chart-area`, `#npu-topo`, `#sysinfo-table`, `#event-log`, `#event-count`, `#status-bar` |
 
   The capture masks only selectors that exist on the page. For example, an
   unchanged masked telemetry area cannot establish that the NPU is reporting
@@ -641,7 +641,7 @@ bash scripts/run_ci.sh --acceptance=all --strict       # NOT RUN also fails the 
 
   ```bash
   ./.venv/bin/python -c "from shared.media import media_python, run_media; print(media_python(), run_media('probe'))"
-  ./.venv/bin/python -c "from dx_app.core.camera import list_cameras; print(list_cameras())"
+  ./.venv/bin/python -c "from dxapp.core.camera import list_cameras; print(list_cameras())"
   ```
 
   The first prints the media interpreter and `{'opencv': …, 'numpy': …}`; the second lists the
@@ -653,9 +653,9 @@ bash scripts/run_ci.sh --acceptance=all --strict       # NOT RUN also fails the 
   Its readiness is what Studio needs from it: the run_demo C++ runners (`build.sh --minimal`'s set,
   read from the SDK's `run_demo.sh`) and both Graph runners. Every other per-model target is reported
   (`all C++ n/m`) but does not gate — a target that does not build on a board must not make Run All
-  rebuild forever. For Graph-only repair, in the SDK's `dx_app`:
+  rebuild forever. For Graph-only repair, in the SDK's `dxapp`:
   `./build.sh --target multi_model_graph_sync multi_model_graph_async`.
-  **Xvfb is optional** and not a step: dx_app `install.sh --all` never installs it, so it does not gate
+  **Xvfb is optional** and not a step: dxapp `install.sh --all` never installs it, so it does not gate
   DX-APP Dependencies (that made Run All / Quick Start re-run sudo `install.sh` forever). Setup shows it
   beside the list as "Optional — Live display capture" with `sudo apt install xvfb`; Live and Graph
   Live start fail with that hint beside Start when it is missing.
@@ -663,20 +663,20 @@ bash scripts/run_ci.sh --acceptance=all --strict       # NOT RUN also fails the 
   from the Studio root, never the SDK's `setup.sh` / `setup_sample_models.sh` / `download_models.py`
   (SR-847 / SR-848; `tests/shared/test_no_sdk_download_scripts.py` pins every path). Readiness is
   local only. A file that is present but has no Studio completion record is **unverified**, not
-  missing: it counts as installed, is shown as unverified (Setup facts, Model Zoo badge), and running
-  the step again (Setup "Verify", or downloading it again in Model Zoo) checks its size against the
+  missing: it counts as installed, is shown as unverified (Setup facts, dxmodelzoo badge), and running
+  the step again (Setup "Verify", or downloading it again in dxmodelzoo) checks its size against the
   server and keeps a matching file in place. **Demo Quick Start** runs the demo form of the steps:
   `build.sh --minimal` and `asset_setup app --demo` (only the models `run_demo.sh` launches, plus the
   sample videos), and judges them by that demo set. Status checks never start an installer.
-- **GStreamer environment (SR-846)**: dx_stream's installer exports `GST_PLUGIN_PATH` /
+- **GStreamer environment (SR-846)**: dxstream's installer exports `GST_PLUGIN_PATH` /
   `LD_LIBRARY_PATH` in `~/.bashrc` below Ubuntu's non-interactive `return`, so `ssh host '…'`,
-  services and desktop launchers never see them. Studio does not depend on it: `dx_stream/core/gst_env.py`
+  services and desktop launchers never see them. Studio does not depend on it: `dxstream/core/gst_env.py`
   finds `libgstdxstream.so` in the installed locations, sets `GST_PLUGIN_PATH` in the Stream server
   before GStreamer initialises, and every pipeline child gets the profile's plugin and library
   directories (`shared/runtime_environment.build_child_environment`); the status probe passes the
   same environment. `libgstdxstream.so`'s own dependencies resolve through the system loader
   (checked on the validation board with `ldd` in an empty environment). Verify over a
-  non-interactive shell: `ssh host 'cd <studio> && ./.venv/bin/python -c "from dx_stream.core import status; print(status._check_gst())"'`
+  non-interactive shell: `ssh host 'cd <studio> && ./.venv/bin/python -c "from dxstream.core import status; print(status._check_gst())"'`
   → `plugin: True`. A bare `ssh host 'gst-inspect-1.0 dxstream'` still fails — that is the SDK issue.
 - **Source identity (report header)**: each report and `results.json` record the commit of the
   repository that tracks the Studio tree, a dirty flag (tracked edits or untracked files), the Studio
@@ -688,7 +688,7 @@ bash scripts/run_ci.sh --acceptance=all --strict       # NOT RUN also fails the 
   installations, builds, or asset downloads.
 - **Selection**: `all`, a ticket key (`SDKREQ-474`) or its number (`474`), or an alias:
   `launcher app stream agent zoo compiler edgeguide monitor benchmark boot i18n sdklib toolbar tutorial
-  cloud`. DX Cloud is `SDKREQ-710` (alias `cloud`).
+  cloud`. dxcloud is `SDKREQ-710` (alias `cloud`).
 - **What runs**: `tests/acceptance/manifest.json` maps ticket → TestRail case → AC (current product
   wording, Korean) → pytest node ids. Most AC run `tests/acceptance/test_sdkreq_<n>_<area>.py`, which
   starts the studio the way a user does (`./launcher.sh --no-kill --port <free> --fast --no-browser`,
@@ -696,10 +696,10 @@ bash scripts/run_ci.sh --acceptance=all --strict       # NOT RUN also fails the 
   Playwright. A few AC reuse developer tests that check the same thing. Each test file runs in its own
   pytest process; one launcher and one browser serve all AC of a file.
 - **Hardware and SDK**: each AC lists what it needs — `npu`, `camera`, `dx_com`, `llm`, `aws`, `browser`,
-  and the SDK pieces of a prepared board: `dx_app`, `dx_rt`, `dx_compiler`.
+  and the SDK pieces of a prepared board: `dxapp`, `dx_rt`, `dxcompiler`.
   `tests/acceptance/hardware.py` detects them (`/dev/dxrt*` + `dxrt-cli -s`; a V4L2 capture
   `/dev/video*`; dx_com installed **and** 8 GB free disk; an LLM endpoint in Studio chat settings;
-  boto3 + an AWS profile; Playwright + chromium; dx_app checked out, built (`bin/`) and with models;
+  boto3 + an AWS profile; Playwright + chromium; dxapp checked out, built (`bin/`) and with models;
   a Python that imports dx_engine; dx-compiler's sample models and dx_com). Present → the AC runs for
   real (NPU inference, demo, graph run). Missing → the AC is **NOT RUN** with the reason, never a pass.
   `tests/acceptance/conftest.py` applies the same `requires` before each test, so a test run directly
@@ -749,7 +749,7 @@ deselect 하지 않는다. `QUARANTINE=(...)` 구조와 `tests/shared/test_ci_co
 
 무엇이었는지, 그리고 **여기 적혀 있던 진단이 왜 틀렸는지**는 남길 값어치가 있다.
 
-이 표에는 `test_all_models_have_complete_legal_block` 이 "yolo26-depth 계열은 dx_app
+이 표에는 `test_all_models_have_complete_legal_block` 이 "yolo26-depth 계열은 dxapp
 소스 트리에서 오고 ModelZoo 동기화 스냅샷에는 없다 → **상류 라이선스 데이터가 필요하다.
 지어내지 말 것**" 으로 적혀 있었다. 앞의 절반은 맞고 결론은 틀렸다.
 
@@ -773,7 +773,7 @@ yolo26_depth_n-1   Ultralytics YOLO26-n-depth   Depth Estimation
 
 그래서 해상도 접미사는 **후보가 유일할 때만** 접도록 했다. 실측하면 이 규칙으로 새로
 매칭되는 studio id 는 정확히 5개이고 모호 사례는 0건이다. 유일성 검사를 빼는 변이로
-안전장치가 살아 있는지 확인했다 (`tests/dx_modelzoo/test_generated_id_match.py`).
+안전장치가 살아 있는지 확인했다 (`tests/dxmodelzoo/test_generated_id_match.py`).
 
 재동기화는 항목 3개(`efficientnet_edgetpu_*`)를 잃는다 — 상류에서 내려간 모델이고
 저장소 어디에서도 참조하지 않는다. `yolov5n6` 의 `source_url` 은 릴리스 태그에서
@@ -785,17 +785,17 @@ yolo26_depth_n-1   Ultralytics YOLO26-n-depth   Depth Estimation
 
 ### ModelZoo 의 두 소스
 
-`dx_app/core/modelzoo.py` 는 두 소스를 다르게 판다:
+`dxapp/core/modelzoo.py` 는 두 소스를 다르게 판다:
 
 | source | 무엇을 읽나 | 픽스처 |
 |---|---|---|
-| `public` | `window.__MODEL_ZOO_DATA__` 페이로드 | `tests/dx_modelzoo/fixtures/public_modelzoo_payload.html` |
-| `internal` | devops publish 의 20칼럼 테이블 | `tests/dx_app/fixtures/internal_modelzoo_table.html` |
+| `public` | `window.__MODEL_ZOO_DATA__` 페이로드 | `tests/dxmodelzoo/fixtures/public_modelzoo_payload.html` |
+| `internal` | devops publish 의 20칼럼 테이블 | `tests/dxapp/fixtures/internal_modelzoo_table.html` |
 
 여기에는 한때 "사내망 호스트라 이 저장소의 게이트가 닿지 못한다" 고 적혀 있었다.
 **확인하지 않고 단정한 것이었고, 틀렸다** — 이 개발 장비에서 `curl` 이 200 과 1.3MB 를
 돌려준다. 2026-09-18 에 실측 응답에서 대표 구간(20칼럼 헤더 3행 + 데이터 3행)을 잘라
-픽스처로 커밋했고, `tests/dx_app/test_modelzoo_internal_table.py` 가 그 모양을 고정한다.
+픽스처로 커밋했고, `tests/dxapp/test_modelzoo_internal_table.py` 가 그 모양을 고정한다.
 
 확인하면서 드러난 두 소스의 차이:
 
@@ -819,8 +819,8 @@ yolo26_depth_n-1   Ultralytics YOLO26-n-depth   Depth Estimation
 렌더까지 갔는가" 를 기록하니, 실패한 스텝은 전부 **렌더된 적이 없었다**:
 
 ```
-dx_modelzoo  download|step1    렌더됨=False  직전렌더=download|0 anchored
-dx_app       run-single|step9  렌더됨=False  직전렌더=run-single|8 anchored
+dxmodelzoo  download|step1    렌더됨=False  직전렌더=download|0 anchored
+dxapp       run-single|step9  렌더됨=False  직전렌더=run-single|8 anchored
              rundemo|step3     렌더됨=False  직전렌더=rundemo|2   anchored
              rundemo|step4     렌더됨=False  직전렌더=rundemo|2   anchored
 ```
@@ -833,7 +833,7 @@ dx_app       run-single|step9  렌더됨=False  직전렌더=run-single|8 anchor
 스텝의 상자를 본다. 이제 폴링에 들어가기 전에 새 스텝을 floating 으로 먼저 띄우고,
 타깃이 나타나면 anchored 로 승격한다 (`tests/test_tutorial_stale_step.py`).
 
-네 개의 타깃은 모두 **조건부**였다 — DX App 연결, 추론 결과, 모델 설치처럼
+네 개의 타깃은 모두 **조건부**였다 — dxapp 연결, 추론 결과, 모델 설치처럼
 튜토리얼이 만들어낼 수 없는 상태에서만 존재한다. 문서 전체에서 셀렉터가 0개라
 "썩었다" 고 판단했다가 정정했다: `rundemo.js:205/337` 이 그것을 만들되 모델이
 설치된 분기에서만 만든다. 그래서 스텝이 `optionalTarget: true` 로 선언하고, 그런
@@ -879,12 +879,12 @@ The rest of this section records what the red looked like, because the shape of 
 remaining quarantined failures still argues against the obvious reading.
 
 ```
-dx_modelzoo   download|step1   TARGET_MISSING  '[data-model-id][data-quant]'
-dx_app        run-single|step9 TARGET_MISSING  '#r-topk'
+dxmodelzoo   download|step1   TARGET_MISSING  '[data-model-id][data-quant]'
+dxapp        run-single|step9 TARGET_MISSING  '#r-topk'
               rundemo|step3    TARGET_MISSING  '#rundemo-block-0 [data-axis="post"]'
               rundemo|step4    TARGET_MISSING  '#rundemo-block-0 button[onclick*="rundemoRun"]'
               modelzoo|step4   TARGET_MISSING  '#mz-cart'
-dx_agent_dev  showcase|step2   MOCK_INJECTION  data-dxt-tutorial-mock present in DOM
+dxagent  showcase|step2   MOCK_INJECTION  data-dxt-tutorial-mock present in DOM
               activity|step2   MOCK_INJECTION  data-dxt-tutorial-mock present in DOM
 ```
 
@@ -900,7 +900,7 @@ control legitimately is not present should land in that bucket, not this one.
 while `_queryTarget` returned nothing — a target that existed when the step opened
 and vanished before the metric read, which is a different bug from a rotted
 selector. At least one of the five even documents itself as conditional ("only
-visible when DX App is connected").
+visible when dxapp is connected").
 
 So this needs an instrumented run per module before anything is changed. Guessing
 at a selector here risks papering over a re-render race with a hard-coded target.
@@ -909,22 +909,22 @@ at a selector here risks papering over a re-render race with a hard-coded target
 (`data-dxt-tutorial-mock`) to spotlight a state that only exists mid-operation, and
 does not always remove it.
 
-**Resolved 2026-08-27** (removed from the quarantine): the three dx_stream/dx_modelzoo
+**Resolved 2026-08-27** (removed from the quarantine): the three dxstream/dxmodelzoo
 failures all traced to one cause — dx-runtime shipped the `yolo26-depth` family
 (pipeline + `libpostprocess_yolo26depth.so` + `DxOsd::draw_depth`) and the studio's
 catalog never caught up. Fixed by adding the model metadata, a depth demo, and a
-filename-based `input_resolution` fallback. See `dx_stream/core/models.py`,
-`dx_stream/core/demos.py`, `dx_modelzoo/core/catalog.py::_enrich_input_resolution`.
+filename-based `input_resolution` fallback. See `dxstream/core/models.py`,
+`dxstream/core/demos.py`, `dxmodelzoo/core/catalog.py::_enrich_input_resolution`.
 
 Fix the defect, then delete the matching `--deselect` line — the contract test will
 confirm the entry is gone.
 
 ## Baseline (module suites, run separately)
 
-- launcher ~521, dx_agent_dev ~228, dx_app ~410, dx_stream ~273 (excluding benchmark),
-  dx_compiler ~161, dx_modelzoo ~325, dx_planner ~84, dx_benchmark ~50 (dropped from
-  ~75 after `dx_benchmark/core/` was removed — the server is now a pure viewer),
-  dx_monitor ~60, shared ~244, i18n_audit ~110 — all passing when run separately.
+- launcher ~521, dxagent ~228, dxapp ~410, dxstream ~273 (excluding benchmark),
+  dxcompiler ~161, dxmodelzoo ~325, dxedgeguide ~84, dxbenchmark ~50 (dropped from
+  ~75 after `dxbenchmark/core/` was removed — the server is now a pure viewer),
+  dxmonitor ~60, shared ~244, i18n_audit ~110 — all passing when run separately.
 - `i18n_audit`: findings = 0 (~3400 records scanned).
 - Browser 6-language + zoom audits: Playwright, via `bash scripts/run_ci.sh --browser`
   (`tests/i18n_audit/test_browser_copy_audit.py`, `tests/test_zoom_*.py`).

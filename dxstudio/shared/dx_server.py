@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DXBaseHandler + DXServer — the common base for every DX server.
 
-One base for DX App, DX Sandbox, DX Stream, DX Model Zoo, DX Compiler and the
+One base for dxapp, DX Sandbox, dxstream, dxmodelzoo, dxcompiler and the
 Launcher. A subclass only overrides route().
 
 Usage:
@@ -81,7 +81,7 @@ _bridge_system_ca_trust()
 def _resolve_bind_host() -> str | None:
     """Bind address for a module server — loopback by default.
 
-    Modules (dx_app, dx_compiler, …) are reached through the launcher on 127.0.0.1, so there is no reason to expose
+    Modules (dxapp, dxcompiler, …) are reached through the launcher on 127.0.0.1, so there is no reason to expose
     them. The launcher sets DX_BIND_HOST=127.0.0.1 in the child env. To widen a standalone run, set
     DX_BIND_HOST=<host>; the server then refuses to start without DX_API_TOKEN (`DXServer._create_server`).
     DX_BIND_LOCAL=1 also means 127.0.0.1.
@@ -1289,7 +1289,7 @@ class DXBaseHandler(SimpleHTTPRequestHandler):
             self.send_json({"ok": True})
             return True
 
-        # POST /api/studio/agent — the agent Home · Agent Dev picked; Chat answers through it when nothing is saved
+        # POST /api/studio/agent — the agent Home · dxagent picked; Chat answers through it when nothing is saved
         if method == "POST" and self.url_path == "/api/studio/agent":
             data = self.read_json_body()
             from shared import agent_cli

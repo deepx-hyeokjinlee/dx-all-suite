@@ -1,6 +1,6 @@
 /* dxstudio — graph canvas (shared component).
 
-   The look and mouse handling of dx_stream's Pipeline Builder (160x56 node cards with a category gradient and a left
+   The look and mouse handling of dxstream's Pipeline Builder (160x56 node cards with a category gradient and a left
    stripe, a sprite icon, 6 px ports, gradient bezier edges with arrowheads, a 20 px grid, a minimap, a context menu,
    touch) as a component any page can mount, plus what the Pipeline Builder lacks: keyboard control, an accessible
    canvas, edge labels, node badges and tints, marquee selection and auto layout.
@@ -30,8 +30,8 @@
   var W = C.NODE_W, H = C.NODE_H, PR = C.PORT_R;
   var DND_TYPE = 'application/x-dx-graph-node';
 
-  /* Every string the canvas shows. The page passes its translator; the dx_app dictionary carries these keys
-     (tests/dx_app/test_graph_composer_i18n.py). */
+  /* Every string the canvas shows. The page passes its translator; the dxapp dictionary carries these keys
+     (tests/dxapp/test_graph_composer_i18n.py). */
   var STRINGS = [
     'Graph canvas. Tab moves between nodes, [ and ] between their connections, arrow keys move the selection, Delete removes it, Ctrl+Z undoes.',
     'Graph canvas tools', 'Zoom in', 'Zoom out', 'Fit view', 'Auto layout', 'Undo', 'Redo', 'Minimap',

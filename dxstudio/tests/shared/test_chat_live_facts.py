@@ -1,4 +1,4 @@
-"""Chat gets this PC's dx_app example layout as a fact.
+"""Chat gets this PC's dxapp example layout as a fact.
 
 Asked for the command that runs the yolo26n example on DX-M1, a model that sees only the knowledge page (which lists
 both layouts) can answer `python src/python_example/object_detection/yolo26n/yolo26n_sync.py --input ...`: the legacy
@@ -80,7 +80,7 @@ def test_no_dx_app_gives_no_facts(tmp_path):
 
 
 def test_the_system_prompt_carries_the_facts(tmp_path, monkeypatch):
-    monkeypatch.setattr(live_facts, "system_facts", lambda: "## 이 PC 의 dx_app\n- marker-fact")
+    monkeypatch.setattr(live_facts, "system_facts", lambda: "## 이 PC 의 dxapp\n- marker-fact")
     knowledge = tmp_path / "knowledge"
     knowledge.mkdir()
     prompt = build_system_prompt(knowledge, "launcher", "yolo26n 실행 명령")

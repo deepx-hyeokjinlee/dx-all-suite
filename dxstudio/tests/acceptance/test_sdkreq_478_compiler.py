@@ -1,4 +1,4 @@
-"""SDKREQ-478 [Compiler] ONNX compile and graph viewer — DX Compiler inside a real ./launcher.sh studio.
+"""SDKREQ-478 [Compiler] ONNX compile and graph viewer — dxcompiler inside a real ./launcher.sh studio.
 
 The viewer parses a real sample ONNX. A real dx_com compile runs only when dx_com is installed and the
 disk has room for it; the progress UI and the "dx_com missing" notice are checked by answering the
@@ -100,7 +100,7 @@ def test_compile_shows_progress_and_log_then_done(pages):
            "event: complete\ndata: " + json.dumps({}) + "\n\n")
     page.route("**/compile", lambda route: route.fulfill(
         status=200, content_type="text/html",
-        body=Path(__file__).resolve().parents[2].joinpath("dx_compiler/templates/partials/progress.html")
+        body=Path(__file__).resolve().parents[2].joinpath("dxcompiler/templates/partials/progress.html")
         .read_text().replace("{{ job_id }}", job)) if route.request.method == "POST" else route.continue_())
     page.route(f"**/progress/{job}", lambda route: route.fulfill(status=200, content_type="text/event-stream", body=sse))
     page.goto(pages.studio.base + "/", wait_until="domcontentloaded")

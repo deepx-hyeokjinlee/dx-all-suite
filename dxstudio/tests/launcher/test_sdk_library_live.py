@@ -2,7 +2,7 @@
 
 Text is read from disk on every open, so it is always current. **Which files are listed, and their sizes,** must also
 come from disk rather than a hand-edited sdk-library-data.json, which misses new documents and drifts on size.
-dx_app's change log is a single pymdownx snippet line (`--8<--`) that must be resolved, not shown as is.
+dxapp's change log is a single pymdownx snippet line (`--8<--`) that must be resolved, not shown as is.
 """
 from __future__ import annotations
 

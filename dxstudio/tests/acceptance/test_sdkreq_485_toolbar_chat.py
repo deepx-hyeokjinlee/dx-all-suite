@@ -77,7 +77,7 @@ def test_every_module_chat_opens_shows_settings_and_closes(pages):
         frame.wait_for_function("() => !document.querySelector('.dx-chat-settings-panel.open')")
         frame.locator('.dx-chat-window [data-action="close"]').click()
         frame.wait_for_function("() => !document.querySelector('.dx-chat-window.open')")
-    assert len(seen) >= 9 and "edge" in seen, seen      # DX Cloud has the chat too (2026-10-16 decision)
+    assert len(seen) >= 9 and "edge" in seen, seen      # dxcloud has the chat too (2026-10-16 decision)
 
 
 def _system_agent_clis(path: str = LAUNCHER_ENV["PATH"]) -> list[str]:

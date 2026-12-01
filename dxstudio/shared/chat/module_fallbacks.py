@@ -10,7 +10,7 @@ from __future__ import annotations
 LANGS = ("en", "ko", "ja", "zh-CN", "zh-TW", "es")
 
 _RULES = {
-    "dx_app": [
+    "dxapp": [
         (["demo", "run", "inference", "detect", "yolo", "face", "pose", "데모", "추론", "실행", "검출", "얼굴",
           "デモ", "推論", "検出", "演示", "推理", "检测", "示範", "推論", "inferencia", "detección"], {
             "en": "Run Demo has ready-made demos for every task — image or video, C++ or Python. To run any model on "
@@ -28,28 +28,28 @@ _RULES = {
         }),
         (["sdk", "python", "c++", "api", "code", "example", "코드", "예제", "コード", "サンプル", "代码", "示例",
           "程式碼", "範例", "código", "ejemplo"], {
-            "en": "Every model's Python and C++ example is in the DX App SDK (src/python_example, src/cpp_example). "
+            "en": "Every model's Python and C++ example is in the dxapp SDK (src/python_example, src/cpp_example). "
                   "The Reference tab explains the parameters; Lab can add a model or a task.",
-            "ko": "모델마다 Python · C++ 예제가 DX App SDK (src/python_example, src/cpp_example)에 있습니다. Reference 탭이 "
+            "ko": "모델마다 Python · C++ 예제가 dxapp SDK (src/python_example, src/cpp_example)에 있습니다. Reference 탭이 "
                   "파라미터를 설명하고, Lab에서 모델이나 태스크를 추가할 수 있습니다.",
-            "ja": "各モデルの Python と C++ のサンプルは DX App SDK (src/python_example, src/cpp_example) にあります。"
+            "ja": "各モデルの Python と C++ のサンプルは dxapp SDK (src/python_example, src/cpp_example) にあります。"
                   "Reference タブでパラメータを説明し、Lab でモデルやタスクを追加できます。",
-            "zh-CN": "每个模型的 Python 与 C++ 示例都在 DX App SDK (src/python_example、src/cpp_example) 中。"
+            "zh-CN": "每个模型的 Python 与 C++ 示例都在 dxapp SDK (src/python_example、src/cpp_example) 中。"
                      "Reference 选项卡说明参数，Lab 可添加模型或任务。",
-            "zh-TW": "每個模型的 Python 與 C++ 範例都在 DX App SDK (src/python_example、src/cpp_example) 中。"
+            "zh-TW": "每個模型的 Python 與 C++ 範例都在 dxapp SDK (src/python_example、src/cpp_example) 中。"
                      "Reference 分頁說明參數，Lab 可新增模型或任務。",
-            "es": "El ejemplo en Python y C++ de cada modelo está en el SDK de DX App (src/python_example, "
+            "es": "El ejemplo en Python y C++ de cada modelo está en el SDK de dxapp (src/python_example, "
                   "src/cpp_example). La pestaña Reference explica los parámetros y Lab añade un modelo o una tarea.",
         }),
     ],
-    "dx_stream": [
+    "dxstream": [
         (["element", "elements", "엘리먼트", "エレメント", "元素", "elemento", "DxInfer"], {
-            "en": "The Element Reference tab lists DX Stream's GStreamer elements with their properties and pads.",
-            "ko": "Element Reference 탭에서 DX Stream의 GStreamer 엘리먼트와 속성 · pad를 볼 수 있습니다.",
-            "ja": "Element Reference タブで DX Stream の GStreamer エレメントとプロパティ・パッドを確認できます。",
-            "zh-CN": "Element Reference 选项卡列出 DX Stream 的 GStreamer 元素及其属性与端口。",
-            "zh-TW": "Element Reference 分頁列出 DX Stream 的 GStreamer 元素及其屬性與連接埠。",
-            "es": "La pestaña Element Reference muestra los elementos GStreamer de DX Stream con sus propiedades y pads.",
+            "en": "The Element Reference tab lists dxstream's GStreamer elements with their properties and pads.",
+            "ko": "Element Reference 탭에서 dxstream의 GStreamer 엘리먼트와 속성 · pad를 볼 수 있습니다.",
+            "ja": "Element Reference タブで dxstream の GStreamer エレメントとプロパティ・パッドを確認できます。",
+            "zh-CN": "Element Reference 选项卡列出 dxstream 的 GStreamer 元素及其属性与端口。",
+            "zh-TW": "Element Reference 分頁列出 dxstream 的 GStreamer 元素及其屬性與連接埠。",
+            "es": "La pestaña Element Reference muestra los elementos GStreamer de dxstream con sus propiedades y pads.",
         }),
         (["pipeline", "pipelines", "gstreamer", "파이프라인", "パイプライン", "管道", "管線"], {
             "en": "Build a pipeline with drag & drop in the Pipeline Builder tab, or start from a preset.",
@@ -75,7 +75,7 @@ _RULES = {
                   "Remote (MJPEG) desde otro equipo.",
         }),
     ],
-    "dx_modelzoo": [
+    "dxmodelzoo": [
         # Specific questions (download, inference) come first: the first match wins
         (["download", "다운로드", "설치", "ダウンロード", "下载", "下載", "descargar"], {
             "en": "Download a model (Q-Lite or Q-Pro) from its detail page.",
@@ -86,12 +86,12 @@ _RULES = {
             "es": "Descargue un modelo (Q-Lite o Q-Pro) desde su página de detalle.",
         }),
         (["inference", "run", "demo", "추론", "실행", "推論", "推理", "inferencia"], {
-            "en": "Run Inference on a model's detail page runs it on the NPU through DX App; download the model first.",
-            "ko": "모델 상세 화면의 Run Inference가 DX App을 통해 NPU에서 실행합니다. 먼저 모델을 다운로드하세요.",
-            "ja": "モデル詳細画面の Run Inference が DX App 経由で NPU 上で実行します。先にモデルをダウンロードしてください。",
-            "zh-CN": "模型详情页的 Run Inference 会通过 DX App 在 NPU 上运行；请先下载模型。",
-            "zh-TW": "模型詳細頁的 Run Inference 會透過 DX App 在 NPU 上執行；請先下載模型。",
-            "es": "Run Inference en la página de detalle lo ejecuta en la NPU mediante DX App; descargue antes el modelo.",
+            "en": "Run Inference on a model's detail page runs it on the NPU through dxapp; download the model first.",
+            "ko": "모델 상세 화면의 Run Inference가 dxapp을 통해 NPU에서 실행합니다. 먼저 모델을 다운로드하세요.",
+            "ja": "モデル詳細画面の Run Inference が dxapp 経由で NPU 上で実行します。先にモデルをダウンロードしてください。",
+            "zh-CN": "模型详情页的 Run Inference 会通过 dxapp 在 NPU 上运行；请先下载模型。",
+            "zh-TW": "模型詳細頁的 Run Inference 會透過 dxapp 在 NPU 上執行；請先下載模型。",
+            "es": "Run Inference en la página de detalle lo ejecuta en la NPU mediante dxapp; descargue antes el modelo.",
         }),
         (["catalog", "model", "models", "search", "카탈로그", "모델", "검색", "カタログ", "モデル", "目录", "模型",
           "目錄", "catálogo", "modelo"], {
@@ -103,7 +103,7 @@ _RULES = {
             "es": "El catálogo reúne casi 500 modelos DEEPX por tarea; arriba puede buscar, filtrar por categoría y ordenar.",
         }),
     ],
-    "dx_compiler": [
+    "dxcompiler": [
         (["compile", "onnx", "dxnn", "컴파일", "コンパイル", "编译", "編譯", "compilar"], {
             "en": "Choose an ONNX model (upload or server path) and a config — or build one with the wizard — then "
                   "click Compile.",
@@ -133,20 +133,20 @@ _RULES = {
             "es": "Elija un preset DXQ (P0–P5) o Auto (Q-PRO) en los ajustes de cuantización.",
         }),
     ],
-    "dx_planner": [
+    "dxedgeguide": [
         (["planner", "edgeguide", "recommend", "board", "host", "추천", "보드", "推奨", "ボード", "推荐", "推薦",
           "开发板", "開發板", "recomendar", "placa"], {
-            "en": "DX EdgeGuide recommends the DEEPX board and host for your workload from measured YOLO26 "
+            "en": "dxedgeguide recommends the DEEPX board and host for your workload from measured YOLO26 "
                   "benchmarks: set the task, model size, channels and FPS, then Get Recommendations.",
-            "ko": "DX EdgeGuide는 실측 YOLO26 벤치마크로 워크로드에 맞는 DEEPX 보드와 호스트를 추천합니다. 태스크 · 모델 크기 · "
+            "ko": "dxedgeguide는 실측 YOLO26 벤치마크로 워크로드에 맞는 DEEPX 보드와 호스트를 추천합니다. 태스크 · 모델 크기 · "
                   "채널 · FPS를 정하고 Get Recommendations를 누르세요.",
-            "ja": "DX EdgeGuide は実測 YOLO26 ベンチマークからワークロードに合う DEEPX ボードとホストを推奨します。タスク・"
+            "ja": "dxedgeguide は実測 YOLO26 ベンチマークからワークロードに合う DEEPX ボードとホストを推奨します。タスク・"
                   "モデルサイズ・チャネル・FPS を決めて Get Recommendations を押してください。",
-            "zh-CN": "DX EdgeGuide 依据实测 YOLO26 基准为您的工作负载推荐 DEEPX 开发板与主机：设定任务、模型大小、"
+            "zh-CN": "dxedgeguide 依据实测 YOLO26 基准为您的工作负载推荐 DEEPX 开发板与主机：设定任务、模型大小、"
                      "通道数和 FPS，然后点击 Get Recommendations。",
-            "zh-TW": "DX EdgeGuide 依實測 YOLO26 基準為您的工作負載推薦 DEEPX 開發板與主機：設定任務、模型大小、"
+            "zh-TW": "dxedgeguide 依實測 YOLO26 基準為您的工作負載推薦 DEEPX 開發板與主機：設定任務、模型大小、"
                      "通道數與 FPS，然後按 Get Recommendations。",
-            "es": "DX EdgeGuide recomienda la placa y el host DEEPX para su carga a partir de pruebas YOLO26 medidas: "
+            "es": "dxedgeguide recomienda la placa y el host DEEPX para su carga a partir de pruebas YOLO26 medidas: "
                   "indique la tarea, el tamaño del modelo, los canales y los FPS y pulse Get Recommendations.",
         }),
         (["price", "cost", "quote", "buy", "가격", "비용", "견적", "구매", "価格", "見積", "价格", "報價", "报价",
@@ -161,15 +161,15 @@ _RULES = {
                   "en el rendimiento medido, no en el coste.",
         }),
         (["dx-m1", "m1", "npu", "deepx"], {
-            "en": "DEEPX DX-M1 is an M.2 NPU module rated at 25 TOPS; EdgeGuide compares it on several hosts.",
-            "ko": "DEEPX DX-M1은 25 TOPS의 M.2 NPU 모듈입니다. EdgeGuide가 여러 호스트에서 비교합니다.",
-            "ja": "DEEPX DX-M1 は 25 TOPS の M.2 NPU モジュールです。EdgeGuide が複数のホストで比較します。",
-            "zh-CN": "DEEPX DX-M1 是 25 TOPS 的 M.2 NPU 模块；EdgeGuide 在多种主机上对其进行比较。",
-            "zh-TW": "DEEPX DX-M1 是 25 TOPS 的 M.2 NPU 模組；EdgeGuide 在多種主機上進行比較。",
-            "es": "DEEPX DX-M1 es un módulo NPU M.2 de 25 TOPS; EdgeGuide lo compara en varios hosts.",
+            "en": "DEEPX DX-M1 is an M.2 NPU module rated at 25 TOPS; dxedgeguide compares it on several hosts.",
+            "ko": "DEEPX DX-M1은 25 TOPS의 M.2 NPU 모듈입니다. dxedgeguide가 여러 호스트에서 비교합니다.",
+            "ja": "DEEPX DX-M1 は 25 TOPS の M.2 NPU モジュールです。dxedgeguide が複数のホストで比較します。",
+            "zh-CN": "DEEPX DX-M1 是 25 TOPS 的 M.2 NPU 模块；dxedgeguide 在多种主机上对其进行比较。",
+            "zh-TW": "DEEPX DX-M1 是 25 TOPS 的 M.2 NPU 模組；dxedgeguide 在多種主機上進行比較。",
+            "es": "DEEPX DX-M1 es un módulo NPU M.2 de 25 TOPS; dxedgeguide lo compara en varios hosts.",
         }),
     ],
-    "dx_benchmark": [
+    "dxbenchmark": [
         (["benchmark", "run", "벤치마크", "실행", "ベンチマーク", "基准", "基準", "prueba"], {
             "en": "Benchmarks run from the standalone dx-benchmark CLI: `cd dx-benchmark && ./run.sh run`. This page "
                   "shows the results.",
@@ -198,15 +198,15 @@ _RULES = {
             "es": "Los resultados cubren varias placas NPU DEEPX en distintos hosts; Dashboard muestra cada plataforma.",
         }),
     ],
-    "dx_monitor": [
+    "dxmonitor": [
         (["hardware", "monitor", "npu", "temperature", "하드웨어", "모니터", "상태", "온도", "モニター", "温度",
           "监控", "監控", "temperatura"], {
-            "en": "DX Monitor shows the NPU's temperature, clock, voltage and utilization, plus CPU and memory, live.",
-            "ko": "DX Monitor가 NPU 온도 · 클럭 · 전압 · 사용률과 CPU · 메모리를 실시간으로 보여 줍니다.",
-            "ja": "DX Monitor は NPU の温度・クロック・電圧・使用率と CPU・メモリをリアルタイムで表示します。",
-            "zh-CN": "DX Monitor 实时显示 NPU 的温度、时钟、电压与利用率，以及 CPU 和内存。",
-            "zh-TW": "DX Monitor 即時顯示 NPU 的溫度、時脈、電壓與使用率，以及 CPU 與記憶體。",
-            "es": "DX Monitor muestra en vivo la temperatura, el reloj, el voltaje y el uso de la NPU, y la CPU y la "
+            "en": "dxmonitor shows the NPU's temperature, clock, voltage and utilization, plus CPU and memory, live.",
+            "ko": "dxmonitor가 NPU 온도 · 클럭 · 전압 · 사용률과 CPU · 메모리를 실시간으로 보여 줍니다.",
+            "ja": "dxmonitor は NPU の温度・クロック・電圧・使用率と CPU・メモリをリアルタイムで表示します。",
+            "zh-CN": "dxmonitor 实时显示 NPU 的温度、时钟、电压与利用率，以及 CPU 和内存。",
+            "zh-TW": "dxmonitor 即時顯示 NPU 的溫度、時脈、電壓與使用率，以及 CPU 與記憶體。",
+            "es": "dxmonitor muestra en vivo la temperatura, el reloj, el voltaje y el uso de la NPU, y la CPU y la "
                   "memoria.",
         }),
         (["event", "events", "log", "로그", "이벤트", "イベント", "ログ", "事件", "日志", "日誌", "evento"], {
@@ -218,24 +218,24 @@ _RULES = {
             "es": "Runtime Events muestra los cambios recientes de estado de la NPU y del runtime.",
         }),
     ],
-    "dx_agent_dev": [
+    "dxagent": [
         (["agent", "console", "build", "app", "에이전트", "콘솔", "빌드", "앱", "エージェント", "コンソール", "代理",
           "智能体", "代理程式", "agente"], {
-            "en": "Describe the app you want in the DX Agent Dev console: the coding agent builds it for the NPU and "
+            "en": "Describe the app you want in the dxagent console: the coding agent builds it for the NPU and "
                   "streams its progress. You can start the same run from the prompt box on the hub home.",
-            "ko": "DX Agent Dev 콘솔에 원하는 앱을 적으세요. 코딩 에이전트가 NPU용으로 만들고 진행을 보여 줍니다. 허브 홈의 "
+            "ko": "dxagent 콘솔에 원하는 앱을 적으세요. 코딩 에이전트가 NPU용으로 만들고 진행을 보여 줍니다. 허브 홈의 "
                   "입력창에서도 같은 실행을 시작할 수 있습니다.",
-            "ja": "DX Agent Dev のコンソールに作りたいアプリを書いてください。コーディングエージェントが NPU 向けに作り、"
+            "ja": "dxagent のコンソールに作りたいアプリを書いてください。コーディングエージェントが NPU 向けに作り、"
                   "進行状況を表示します。ハブのホームの入力欄からも同じ実行を始められます。",
-            "zh-CN": "在 DX Agent Dev 控制台中描述您想要的应用：编码代理会为 NPU 构建并实时显示进度。"
+            "zh-CN": "在 dxagent 控制台中描述您想要的应用：编码代理会为 NPU 构建并实时显示进度。"
                      "也可以在中心主页的输入框中启动同样的运行。",
-            "zh-TW": "在 DX Agent Dev 主控台中描述您想要的應用程式：程式代理會為 NPU 建置並即時顯示進度。"
+            "zh-TW": "在 dxagent 主控台中描述您想要的應用程式：程式代理會為 NPU 建置並即時顯示進度。"
                      "也可以在中心首頁的輸入框中啟動同樣的執行。",
-            "es": "Describa la app que desea en la consola de DX Agent Dev: el agente de programación la crea para la "
+            "es": "Describa la app que desea en la consola de dxagent: el agente de programación la crea para la "
                   "NPU y muestra su progreso. También puede iniciarla desde el cuadro de la página de inicio.",
         }),
     ],
-    "dx_edge": [
+    "dxcloud": [
         # Compile first: "compile on my stack" must get the compile answer, not the stack setup one.
         (["compile", "onnx", "dxnn", "컴파일", "コンパイル", "编译", "編譯", "compilar", "compilo"], {
             "en": "Cloud Compile: pick a ready stack, drop an .onnx and its .json and press Upload and compile. The "
@@ -260,22 +260,22 @@ _RULES = {
         (["aws", "credential", "credentials", "profile", "region", "login", "sso", "access key", "자격", "프로필",
           "리전", "로그인", "認証", "プロファイル", "リージョン", "凭证", "区域", "登录", "憑證", "區域", "登入",
           "credenciales", "perfil", "región"], {
-            "en": "DX Cloud uses the AWS CLI credentials of the machine running Studio (aws configure or aws sso "
+            "en": "dxcloud uses the AWS CLI credentials of the machine running Studio (aws configure or aws sso "
                   "login) and never asks for or stores access keys. Pick the AWS profile and region and press Check "
                   "connection; the AWS CLI setup guide in step 1 has the install and sign-in commands.",
-            "ko": "DX Cloud 는 Studio 가 실행 중인 PC 의 AWS CLI 자격 증명(aws configure 또는 aws sso login)을 쓰고, access "
+            "ko": "dxcloud 는 Studio 가 실행 중인 PC 의 AWS CLI 자격 증명(aws configure 또는 aws sso login)을 쓰고, access "
                   "key 를 묻거나 저장하지 않습니다. AWS profile 과 region 을 고르고 Check connection 을 누르세요. 1단계의 AWS "
                   "CLI setup guide 에 설치 · 로그인 명령이 있습니다.",
-            "ja": "DX Cloud は Studio を実行中のマシンの AWS CLI 認証情報(aws configure または aws sso login)を使い、"
+            "ja": "dxcloud は Studio を実行中のマシンの AWS CLI 認証情報(aws configure または aws sso login)を使い、"
                   "access key を尋ねたり保存したりしません。AWS profile と region を選び Check connection を押してください。"
                   "手順 1 の AWS CLI setup guide にインストールとサインインのコマンドがあります。",
-            "zh-CN": "DX Cloud 使用运行 Studio 的机器上的 AWS CLI 凭证(aws configure 或 aws sso login)，从不询问或保存 "
+            "zh-CN": "dxcloud 使用运行 Studio 的机器上的 AWS CLI 凭证(aws configure 或 aws sso login)，从不询问或保存 "
                      "access key。选择 AWS profile 和 region 后点击 Check connection；第 1 步的 AWS CLI setup guide "
                      "提供安装与登录命令。",
-            "zh-TW": "DX Cloud 使用執行 Studio 的機器上的 AWS CLI 憑證(aws configure 或 aws sso login)，從不詢問或儲存 "
+            "zh-TW": "dxcloud 使用執行 Studio 的機器上的 AWS CLI 憑證(aws configure 或 aws sso login)，從不詢問或儲存 "
                      "access key。選擇 AWS profile 與 region 後按 Check connection；第 1 步的 AWS CLI setup guide "
                      "提供安裝與登入指令。",
-            "es": "DX Cloud usa las credenciales de AWS CLI del equipo que ejecuta Studio (aws configure o aws sso "
+            "es": "dxcloud usa las credenciales de AWS CLI del equipo que ejecuta Studio (aws configure o aws sso "
                   "login) y nunca pide ni guarda access keys. Elija el AWS profile y la región y pulse Check "
                   "connection; la AWS CLI setup guide del paso 1 tiene los comandos de instalación e inicio de sesión.",
         }),
@@ -283,27 +283,27 @@ _RULES = {
           "스택", "배포", "デバイス", "スタック", "デプロイ", "设备", "堆栈", "部署", "裝置", "堆疊", "dispositivo",
           "pila", "desplegar"], {
             "en": "Each AWS Marketplace product has a tab: DEEPX Compiler Solution compiles models, DEEPX Greengrass "
-                  "Solution also deploys the NPU driver, firmware, dx_rt and dx_stream to a Thing Group. An account "
+                  "Solution also deploys the NPU driver, firmware, dx_rt and dxstream to a Thing Group. An account "
                   "admin subscribes once; then Deploy stack from the template. On the Greengrass tab, Register device "
                   "generates the script a device runs to join, and Devices (dx-runtime) shows each core device.",
             "ko": "AWS Marketplace 제품마다 탭이 있습니다. DEEPX Compiler Solution 은 모델을 컴파일하고, DEEPX Greengrass "
-                  "Solution 은 NPU driver · firmware · dx_rt · dx_stream 을 Thing Group 에 배포합니다. 계정 관리자가 한 번 "
+                  "Solution 은 NPU driver · firmware · dx_rt · dxstream 을 Thing Group 에 배포합니다. 계정 관리자가 한 번 "
                   "구독한 뒤 template 으로 Deploy stack 하세요. Greengrass 탭의 Register device 가 디바이스에서 실행할 "
                   "script 를 만들고, Devices (dx-runtime) 에 core device 마다 상태가 보입니다.",
             "ja": "AWS Marketplace の製品ごとにタブがあります。DEEPX Compiler Solution はモデルをコンパイルし、DEEPX "
-                  "Greengrass Solution は NPU driver・firmware・dx_rt・dx_stream を Thing Group にデプロイします。"
+                  "Greengrass Solution は NPU driver・firmware・dx_rt・dxstream を Thing Group にデプロイします。"
                   "アカウント管理者が一度購読したら、template から Deploy stack してください。Greengrass タブの Register "
                   "device がデバイスで実行するスクリプトを作り、Devices (dx-runtime) に core device ごとの状態が出ます。",
             "zh-CN": "每个 AWS Marketplace 产品都有一个选项卡：DEEPX Compiler Solution 编译模型，DEEPX Greengrass Solution "
-                     "还会把 NPU driver、firmware、dx_rt 和 dx_stream 部署到 Thing Group。账户管理员订阅一次后，用 "
+                     "还会把 NPU driver、firmware、dx_rt 和 dxstream 部署到 Thing Group。账户管理员订阅一次后，用 "
                      "template 执行 Deploy stack。Greengrass 选项卡的 Register device 生成设备要运行的脚本，"
                      "Devices (dx-runtime) 显示每个 core device。",
             "zh-TW": "每個 AWS Marketplace 產品都有一個分頁：DEEPX Compiler Solution 編譯模型，DEEPX Greengrass Solution "
-                     "還會把 NPU driver、firmware、dx_rt 與 dx_stream 部署到 Thing Group。帳戶管理員訂閱一次後，用 "
+                     "還會把 NPU driver、firmware、dx_rt 與 dxstream 部署到 Thing Group。帳戶管理員訂閱一次後，用 "
                      "template 執行 Deploy stack。Greengrass 分頁的 Register device 產生裝置要執行的指令碼，"
                      "Devices (dx-runtime) 顯示每個 core device。",
             "es": "Cada producto de AWS Marketplace tiene una pestaña: DEEPX Compiler Solution compila modelos y DEEPX "
-                  "Greengrass Solution además despliega el driver de la NPU, el firmware, dx_rt y dx_stream en un "
+                  "Greengrass Solution además despliega el driver de la NPU, el firmware, dx_rt y dxstream en un "
                   "Thing Group. Un administrador de la cuenta se suscribe una vez; luego use Deploy stack con la "
                   "template. En la pestaña Greengrass, Register device genera el script que ejecuta el dispositivo y "
                   "Devices (dx-runtime) muestra cada core device.",

@@ -25,8 +25,8 @@ _FIELD_ANCHORS = ("title", "content", "description", "label", "desc", "prerequis
 
 # Product terms — identical across locales is OK (do-not-translate identifiers)
 _DO_NOT_TRANSLATE = re.compile(
-    r"\b(DX App|DX Stream|DX Compiler|DX Monitor|DX Sandbox|DX Model Zoo|"
-    r"DX EdgeGuide|DX Benchmark|dxstudio|NPU|SDK|GStreamer|WebRTC|"
+    r"\b(dxapp|dxstream|dxcompiler|dxmonitor|DX Sandbox|dxmodelzoo|"
+    r"dxedgeguide|dxbenchmark|dxstudio|NPU|SDK|GStreamer|WebRTC|"
     r"GstShark|ONNX|Lab|Setup|Reference|Developer|Input Type|Image/Video|"
     r"Camera/RTSP|Actions|TOC|Help|Tutorial|WebRTC|CLI|FPS|RTSP)\b",
     re.I,

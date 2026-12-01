@@ -60,13 +60,13 @@ if [[ "$NO_KILL" -eq 0 ]]; then
   pkill -f "launcher/launcher\.py"            2>/dev/null   # abs + relative launcher
   STALE="$(stale_module_launchers)"
   [[ -n "$STALE" ]] && kill $STALE 2>/dev/null               # python -m launcher.launcher
-  pkill -f "(dxstudio|dx-ai-studio)/dx_[a-z_]*/server\.py" 2>/dev/null # all sub-servers (this project)
+  pkill -f "(dxstudio|dx-ai-studio)/(dx[a-z]+|dx_[a-z_]+)/server\.py" 2>/dev/null # all sub-servers (this project)
   sleep 1
   # hard-kill any stragglers, then let the OS release the ports
   pkill -9 -f "launcher/launcher\.py"            2>/dev/null
   STALE="$(stale_module_launchers)"
   [[ -n "$STALE" ]] && kill -9 $STALE 2>/dev/null
-  pkill -9 -f "(dxstudio|dx-ai-studio)/dx_[a-z_]*/server\.py" 2>/dev/null
+  pkill -9 -f "(dxstudio|dx-ai-studio)/(dx[a-z]+|dx_[a-z_]+)/server\.py" 2>/dev/null
   sleep 0.5
 fi
 
@@ -125,7 +125,7 @@ echo "  Starting dxstudio on port $PORT  (the clickable URL appears once it's re
 #      externally-managed system Python (PEP 668);
 #   2. it MUST be created with --system-site-packages so it inherits the platform's
 #      DEEPX runtime (`dx_engine`, from the dx-runtime install) and GStreamer Python
-#      bindings (`gi`/PyGObject). Without them DX Monitor falls back to mock and DX
+#      bindings (`gi`/PyGObject). Without them dxmonitor falls back to mock and DX
 #      Stream cannot run pipelines. These are platform deps (like the NPU driver), not
 #      pip third-party — the studio's own code stays stdlib-only (pyproject deps == []).
 if [[ ! -x "$SCRIPT_DIR/.venv/bin/python" ]]; then
@@ -133,7 +133,7 @@ if [[ ! -x "$SCRIPT_DIR/.venv/bin/python" ]]; then
   python3 -m venv --system-site-packages "$SCRIPT_DIR/.venv" 2>/dev/null || true
 fi
 # >>> venv-repair
-# A .venv made by an older launcher.sh lacks --system-site-packages and is reused as is: no `gi`, so DX Stream ran no
+# A .venv made by an older launcher.sh lacks --system-site-packages and is reused as is: no `gi`, so dxstream ran no
 # in-process pipeline and Local (WebRTC) always fell back to MJPEG. Turning system site packages on in
 # such a venv is not safe — its own pip numpy 2.x then meets the system OpenCV built for numpy 1.x and `import cv2`
 # fails — so link only the system `gi` package in, when the Python versions match.
@@ -153,11 +153,11 @@ if [[ -x "$SCRIPT_DIR/.venv/bin/python" ]]; then
 else
   DX_PY="python3"   # last-resort fallback (mock mode); editable install may be unavailable
 fi
-# Ensure the studio package is importable so module servers resolve `import dx_app.core...`
+# Ensure the studio package is importable so module servers resolve `import dxapp.core...`
 # etc. The studio has zero third-party deps (stdlib only), so put the repo root on PYTHONPATH —
-# this alone makes `import shared, dx_app` work on a fresh `git clone` with NO install. The
+# this alone makes `import shared, dxapp` work on a fresh `git clone` with NO install. The
 # editable install below is now just an optimization (kept for parity); it's no longer required,
 # and its silent failure ("No module named 'shared'") can't break startup anymore.
 export PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}"
-"$DX_PY" -c "import shared, dx_app" 2>/dev/null || "$DX_PY" -m pip install -e "$SCRIPT_DIR" >/dev/null 2>&1 || true
+"$DX_PY" -c "import shared, dxapp" 2>/dev/null || "$DX_PY" -m pip install -e "$SCRIPT_DIR" >/dev/null 2>&1 || true
 exec "$DX_PY" "$SCRIPT_DIR/launcher/launcher.py"

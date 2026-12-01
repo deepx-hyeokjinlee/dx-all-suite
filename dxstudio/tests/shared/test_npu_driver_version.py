@@ -1,7 +1,7 @@
 """NPU Driver version = the dxrt_driver kernel module's version, never the DX-RT (dxrt-cli) version.
 
 `dxrt-cli --version` prints "DXRT v3.5.0 (build: …)" — that is the runtime. The Setup cards showed it under
-"NPU Driver" (DX App Version Info, DX Stream Setup) while the driver was v2.7.0.
+"NPU Driver" (dxapp Version Info, dxstream Setup) while the driver was v2.7.0.
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ def test_no_driver_is_none(tmp_path, monkeypatch, no_cli):
 
 
 def test_dx_app_version_info_shows_the_driver(tmp_path, monkeypatch, no_cli):
-    from dx_app.core import setup_steps
+    from dxapp.core import setup_steps
     f = tmp_path / "version"
     f.write_text("2.7.0\n")
     monkeypatch.setattr(dxrt, "_SYS_DRIVER_VERSION", f)
@@ -62,7 +62,7 @@ def test_dx_app_version_info_shows_the_driver(tmp_path, monkeypatch, no_cli):
 
 
 def test_dx_stream_setup_shows_the_driver(tmp_path, monkeypatch, no_cli):
-    from dx_stream.core import status
+    from dxstream.core import status
     f = tmp_path / "version"
     f.write_text("2.7.0\n")
     monkeypatch.setattr(dxrt, "_SYS_DRIVER_VERSION", f)
@@ -70,7 +70,7 @@ def test_dx_stream_setup_shows_the_driver(tmp_path, monkeypatch, no_cli):
 
 
 def test_bug_report_keeps_driver_and_runtime_apart(tmp_path, monkeypatch):
-    from dx_app.core import developer
+    from dxapp.core import developer
     f = tmp_path / "version"
     f.write_text("2.7.0\n")
     monkeypatch.setattr(dxrt, "_SYS_DRIVER_VERSION", f)

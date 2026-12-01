@@ -139,7 +139,7 @@ def apply_safe(data: dict, live: dict) -> bool:
             changed = True
         tech = data.setdefault("technology", {}).setdefault("sdk", {})
         for stat in tech.get("stats", []):
-            if stat.get("label", {}).get("en") == "Model Zoo Models":
+            if stat.get("label", {}).get("en") == "dxmodelzoo Models":
                 val = f"{mz['count']}+" if not str(mz["count"]).endswith("+") else mz["count"]
                 if stat.get("value") != val:
                     stat["value"] = val

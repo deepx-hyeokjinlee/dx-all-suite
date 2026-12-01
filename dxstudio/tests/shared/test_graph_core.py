@@ -253,7 +253,7 @@ ok(b.maxX > 560 && b.minX < 0, 'the turns count in the bounds a fit uses ' + JSO
 
 
 def test_the_layer_file_names_are_not_node_ids():
-    """dx_app's --output-layers writes <frame>_base.png and <frame>_events.png beside one <frame>_<node id>.png per
+    """dxapp's --output-layers writes <frame>_base.png and <frame>_events.png beside one <frame>_<node id>.png per
     node, and its --check refuses a node called "base" or "events": the composer never gives or accepts those."""
     _run(r"""
 ok(C.validId('od') && C.validId('base_od') && C.validId('Events2'), 'other ids are fine');

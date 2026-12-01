@@ -140,7 +140,7 @@ def test_chat_says_what_failed_instead_of_no_model_connected(monkeypatch, etype,
     # Other suites reload shared.chat; patch the engine module this test actually uses, and raise its ChatAPIError.
     import importlib
     E = importlib.import_module("shared.chat.engine")
-    engine = E.ChatEngine(app_name="dx_app")
+    engine = E.ChatEngine(app_name="dxapp")
     monkeypatch.setattr(E, "load_config", lambda: {"provider": "anthropic", "api_key": "k", "model": "claude-x"})
 
     def boom(**_kw):

@@ -16,7 +16,7 @@ from tests.server_helpers import start_module_server  # noqa: E402
 def page():
     from playwright.sync_api import sync_playwright
 
-    srv, port = start_module_server("dx_app")
+    srv, port = start_module_server("dxapp")
     pw = sync_playwright().start()
     br = pw.chromium.launch(headless=True)
     ctx = br.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
@@ -76,7 +76,7 @@ def test_every_label_follows_a_language_change(page):
 
 
 def test_the_page_translator_leaves_the_widgets_own_labels_alone(page):
-    """The widget translates its labels itself (data-chat-t). DX App's page translator also walks every `option`
+    """The widget translates its labels itself (data-chat-t). dxapp's page translator also walks every `option`
     and every select option; a label not in the page dictionary went back to English when it ran after the
     widget (on a slower board, after every language change)."""
     page.evaluate("() => DXI18n.setLang('ja')")

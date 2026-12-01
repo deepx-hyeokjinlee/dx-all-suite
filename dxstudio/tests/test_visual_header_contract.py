@@ -13,31 +13,31 @@ ROOT = Path(__file__).resolve().parent.parent
 SURFACES = {
     "launcher": ("launcher/static/index.html", "launcher/static/style.css"),
     # Modules on the shared App Shell have their header owned by dx-shell.css.
-    "dx_app": ("dx_app/templates/index.html", "shared/static/dx-shell.css"),
-    "dx_stream": ("dx_stream/templates/index.html", "shared/static/dx-shell.css"),
-    "dx_compiler": ("dx_compiler/templates/base.html", "shared/static/dx-shell.css"),
-    "dx_monitor": ("dx_monitor/templates/index.html", "shared/static/dx-shell.css"),
-    "dx_planner": ("dx_planner/templates/index.html", "shared/static/dx-shell.css"),
-    "dx_benchmark": ("dx_benchmark/templates/index.html", "shared/static/dx-shell.css"),
-    "dx_modelzoo": ("dx_modelzoo/templates/index.html", "shared/static/dx-shell.css"),
+    "dxapp": ("dxapp/templates/index.html", "shared/static/dx-shell.css"),
+    "dxstream": ("dxstream/templates/index.html", "shared/static/dx-shell.css"),
+    "dxcompiler": ("dxcompiler/templates/base.html", "shared/static/dx-shell.css"),
+    "dxmonitor": ("dxmonitor/templates/index.html", "shared/static/dx-shell.css"),
+    "dxedgeguide": ("dxedgeguide/templates/index.html", "shared/static/dx-shell.css"),
+    "dxbenchmark": ("dxbenchmark/templates/index.html", "shared/static/dx-shell.css"),
+    "dxmodelzoo": ("dxmodelzoo/templates/index.html", "shared/static/dx-shell.css"),
 }
 
 # Topbar selector per module
 HEADER_SELECTORS = {
     "launcher": ".top-bar",
-    "dx_app": ".dx-shell-header",
-    "dx_stream": ".dx-shell-header",
-    "dx_compiler": ".dx-shell-header",
-    "dx_monitor": ".dx-shell-header",
-    "dx_planner": ".dx-shell-header",
-    "dx_benchmark": ".dx-shell-header",
-    "dx_modelzoo": ".dx-shell-header",
+    "dxapp": ".dx-shell-header",
+    "dxstream": ".dx-shell-header",
+    "dxcompiler": ".dx-shell-header",
+    "dxmonitor": ".dx-shell-header",
+    "dxedgeguide": ".dx-shell-header",
+    "dxbenchmark": ".dx-shell-header",
+    "dxmodelzoo": ".dx-shell-header",
 }
 
 # Modules that use DXBrand.mount (the launcher may keep its custom .logo)
 BRAND_MODULES = [
-    "dx_app", "dx_stream", "dx_compiler",
-    "dx_monitor", "dx_planner", "dx_benchmark", "dx_modelzoo",
+    "dxapp", "dxstream", "dxcompiler",
+    "dxmonitor", "dxedgeguide", "dxbenchmark", "dxmodelzoo",
 ]
 
 SHARED_CSS_ORDER = [
@@ -54,14 +54,14 @@ def read_text(path: Path) -> str:
 # Modules on the shared App Shell — header/brand/toolbar are injected at server render
 # time, so reading the template file alone does not show them. Add a line per migrated module.
 MIGRATED_SHELL_MODULES = {
-    "dx_app": ("dx_app.server", "DX_APP_SHELL"),
-    "dx_stream": ("dx_stream.server", "DX_STREAM_SHELL"),
-    "dx_benchmark": ("dx_benchmark.server", "DX_BENCHMARK_SHELL"),
-    "dx_monitor": ("dx_monitor.server", "DX_MONITOR_SHELL"),
-    "dx_agent_dev": ("dx_agent_dev.server", "DX_AGENT_DEV_SHELL"),
-    "dx_modelzoo": ("dx_modelzoo.server", "DX_MODELZOO_SHELL"),
-    "dx_planner": ("dx_planner.server", "DX_PLANNER_SHELL"),
-    "dx_compiler": ("dx_compiler.server", "DX_COMPILER_SHELL"),
+    "dxapp": ("dxapp.server", "DX_APP_SHELL"),
+    "dxstream": ("dxstream.server", "DX_STREAM_SHELL"),
+    "dxbenchmark": ("dxbenchmark.server", "DX_BENCHMARK_SHELL"),
+    "dxmonitor": ("dxmonitor.server", "DX_MONITOR_SHELL"),
+    "dxagent": ("dxagent.server", "DX_AGENT_DEV_SHELL"),
+    "dxmodelzoo": ("dxmodelzoo.server", "DX_MODELZOO_SHELL"),
+    "dxedgeguide": ("dxedgeguide.server", "DX_PLANNER_SHELL"),
+    "dxcompiler": ("dxcompiler.server", "DX_COMPILER_SHELL"),
 }
 
 
@@ -96,13 +96,13 @@ class TestSharedCSSLoadOrder:
         # Local CSS href (matched exactly against each module's local path)
         LOCAL_CSS_TOKENS = {
             "launcher": '/style.css',
-            "dx_app": '/static/css/style.css',
-            "dx_stream": '/static/css/stream.css',
-            "dx_compiler": '/static/css/style.css',
-            "dx_monitor": '/static/css/style.css',
-            "dx_planner": '/static/css/style.css',
-            "dx_benchmark": '/static/css/style.css',
-            "dx_modelzoo": '/static/css/style.css',
+            "dxapp": '/static/css/style.css',
+            "dxstream": '/static/css/stream.css',
+            "dxcompiler": '/static/css/style.css',
+            "dxmonitor": '/static/css/style.css',
+            "dxedgeguide": '/static/css/style.css',
+            "dxbenchmark": '/static/css/style.css',
+            "dxmodelzoo": '/static/css/style.css',
         }
         local_token = LOCAL_CSS_TOKENS[name]
 
@@ -156,8 +156,8 @@ class TestShellHeightUsesSharedToken:
     # Allowed local aliases per module (the value must reference --dx-module-header-h)
     ALLOWED_LOCAL_ALIASES = {
         "launcher": "--launcher-topbar-h",
-        "dx_benchmark": "--benchmark-topbar-h",
-        "dx_planner": "--topbar-h",
+        "dxbenchmark": "--benchmark-topbar-h",
+        "dxedgeguide": "--topbar-h",
     }
 
     @pytest.mark.parametrize("name", SURFACES.keys())
@@ -232,8 +232,8 @@ class TestBackdropFilterOnShellHeaders:
     """
 
     MODULES_REQUIRING_BACKDROP = [
-        "dx_app", "dx_stream",
-        "launcher", "dx_monitor", "dx_planner", "dx_benchmark", "dx_modelzoo",
+        "dxapp", "dxstream",
+        "launcher", "dxmonitor", "dxedgeguide", "dxbenchmark", "dxmodelzoo",
     ]
 
     @pytest.mark.parametrize("name", MODULES_REQUIRING_BACKDROP)
@@ -254,7 +254,7 @@ class TestLanguageDropdownStacking:
     CONTENT_LAYER_MAX = 100
     POPUP_LAYER_MIN = 300
 
-    @pytest.mark.parametrize("name", ["dx_app", "dx_stream"])
+    @pytest.mark.parametrize("name", ["dxapp", "dxstream"])
     def test_topbar_stacks_language_menu_between_content_and_popups(self, name):
         _, css_rel = SURFACES[name]
         css = read_text(ROOT / css_rel)
@@ -333,14 +333,14 @@ class TestShellHeaderZIndexLayerLadder:
         only the content layer is checked.
         """
         module_css_rel = {
-            "dx_app": "dx_app/static/css/style.css",
-            "dx_stream": "dx_stream/static/css/stream.css",
-            "dx_benchmark": "dx_benchmark/static/css/style.css",
-            "dx_monitor": "dx_monitor/static/css/style.css",
-            "dx_agent_dev": "dx_agent_dev/static/css/console.css",
-            "dx_modelzoo": "dx_modelzoo/static/css/style.css",
-            "dx_planner": "dx_planner/static/css/style.css",
-            "dx_compiler": "dx_compiler/static/css/style.css",
+            "dxapp": "dxapp/static/css/style.css",
+            "dxstream": "dxstream/static/css/stream.css",
+            "dxbenchmark": "dxbenchmark/static/css/style.css",
+            "dxmonitor": "dxmonitor/static/css/style.css",
+            "dxagent": "dxagent/static/css/console.css",
+            "dxmodelzoo": "dxmodelzoo/static/css/style.css",
+            "dxedgeguide": "dxedgeguide/static/css/style.css",
+            "dxcompiler": "dxcompiler/static/css/style.css",
         }[name]
         css = read_text(ROOT / module_css_rel)
         header_z = self._shell_header_z()
@@ -379,14 +379,14 @@ class TestKnownExceptions:
 
         An exception kept without a reason gets copied by the next author, so none is kept.
         """
-        css = read_text(ROOT / "dx_compiler/static/css/style.css")
+        css = read_text(ROOT / "dxcompiler/static/css/style.css")
         assert not re.search(r"^\s*#header\s*\{", css, re.M), (
             "#header 가 다시 생겼다 — 헤더는 shared/static/dx-shell.css 가 소유한다"
         )
 
     def test_benchmark_responsive_88px_via_named_alias(self):
         """The benchmark's responsive 88px height is allowed only via a named local alias or an explicit media rule."""
-        css = read_text(ROOT / "dx_benchmark/static/css/style.css")
+        css = read_text(ROOT / "dxbenchmark/static/css/style.css")
 
         # If 88px appears, it is allowed only inside an @media rule
         if "88px" in css:

@@ -100,7 +100,7 @@
     }
   }
 
-  /* ── Evidence: DEEPX measurements on DX-M1 (Model Zoo catalog performance.fps) ── */
+  /* ── Evidence: DEEPX measurements on DX-M1 (dxmodelzoo catalog performance.fps) ── */
 
   /* One model per task, at the size people actually run (nano). Picking the fastest would mix tasks
      into numbers that cannot be compared — classification's 3,695 next to detection's 1,847 says
@@ -113,7 +113,7 @@
     ['obb_detection', 'yolo26n_obb'],
     ['depth_estimation', 'yolo26_depth_n'],
   ];
-  /* Same keys as the Model Zoo dictionary (i18n-dict-shared.js), so terms stay the same across modules. */
+  /* Same keys as the dxmodelzoo dictionary (i18n-dict-shared.js), so terms stay the same across modules. */
   var TASK_LABEL = {
     object_detection: 'Object Detection',
     instance_segmentation: 'Instance Segmentation',
@@ -221,7 +221,7 @@
   /* ── wiring ────────────────────────────────────────────── */
 
   function init() {
-    _bindOpen($('homeDevice'), 'dx_monitor');
+    _bindOpen($('homeDevice'), 'dxmonitor');
     var count = $('measuredCount');
     if (count) {
       count.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); _open('benchmark'); });
@@ -235,7 +235,7 @@
     window.addEventListener('message', function (e) {
       if (e.data && e.data.type === 'dx-hw-data') paintDevice(e.data.payload);
     });
-    fetch('/dx_monitor/api/hw_status', { cache: 'no-store' })
+    fetch('/dxmonitor/api/hw_status', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (hw) { if (_hw === null) paintDevice(hw); })
       .catch(function () { if (_hw === null) paintDevice(null); });

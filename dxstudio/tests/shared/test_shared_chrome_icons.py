@@ -25,9 +25,9 @@ CHROME = {
     "toolbar.css": SHARED / "static" / "toolbar.css",
 }
 DOCUMENTS = [
-    "launcher/static/index.html", "dx_app/templates/index.html", "dx_stream/templates/index.html",
-    "dx_modelzoo/templates/index.html", "dx_compiler/templates/base.html", "dx_benchmark/templates/index.html",
-    "dx_planner/templates/index.html", "dx_monitor/templates/index.html", "dx_agent_dev/templates/index.html",
+    "launcher/static/index.html", "dxapp/templates/index.html", "dxstream/templates/index.html",
+    "dxmodelzoo/templates/index.html", "dxcompiler/templates/base.html", "dxbenchmark/templates/index.html",
+    "dxedgeguide/templates/index.html", "dxmonitor/templates/index.html", "dxagent/templates/index.html",
 ]
 
 

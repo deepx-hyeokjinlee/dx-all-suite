@@ -76,13 +76,13 @@ def _assert_launcher_shell(body):
 
 
 @pytest.mark.parametrize("subapp_path", [
-    "/stream/",
-    "/app/",
-    "/zoo/model/resnet50?tab=demo",
-    "/compiler/",
-    "/planner/",
-    "/benchmark/",
-    "/dx_monitor/",
+    "/dxstream/",
+    "/dxapp/",
+    "/dxmodelzoo/model/resnet50?tab=demo",
+    "/dxcompiler/",
+    "/dxedgeguide/",
+    "/dxbenchmark/",
+    "/dxmonitor/",
 ])
 def test_top_level_subapp_html_navigation_serves_launcher_index(monkeypatch, subapp_path):
     module = _load_launcher_module()

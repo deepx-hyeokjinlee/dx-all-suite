@@ -283,7 +283,7 @@ def test_launcher_subapp_referer_static_stays_proxied(monkeypatch):
 @pytest.mark.parametrize("path", ["/static/img/graph-examples/cascade_od_attr.jpg",
                                   "/static/img/graph-tutorial/preview.json"])
 def test_launcher_subapp_referer_module_images_stay_proxied(monkeypatch, path):
-    """DX App's own images (Graph Composer thumbnails, the graph tutorial preview) sit under /static/img/ as the
+    """dxapp's own images (Graph Composer thumbnails, the graph tutorial preview) sit under /static/img/ as the
     launcher's do: only the launcher's own folders there are the launcher's, the rest go to the module."""
     module = _load_launcher_module()
     calls = _install_proxy_spy(monkeypatch, module)
@@ -321,10 +321,10 @@ def test_launcher_launch_uses_canonical_iframe_paths():
     launcher_js = _read_all_launcher_js()
     assert "APP_PATHS" in launcher_js
     for app, path in {
-        "zoo": "/zoo/",
-        "planner": "/planner/",
-        "dx_monitor": "/dx_monitor/",
-        "benchmark": "/benchmark/",
+        "zoo": "/dxmodelzoo/",
+        "planner": "/dxedgeguide/",
+        "dxmonitor": "/dxmonitor/",
+        "benchmark": "/dxbenchmark/",
     }.items():
         assert f"{app}: '{path}'" in launcher_js or f'{app}: "{path}"' in launcher_js
     assert "let url  = `/${app}/`;" not in launcher_js
@@ -431,7 +431,7 @@ def test_launcher_split_assets_are_served_from_root():
 
 def test_subapp_module_static_urls_are_cache_isolated():
     pattern = re.compile(r'(?:src|href)="(/static/(?:js|css)/[^"]+)"')
-    for template in sorted((ROOT).glob("dx_*/templates/*.html")):
+    for template in sorted((ROOT).glob("dx*/templates/*.html")):
         module = template.parts[-3]
         html = template.read_text(encoding="utf-8")
         for url in pattern.findall(html):
@@ -592,10 +592,10 @@ def test_launcher_rejects_cross_origin_chat_requests(path, method, body, monkeyp
 @pytest.mark.parametrize(
     ("path", "method", "body"),
     (
-        ("/app/api/chat", "POST", b'{"message":"hello","lang":"en"}'),
-        ("/app/api/chat/config", "GET", None),
+        ("/dxapp/api/chat", "POST", b'{"message":"hello","lang":"en"}'),
+        ("/dxapp/api/chat/config", "GET", None),
         (
-            "/compiler/api/chat/config/test",
+            "/dxcompiler/api/chat/config/test",
             "POST",
             b'{"provider":"custom","api_key":"sk-test","model":"local"}',
         ),
@@ -774,7 +774,7 @@ def test_templates_do_not_hardcode_cache_busters_for_css_js():
     """Source-level scan: CSS/JS asset versions must come from runtime content hashes."""
     css_js_url = re.compile(r'(?:src|href)="([^"]*\.(?:css|js)(?:\?[^"]*)?)"')
     violations = []
-    targets = list(ROOT.glob("dx_*/templates/*.html"))
+    targets = list(ROOT.glob("dx*/templates/*.html"))
     targets.append(ROOT / "launcher" / "static" / "index.html")
     for path in sorted(targets):
         html = path.read_text(encoding="utf-8")
@@ -811,7 +811,7 @@ def test_launcher_router_owns_deep_link_and_history_contracts():
     assert "restoreFromLocation" in source
     assert "history.replaceState" in source or "replaceState" in source
     assert "history.pushState" in source or "pushState" in source
-    for path in ("/about", "/sdk-library", "/stream", "/compiler", "/planner", "/benchmark", "/dx_monitor"):
+    for path in ("/about", "/sdk-library", "/dxstream", "/dxcompiler", "/dxedgeguide", "/dxbenchmark", "/dxmonitor"):
         assert path in source
     assert "popstate" in source
 
@@ -890,14 +890,14 @@ def test_sdk_library_is_lazy_initialized_and_i18n_aware():
 
 
 def test_stream_template_uses_shared_chart_vendor():
-    """dx_stream/templates/index.html loads Chart.js from /static/shared/vendor/."""
-    html = (ROOT / "dx_stream" / "templates" / "index.html").read_text(encoding="utf-8")
+    """dxstream/templates/index.html loads Chart.js from /static/shared/vendor/."""
+    html = (ROOT / "dxstream" / "templates" / "index.html").read_text(encoding="utf-8")
     assert '/static/shared/vendor/chart.umd.min.js' in html
 
 
 def test_stream_template_no_old_chart_relative_path():
-    """dx_stream must not use old relative chart.umd.min.js path."""
-    html = (ROOT / "dx_stream" / "templates" / "index.html").read_text(encoding="utf-8")
+    """dxstream must not use old relative chart.umd.min.js path."""
+    html = (ROOT / "dxstream" / "templates" / "index.html").read_text(encoding="utf-8")
     assert 'src="static/js/chart.umd.min.js"' not in html
 
 

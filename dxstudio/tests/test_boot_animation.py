@@ -43,7 +43,7 @@ def test_show_boot_progress_all_ready(tmp_path):
 
     servers = []
     ports = {}
-    for name in ["DX App", "DX Stream"]:
+    for name in ["dxapp", "dxstream"]:
         srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         srv.bind(('127.0.0.1', 0))
@@ -71,7 +71,7 @@ def test_show_boot_progress_animates_ready_ports():
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(('127.0.0.1', 0))
     srv.listen(1)
-    ports = {"DX App": srv.getsockname()[1]}
+    ports = {"dxapp": srv.getsockname()[1]}
     buf = io.StringIO()
     try:
         show_boot_progress(ports, file=buf, poll_interval=0, timeout=2, min_ticks=3)

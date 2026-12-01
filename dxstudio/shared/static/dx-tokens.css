@@ -2,7 +2,7 @@
 
    --gradient-accent was still the old blue→purple ramp here. The light theme
    had been moved to the Apple palette and this one had not, so in dark every
-   primary button in dx_modelzoo, dx_compiler and dx_planner stayed purple.
+   primary button in dxmodelzoo, dxcompiler and dxedgeguide stayed purple.
    --app-accent and --npu were the same leftover. */
 :root{
   color-scheme:dark;
@@ -44,12 +44,12 @@
   --success-light:#86efac;--warning-light:#fcd34d;--error-light:#fca5a5;--info-light:#93c5fd;
   --npu-light:#c4b5fd;--vpu:#e879f9;--emerald:#10b981;--emerald-light:#6ee7b7;--amber-light:#fde68a;
   /* Categorical palette — for data-viz / diagram element classification (NOT status).
-     Each module maps its own categories onto these slots (e.g. dx_stream pipeline
-     categories, dx_compiler graph node types). Distinct hues, color == meaning. */
+     Each module maps its own categories onto these slots (e.g. dxstream pipeline
+     categories, dxcompiler graph node types). Distinct hues, color == meaning. */
   --cat-1:#3B82F6;--cat-2:#F59E0B;--cat-3:#8B5CF6;--cat-4:#10B981;--cat-5:#EC4899;--cat-6:#06B6D4;
   --cat-1-rgb:59,130,246;--cat-2-rgb:245,158,11;--cat-3-rgb:139,92,246;--cat-4-rgb:16,185,129;--cat-5-rgb:236,72,153;--cat-6-rgb:6,182,212;
   /* Compiler graph op-node categories — canonical source of truth for node colors.
-     NOTE: dx_compiler JS (graph_viewer.js / viewer_panel.js / graph_renderer.js) still
+     NOTE: dxcompiler JS (graph_viewer.js / viewer_panel.js / graph_renderer.js) still
      hardcodes these same hexes; a follow-up should make the JS read these tokens. */
   --op-compute:#4f46e5;--op-memory:#64748b;--op-activation:#059669;--op-normalization:#0d9488;
   --op-pooling:#7c3aed;--op-elementwise:#d97706;--op-quantize:#ca8a04;--op-other:#6b7280;

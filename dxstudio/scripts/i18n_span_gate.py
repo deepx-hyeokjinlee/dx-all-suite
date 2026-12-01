@@ -20,15 +20,15 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "config" / "i18n_span_baseline.json"
 
 SCAN_ROOTS = (
-    "dx_agent_dev",
-    "dx_app",
-    "dx_benchmark",
-    "dx_compiler",
-    "dx_edge",
-    "dx_modelzoo",
-    "dx_monitor",
-    "dx_planner",
-    "dx_stream",
+    "dxagent",
+    "dxapp",
+    "dxbenchmark",
+    "dxcompiler",
+    "dxcloud",
+    "dxmodelzoo",
+    "dxmonitor",
+    "dxedgeguide",
+    "dxstream",
     "launcher",
     "shared",
 )

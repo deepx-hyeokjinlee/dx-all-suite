@@ -9,7 +9,7 @@ Values still outside the scale, and why:
 
     480   chat-widget    full-screen mobile chat    (no baseline covers 480-600 yet)
     768   five files     mobile -> tablet           (kept on purpose, see below)
-    1600  dx_planner     detailed workspace, 2 cols (outside the visual baselines)
+    1600  dxedgeguide     detailed workspace, 2 cols (outside the visual baselines)
     1979  about-deepx    side rail vs 1680 column   (derived, not copied)
 
 480 cannot move until a visual baseline covers the 480-600 range; a move that

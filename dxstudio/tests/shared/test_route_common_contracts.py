@@ -16,13 +16,13 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Production server files that must call route_common()
 PRODUCTION_SERVERS = [
-    "dx_app/server.py",
-    "dx_stream/server.py",
-    "dx_compiler/server.py",
-    "dx_monitor/server.py",
-    "dx_planner/server.py",
-    "dx_benchmark/server.py",
-    "dx_modelzoo/server.py",
+    "dxapp/server.py",
+    "dxstream/server.py",
+    "dxcompiler/server.py",
+    "dxmonitor/server.py",
+    "dxedgeguide/server.py",
+    "dxbenchmark/server.py",
+    "dxmodelzoo/server.py",
 ]
 
 

@@ -19,18 +19,18 @@ def _page(name):
 
 STALE = {
     "base.md": [
-        "~5 TOPS",                    # DX-M1 is 25 TOPS (dx_planner/data/npu.json)
+        "~5 TOPS",                    # DX-M1 is 25 TOPS (dxedgeguide/data/npu.json)
         "PCIe/USB",
         "DX-AllSuite v2.3.0",         # pinned versions went stale; see release.ver
         "Runtime v3.3.0",
-        "270+",                       # Model Zoo catalog has ~500 models
+        "270+",                       # dxmodelzoo catalog has ~500 models
         "280+",
     ],
-    "dx_app.md": [
+    "dxapp.md": [
         "(v3.1.0)",
-        "DX App 내장 컴파일",           # no compile page in DX App
+        "dxapp 내장 컴파일",           # no compile page in dxapp
         "커뮤니티 포럼",                # forum.js is not loaded
-        "NPU 하드웨어 모니터링 (온도, 전압, 클럭)",  # that is DX Monitor
+        "NPU 하드웨어 모니터링 (온도, 전압, 클럭)",  # that is dxmonitor
         "18개 데모",                    # run_demo.sh list changes per release
         "YOLOV11N.dxnn",
         "| 6. Compiler |",              # setup has no compiler step
@@ -38,26 +38,26 @@ STALE = {
         "verify_inference_output.py",  # script does not exist
         "**Run** 클릭",                 # the button is "Run Inference"
     ],
-    "dx_stream.md": [
+    "dxstream.md": [
         "(v3.0.0)",
-        "10종 프리셋 데모",              # 12 demos in dx_stream/core/demos.py
+        "10종 프리셋 데모",              # 12 demos in dxstream/core/demos.py
         "**Validate**",                # toolbar is Run/Stop/Export/Import/Preset
         "P=일시정지",                   # no such shortcuts
-        "`color-format`",              # property names from dx_stream/core/elements.py
+        "`color-format`",              # property names from dxstream/core/elements.py
         "`lib-path`",
         "`batch-size`",
         "`min-hits`",
         "3회 (1초/2초/4초 간격)",        # webrtc-client.js: 5 retries
         "(100ms 간격)",                 # ICE poll is 1 s
     ],
-    "dx_modelzoo.md": [
+    "dxmodelzoo.md": [
         "dx_tool.sh eval",
         "dx_tool.sh compile",
         "info --model",
         "**Demo** 탭",
         "270+",
     ],
-    "dx_compiler.md": [
+    "dxcompiler.md": [
         "DX-COM v2.3.0",
         "dxcom compile",
         "--quant",
@@ -70,21 +70,21 @@ STALE = {
         "Submit →",
         "`compiler_uploads/`",
     ],
-    "dx_benchmark.md": [
+    "dxbenchmark.md": [
         "benchmark.sh",
-        "python -m dx_benchmark.core",
+        "python -m dxbenchmark.core",
         "/dev/dxnn",
         "dxnn-driver",
         "i7-14700K",
         "바로 조회할 수 있습니다",
         "4개의 서브탭",
     ],
-    "dx_monitor.md": [
+    "dxmonitor.md": [
         "스왑, 디스크",
         "메모리 / 스왑 / 디스크",
         "**Mock 텔레메트리**로 자동 대체",
     ],
-    "dx_agent_dev.md": [
+    "dxagent.md": [
         "팀 내부 `copilot` 기반",
         "- `copilot` CLI가 PATH에 없음",
     ],
@@ -92,17 +92,17 @@ STALE = {
 
 CURRENT = {
     "base.md": ["25 TOPS", "release.ver", "사전 컴파일 모델"],
-    "dx_app.md": ["Run Inference", "Continuous", "DX-Runtime Build", "Sample Assets Setup",
-                  "./run_demo.sh --help", "DX Compiler"],
-    "dx_stream.md": ["12종 프리셋 데모", "Instance Segmentation", "`model-path`",
+    "dxapp.md": ["Run Inference", "Continuous", "DX-Runtime Build", "Sample Assets Setup",
+                  "./run_demo.sh --help", "dxcompiler"],
+    "dxstream.md": ["12종 프리셋 데모", "Instance Segmentation", "`model-path`",
                      "`library-file-path`", "Remote (MJPEG)", "mpph264enc"],
-    "dx_modelzoo.md": ["./scripts/dx_tool.sh info yolov8", "Upload Image", "Sample Image"],
-    "dx_compiler.md": ["dxcom -m model.onnx -c config.json -o output/", "--opt_level 0",
+    "dxmodelzoo.md": ["./scripts/dx_tool.sh info yolov8", "Upload Image", "Sample Image"],
+    "dxcompiler.md": ["dxcom -m model.onnx -c config.json -o output/", "--opt_level 0",
                        "DXQ-P0", "`EMA`", "Calculate Range", "**Compile**", "var/compiler/uploads/"],
-    "dx_benchmark.md": ["./run.sh preflight", "./run.sh run", "/dev/dxrt", "ORT ON/OFF"],
-    "dx_monitor.md": ["DX_MONITOR_EXPLICIT_MOCK=1", "NPU telemetry unavailable"],
-    "dx_agent_dev.md": ["cursor-agent", "opencode", "**Stop**"],
-    "dx_edge.md": ["`/cloud/`", "**Check connection**", "**Upload and compile**", "**Register device**"],
+    "dxbenchmark.md": ["./run.sh preflight", "./run.sh run", "/dev/dxrt", "ORT ON/OFF"],
+    "dxmonitor.md": ["DX_MONITOR_EXPLICIT_MOCK=1", "NPU telemetry unavailable"],
+    "dxagent.md": ["cursor-agent", "opencode", "**Stop**"],
+    "dxcloud.md": ["`/dxcloud/`", "**Check connection**", "**Upload and compile**", "**Register device**"],
 }
 
 
@@ -124,7 +124,7 @@ def test_section_headers_still_parse():
 
 def test_monitor_fallback_does_not_mention_disk():
     disk_words = ("disk", "디스크", "ディスク", "磁盘", "磁碟", "disco")
-    for _keys, answers in module_fallbacks.rules("dx_monitor"):
+    for _keys, answers in module_fallbacks.rules("dxmonitor"):
         for lang, text in answers.items():
             assert not any(w in text for w in disk_words), (lang, text)
 
@@ -147,27 +147,27 @@ def test_monitor_tutorial_does_not_promise_automatic_mock_data():
     mock needs DX_MONITOR_EXPLICIT_MOCK=1, otherwise the page says NPU telemetry unavailable."""
     from pathlib import Path
 
-    tut = (Path(__file__).resolve().parents[2] / "dx_monitor/static/js/tutorial.js").read_text(encoding="utf-8")
+    tut = (Path(__file__).resolve().parents[2] / "dxmonitor/static/js/tutorial.js").read_text(encoding="utf-8")
     assert "Operates with <strong>simulated (mock) data</strong> when no NPU is connected" not in tut
     assert "DX_MONITOR_EXPLICIT_MOCK=1" in tut and "NPU telemetry unavailable" in tut
     assert "CPU, memory, and disk values are always real" not in tut
 
 
 def test_nothing_points_users_at_workspace_agent_sessions():
-    """The Agent Dev hint, tutorial and manual must not send outputs to workspace/agent-sessions/ — a folder that
+    """The dxagent hint, tutorial and manual must not send outputs to workspace/agent-sessions/ — a folder that
     does not exist; the agent writes to dx-agent-dev/<session>/ in the project it works on."""
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[2]
-    for rel in ("dx_agent_dev/templates/index.html", "dx_agent_dev/static/js/i18n.js",
-                "dx_agent_dev/static/js/tutorial.js", "docs/source/10_DX_Agent_Dev.md", "dx_agent_dev/README.md"):
+    for rel in ("dxagent/templates/index.html", "dxagent/static/js/i18n.js",
+                "dxagent/static/js/tutorial.js", "docs/source/10_DX_Agent_Dev.md", "dxagent/README.md"):
         if rel.startswith("docs/source/") and not (root / "docs/source").is_dir():
             continue    # a release tree ships without the manual (read on developer.deepx.ai)
         assert "workspace/agent-sessions" not in (root / rel).read_text(encoding="utf-8"), rel
 
 
 def test_the_module_table_says_where_studio_opens_each_module():
-    """Asked where the NPU temperature is, Chat must not answer "DX Monitor (port 8098)". Under the launcher every
+    """Asked where the NPU temperature is, Chat must not answer "dxmonitor (port 8098)". Under the launcher every
     module opens at a path on :8899 (8098 is only the standalone default), and the rail's NPU Monitor
     button shows the temperature on every screen."""
     from launcher.launcher import _MODULE_PROXY_PATHS

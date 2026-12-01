@@ -43,9 +43,9 @@ def test_finding_serializes_issue_type_and_severity():
 
 def test_coverage_state_tracks_locale_evidence():
     state = CoverageState(
-        module="dx_stream",
+        module="dxstream",
         state="pipeline-editor",
-        route="/stream/",
+        route="/dxstream/",
         locales_checked=("en", "ja", "ko", "es", "zh-CN", "zh-TW"),
         evidence=("browser text samples",),
     )

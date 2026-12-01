@@ -25,7 +25,7 @@ def test_launcher_has_refresh_launcher_chrome():
 
 
 def test_agent_dev_applylang_relocalizes_models():
-    src = (ROOT / "dx_agent_dev/static/js/console.js").read_text(encoding="utf-8")
+    src = (ROOT / "dxagent/static/js/console.js").read_text(encoding="utf-8")
     assert "function applyLang" in src
     assert "fillModels(agent)" in src
     assert "relocalizeOpenTurns" in src

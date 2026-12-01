@@ -5,8 +5,8 @@ from __future__ import annotations
 def test_outputs_dir_follows_the_env(tmp_path, monkeypatch):
     from shared import paths
     monkeypatch.setenv("DX_STUDIO_OUTPUTS", str(tmp_path))
-    assert paths.outputs_dir("dx_app") == tmp_path / "dx_app"
-    assert (tmp_path / "dx_app").is_dir()
+    assert paths.outputs_dir("dxapp") == tmp_path / "dxapp"
+    assert (tmp_path / "dxapp").is_dir()
 
 
 def test_outputs_dir_defaults_to_the_studio(monkeypatch):

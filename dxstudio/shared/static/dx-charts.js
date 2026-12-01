@@ -1,5 +1,5 @@
 // DX Charts — shared chart helper library
-// Used by dx_app and dx_monitor.
+// Used by dxapp and dxmonitor.
 
 function _dxChartCssColor(token,fallback){
   if(typeof _cv==='function'){

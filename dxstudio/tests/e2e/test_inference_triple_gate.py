@@ -104,7 +104,7 @@ def _select_model(page, model_name: str | None = None) -> str:
     populates #r-model AND loads the sample-image grid.
 
     Always targets a NAMED model. Picking "the first option" looked fine against
-    the single-model mock fixture, but the NPU tier overlays the full dx_app tree
+    the single-model mock fixture, but the NPU tier overlays the full dxapp tree
     — 24 categories and 415 registry rows with only ONE .dxnn actually present —
     so the first entry is a model whose file is missing, doRun() bails with a
     toast, and the gate waits for a result image that will never render.

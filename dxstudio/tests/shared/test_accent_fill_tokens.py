@@ -29,7 +29,7 @@ def test_light_theme_fill_follows_accent():
 def test_white_text_primary_buttons_use_the_fill():
     css = {
         "shared/static/dx-demo-stage.css": [".dds-run", ".dds-fbtn.is-on"],
-        "dx_agent_dev/static/css/console.css": ["#console-send"],
+        "dxagent/static/css/console.css": ["#console-send"],
     }
     for path, selectors in css.items():
         src = (ROOT / path).read_text(encoding="utf-8")

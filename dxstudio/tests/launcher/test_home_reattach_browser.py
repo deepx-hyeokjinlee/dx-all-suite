@@ -1,10 +1,10 @@
-"""Home and Agent Dev attach to the same run.
+"""Home and dxagent attach to the same run.
 
 `test_live_run.py` guards the buffer and `test_server_reattach.py` the HTTP wiring. This file checks that
 the screen actually uses them: even with a correct server, a console that does not attach still looks to
 the user like the work vanished.
 
-Pressing `Open in DX Agent Dev` while an agent runs on home must show that run in Agent Dev, and coming
+Pressing `Open in dxagent` while an agent runs on home must show that run in dxagent, and coming
 back to home must still show the work.
 """
 from __future__ import annotations

@@ -20,14 +20,14 @@ gate = importlib.import_module("scripts.emoji_gate")
 SYMBOLS = set(re.findall(r'<symbol id="([^"]+)"', SPRITE))
 
 MIGRATED = [
-    "dx_planner/static/js/tutorial.js",
-    "dx_agent_dev/static/js/tutorial.js",
-    "dx_benchmark/static/js/tutorial.js",
-    "dx_compiler/static/js/tutorial.js",
-    "dx_modelzoo/static/js/tutorial.js",
-    "dx_monitor/static/js/tutorial.js",
-    "dx_stream/static/js/tutorial.js",
-    "dx_app/static/js/tutorial.js",
+    "dxedgeguide/static/js/tutorial.js",
+    "dxagent/static/js/tutorial.js",
+    "dxbenchmark/static/js/tutorial.js",
+    "dxcompiler/static/js/tutorial.js",
+    "dxmodelzoo/static/js/tutorial.js",
+    "dxmonitor/static/js/tutorial.js",
+    "dxstream/static/js/tutorial.js",
+    "dxapp/static/js/tutorial.js",
     "launcher/static/tutorial.js",
     "launcher/static/sdk-tutorial.js",
 ]

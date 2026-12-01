@@ -2,8 +2,8 @@
 dx-runtime venv python, and dx_engine/_pydxrt discovery.
 
 This module PORTS (verbatim, behavior-preserving) logic that used to be duplicated
-across dx_app/core/inference.py, dx_app/core/config.py, dx_app/core/setup_steps.py
-and dx_stream/core/metadata.py. Do not "simplify" any of the orderings below — the
+across dxapp/core/inference.py, dxapp/core/config.py, dxapp/core/setup_steps.py
+and dxstream/core/metadata.py. Do not "simplify" any of the orderings below — the
 NPU LD_LIBRARY_PATH hot path and the `_pydxrt` shadow-avoidance fix both depend on
 the exact directory lists and probe order.
 
@@ -44,7 +44,7 @@ def installed_runtime_lib_dirs() -> list[Path]:
 def runtime_lib_dirs() -> list[Path]:
     """Candidate directories to prepend to LD_LIBRARY_PATH for NPU inference
     subprocesses. Ports the identical `_lib_dirs` list duplicated in
-    dx_app/core/inference.py's run_inference() (sync path) and _build_ld_path()
+    dxapp/core/inference.py's run_inference() (sync path) and _build_ld_path()
     (live/Xvfb path). Order matters: system dirs first, then the dx_rt build lib,
     then the dx_rt installed lib."""
     return [
@@ -59,7 +59,7 @@ def ld_library_path() -> str:
     """Build the LD_LIBRARY_PATH string: only the runtime_lib_dirs() that actually
     exist, joined with ':', with any current os.environ LD_LIBRARY_PATH prepended.
     Ports the identical existing-dir-filter + join + prepend logic duplicated at
-    both call sites in dx_app/core/inference.py."""
+    both call sites in dxapp/core/inference.py."""
     existing = [str(d) for d in runtime_lib_dirs() if d.is_dir()]
     ld = ":".join(existing)
     cur = os.environ.get("LD_LIBRARY_PATH")
@@ -70,8 +70,8 @@ def ld_library_path() -> str:
 
 def runtime_venv_roots() -> list[Path]:
     """Candidate venv-dx-runtime roots, in probe order. Ports the identical 2-item
-    list duplicated in dx_app/core/config.py's _find_runtime_python()/_load_dx()
-    and dx_app/core/setup_steps.py's python-venv setup check."""
+    list duplicated in dxapp/core/config.py's _find_runtime_python()/_load_dx()
+    and dxapp/core/setup_steps.py's python-venv setup check."""
     return [DX_RUNTIME_ROOT / "venv-dx-runtime", SUITE_ROOT / "venv-dx-runtime"]
 
 
@@ -342,9 +342,9 @@ def _imports(python: str, module: str) -> bool:
 
 
 def sync_dx_postprocess(target_py: str, say=None, candidates=None) -> bool:
-    """Make dx_postprocess (dx_app's C++ postprocess binding) importable in the isolated inference venv.
+    """Make dx_postprocess (dxapp's C++ postprocess binding) importable in the isolated inference venv.
 
-    dx_app's build.sh pip-installs it into whatever python3 it runs with — from Studio's Setup that is
+    dxapp's build.sh pip-installs it into whatever python3 it runs with — from Studio's Setup that is
     the system python (~/.local) — which venv-dxstudio-infer cannot see, so every *_cpp_postprocess
     execution path failed with "No module named 'dx_postprocess'". Copy an install that imports in an
     ABI-matching interpreter (same idea as _copy_dx_engine_from) and keep it only if the venv can
@@ -400,7 +400,7 @@ def runtime_python_has_dx_engine(python: str | None = None) -> bool:
     """True if `python` (default: runtime_python()) can import a WORKING dx_engine
     on its own (e.g. from its own venv site-packages).
 
-    Ports dx_app/core/config.py's _runtime_python_has_dx_engine() verbatim. Used to
+    Ports dxapp/core/config.py's _runtime_python_has_dx_engine() verbatim. Used to
     decide whether the uncompiled dx_rt/python_package/src source tree may safely be
     added to a child subprocess's PYTHONPATH — adding it when the interpreter already
     has a compiled dx_engine SHADOWS the working install and breaks every
@@ -421,7 +421,7 @@ def dx_engine_search_paths() -> list[Path]:
     fallback order: venv-dx-runtime site-packages roots (+ the roots themselves),
     then the dx_rt source tree's site-packages-shaped layout.
 
-    Ports dx_app/core/config.py's _load_dx() fallback-root loop verbatim (used to
+    Ports dxapp/core/config.py's _load_dx() fallback-root loop verbatim (used to
     inject dx_engine into the STUDIO SERVER'S OWN sys.path, e.g. so
     shared/hardware.py's DeviceStatus is real instead of mocked). Callers should try
     a direct `import dx_engine` FIRST and only fall back to inserting these paths —
@@ -442,7 +442,7 @@ def dx_engine_pythonpath_dirs(python: str | None = None) -> list[Path]:
     so it can `import dx_engine` — but ONLY when `python` (default: runtime_python())
     does not already provide a working dx_engine of its own.
 
-    Ports dx_app/core/config.py's `_DX_ENGINE_SRC_DIRS` conditional verbatim — this
+    Ports dxapp/core/config.py's `_DX_ENGINE_SRC_DIRS` conditional verbatim — this
     IS the `_pydxrt` shadow fix: unconditionally adding dx_rt/python_package/src to
     PYTHONPATH would shadow an already-working compiled dx_engine with the uncompiled
     source tree, breaking with `ImportError: _pydxrt`."""
@@ -473,7 +473,7 @@ def dx_rt_cli_python() -> str:
     """Python interpreter for invoking dx_rt CLI tools (e.g. `cli.parse_model`),
     preferring the dx_rt-local venv, else 'python3' on PATH.
 
-    Ports dx_stream/core/metadata.py's _RT_VENV_PYTHON/_FALLBACK_PYTHON selection
+    Ports dxstream/core/metadata.py's _RT_VENV_PYTHON/_FALLBACK_PYTHON selection
     verbatim. NOTE: this venv is named 'venv-dx_rt' (underscore), distinct from the
     app-level 'venv-dx-runtime' (hyphen) used by runtime_python()/runtime_venv_roots()
     — do not conflate the two."""
@@ -483,5 +483,5 @@ def dx_rt_cli_python() -> str:
 
 def dx_rt_cli_pythonpath() -> Path:
     """PYTHONPATH for dx_rt CLI subprocess invocations (e.g. `cli.parse_model`).
-    Ports dx_stream/core/metadata.py's `pythonpath` literal verbatim."""
+    Ports dxstream/core/metadata.py's `pythonpath` literal verbatim."""
     return DX_RT_ROOT / "python_package"

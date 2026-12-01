@@ -507,7 +507,7 @@ def get_sysinfo():
         i["opencv"] = "N/A"
         i["opencv_error"] = str(error)
     # release.ver lives in the runtime repo, not the studio tree. _APP_ROOT is
-    # <suite>/dxstudio/dx_app, so the suite root is two levels up and the real files
+    # <suite>/dxstudio/dxapp, so the suite root is two levels up and the real files
     # are <suite>/dx-runtime/{dx_rt,dx_app}/release.ver.
     _runtime = _APP_ROOT.parent.parent / "dx-runtime"
     for lbl, p in [("dx_rt_version", _runtime / "dx_rt" / "release.ver"),
@@ -604,7 +604,7 @@ def get_sysinfo():
     except Exception: i.update({"cpu_model": "N/A", "cpu_cores": 0})
     # Thresholds (passed to the frontend)
     try:
-        from dx_monitor.core.config import THRESHOLDS
+        from dxmonitor.core.config import THRESHOLDS
         cpu_cores = i.get("cpu_cores", 4) or 4
         th = {}
         for k, v in THRESHOLDS.items():

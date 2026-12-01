@@ -111,7 +111,7 @@ global.setTimeout = function() { return 1; };
 global.clearTimeout = function() {};
 global.EventSource = function() {};
 global.fetch = function(url) {
-  if (url === '/dx_monitor/api/system_info') {
+  if (url === '/dxmonitor/api/system_info') {
     return Promise.resolve({ json: () => Promise.resolve({ thresholds: {
       npu_temp: { warn: 70, crit: 85 },
       npu_dram: { warn: 80, crit: 95 },
@@ -289,7 +289,7 @@ def test_hw_widget_static_contracts():
     for token in ('id="hf-npu-selector"', 'id="hf-npu-section"', 'id="hf-system-section"'):
         assert token in html
     assert "hw-float-npu-idx" in script
-    assert "/dx_monitor/api/system_info" in script
+    assert "/dxmonitor/api/system_info" in script
     assert "function _normalizeDramPct" in script
     assert "_setValue('hf-dram',_fmt(_normalizeDramPct(n.dram_pct),1,'%')" in script
     assert "_statusFor('npu_dram',_normalizeDramPct(n.dram_pct))" in script

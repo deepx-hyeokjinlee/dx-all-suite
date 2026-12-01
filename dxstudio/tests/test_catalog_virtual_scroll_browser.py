@@ -49,7 +49,7 @@ def browser():
 
 @pytest.fixture()
 def zoo(browser):
-    server, port = start_module_server("dx_modelzoo")
+    server, port = start_module_server("dxmodelzoo")
     ctx = browser.new_context(viewport={"width": 1600, "height": 1000})
     page = ctx.new_page()
     try:

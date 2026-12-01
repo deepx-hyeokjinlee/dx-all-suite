@@ -71,7 +71,7 @@ def test_the_schema_check_catches_what_it_should():
 
 
 def test_jira_tickets_carry_their_testrail_case():
-    # SDKREQ-473..486 have TestRail cases C18231..C18244; a ticket created later (SDKREQ-710, DX Cloud) has none yet.
+    # SDKREQ-473..486 have TestRail cases C18231..C18244; a ticket created later (SDKREQ-710, dxcloud) has none yet.
     for t in MANIFEST["tickets"]:
         n = acc.ticket_number(t["key"])
         if n and 473 <= int(n) <= 486:
@@ -100,7 +100,7 @@ def test_every_mapped_test_exists_and_is_collected():
 
 HW = {"npu": (True, "DXRT v3.5.0"), "camera": (False, "no camera (/dev/video* missing)"), "dx_com": (True, "dx_com"),
       "llm": (False, "no LLM configured"), "aws": (False, "no AWS credentials"), "browser": (True, "chromium"),
-      "dx_app": (True, "dx_app · 300 models"), "dx_rt": (True, "dx_engine"), "dx_compiler": (True, "dx_com")}
+      "dxapp": (True, "dxapp · 300 models"), "dx_rt": (True, "dx_engine"), "dxcompiler": (True, "dx_com")}
 
 
 def _ac(tests, requires=()):
@@ -134,7 +134,7 @@ def test_reports_carry_results_times_environment_and_testrail_ids(tmp_path):
                    {"id": "473-AC1", "title": "배너", "requires": [], "tests": ["t::a"]},
                    {"id": "473-AC2", "title": "인트로", "requires": [], "tests": ["t::b"]},
                    {"id": "473-AC3", "title": "카메라", "requires": ["camera"], "tests": ["t::c"]}]},
-               {"key": "DXCLOUD", "alias": "cloud", "title": "[DX Cloud]", "testrail": None, "ac": [
+               {"key": "DXCLOUD", "alias": "cloud", "title": "[dxcloud]", "testrail": None, "ac": [
                    {"id": "DXCLOUD-AC1", "title": "탭", "requires": [], "tests": ["t::a"]}]}]
     rec = {"t::a": {"nodeid": "t::a", "outcome": "passed", "duration": 1.25},
            "t::b": {"nodeid": "t::b", "outcome": "failed", "duration": 2.0, "reason": "E   AssertionError: no splash"}}
@@ -250,7 +250,7 @@ def test_acceptance_compiler_allows_only_its_workspace_and_preserves_extra_roots
         allowed = captured["DX_COMPILER_ALLOWED_ROOTS"].split(conftest.os.pathsep)
         assert allowed == ["/existing/root", str(running.run_dir.parent)]
         assert "/dev/shm" not in allowed
-        from dx_compiler.core.path_policy import PathPolicyError, check_output_dir
+        from dxcompiler.core.path_policy import PathPolicyError, check_output_dir
 
         monkeypatch.setenv("DX_COMPILER_ALLOWED_ROOTS", captured["DX_COMPILER_ALLOWED_ROOTS"])
         output = running.run_dir.parent / "compile-out"
@@ -266,8 +266,8 @@ def test_acceptance_compiler_allows_only_its_workspace_and_preserves_extra_roots
 # validation workspace under var/) reported the enclosing repository's commit.
 
 def _tree(root: Path) -> Path:
-    (root / "dx_app").mkdir(parents=True)
-    (root / "dx_app" / "server.py").write_text("print('a')\n")
+    (root / "dxapp").mkdir(parents=True)
+    (root / "dxapp" / "server.py").write_text("print('a')\n")
     (root / ".gitignore").write_text("var/\n__pycache__/\n*.py[cod]\n.venv/\n")
     (root / "var" / "acceptance").mkdir(parents=True)
     (root / "var" / "acceptance" / "report.md").write_text("run output\n")
@@ -289,17 +289,17 @@ def test_identity_records_commit_dirty_flag_and_a_source_fingerprint(tmp_path):
     assert len(clean["fingerprint"]) == 64 and clean["files"] == 2
 
     (root / "var" / "acceptance" / "report.md").write_text("another run\n")
-    (root / "dx_app" / "__pycache__").mkdir()
-    (root / "dx_app" / "__pycache__" / "server.cpython-312.pyc").write_bytes(b"x")
+    (root / "dxapp" / "__pycache__").mkdir()
+    (root / "dxapp" / "__pycache__" / "server.cpython-312.pyc").write_bytes(b"x")
     assert acc.source_identity(root)["fingerprint"] == clean["fingerprint"], "run outputs are not source"
 
-    (root / "dx_app" / "server.py").write_text("print('b')\n")
+    (root / "dxapp" / "server.py").write_text("print('b')\n")
     edited = acc.source_identity(root)
     assert edited["dirty"] is True and edited["fingerprint"] != clean["fingerprint"]
     assert edited["commit"] == clean["commit"]
 
-    (root / "dx_app" / "server.py").write_text("print('a')\n")
-    (root / "dx_app" / "new.py").write_text("x = 1\n")
+    (root / "dxapp" / "server.py").write_text("print('a')\n")
+    (root / "dxapp" / "new.py").write_text("x = 1\n")
     untracked = acc.source_identity(root)
     assert untracked["dirty"] is True and untracked["fingerprint"] != clean["fingerprint"]
 

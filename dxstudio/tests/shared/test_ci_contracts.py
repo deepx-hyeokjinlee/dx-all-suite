@@ -1,4 +1,4 @@
-"""CI runner contracts — align with dx_app run_tc.sh / self-hosted gate."""
+"""CI runner contracts — align with dxapp run_tc.sh / self-hosted gate."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -36,8 +36,8 @@ BROWSER_SUITE_PATHS = {
     "tests/launcher/test_intro_stream_browser.py",
     "tests/launcher/test_intro_app_compile_browser.py",
     "tests/launcher/test_home_agent_run_browser.py",
-    "tests/dx_agent_dev/test_attach_browser.py",
-    "tests/dx_agent_dev/test_failed_run_badge_browser.py",
+    "tests/dxagent/test_attach_browser.py",
+    "tests/dxagent/test_failed_run_badge_browser.py",
     "tests/launcher/test_home_stage_browser.py",
     "tests/launcher/test_home_widgets_browser.py",
     "tests/launcher/test_home_hero_browser.py",
@@ -52,33 +52,33 @@ BROWSER_SUITE_PATHS = {
     "tests/shared/test_accessible_names_browser.py",
     "tests/launcher/test_home_facts_deferred_browser.py",
     "tests/shared/test_browser_language_default_browser.py",
-    "tests/dx_agent_dev/test_studio_agent_console_browser.py",
+    "tests/dxagent/test_studio_agent_console_browser.py",
     "tests/launcher/test_home_studio_agent_browser.py",
     "tests/launcher/test_home_posters_keyboard_browser.py",
     "tests/shared/test_chat_settings_browser.py",
-    "tests/dx_app/test_setup_steps_browser.py",
-    "tests/dx_app/test_live_startup_errors_browser.py",
-    "tests/dx_app/test_setup_maintenance_browser.py",
-    "tests/dx_stream/test_setup_steps_browser.py",
-    "tests/dx_compiler/test_setup_steps_browser.py",
-    "tests/dx_compiler/test_config_wizard_server_error_ko_browser.py",
+    "tests/dxapp/test_setup_steps_browser.py",
+    "tests/dxapp/test_live_startup_errors_browser.py",
+    "tests/dxapp/test_setup_maintenance_browser.py",
+    "tests/dxstream/test_setup_steps_browser.py",
+    "tests/dxcompiler/test_setup_steps_browser.py",
+    "tests/dxcompiler/test_config_wizard_server_error_ko_browser.py",
     "tests/shared/test_task_icons_browser.py",
-    "tests/dx_app/test_rundemo_cards_browser.py",
-    "tests/dx_app/test_outputs_lang_browser.py",
-    "tests/dx_app/test_modelzoo_load_error_browser.py",
-    "tests/dx_app/test_modelzoo_unverified_browser.py",
-    "tests/dx_app/test_compare_browser.py",
+    "tests/dxapp/test_rundemo_cards_browser.py",
+    "tests/dxapp/test_outputs_lang_browser.py",
+    "tests/dxapp/test_modelzoo_load_error_browser.py",
+    "tests/dxapp/test_modelzoo_unverified_browser.py",
+    "tests/dxapp/test_compare_browser.py",
     "tests/shared/test_toolbar_lang_a11y_browser.py",
     "tests/shared/test_chat_widget_lang_browser.py",
     "tests/shared/test_chat_local_provider_browser.py",
-    "tests/dx_stream/test_pipeline_canvas_theme_browser.py",
-    "tests/dx_app/test_reference_browser.py",
-    "tests/dx_stream/test_reference_browser.py",
-    "tests/dx_stream/test_stream_audit_browser.py",
-    "tests/dx_stream/test_dashboard_live_browser.py",
+    "tests/dxstream/test_pipeline_canvas_theme_browser.py",
+    "tests/dxapp/test_reference_browser.py",
+    "tests/dxstream/test_reference_browser.py",
+    "tests/dxstream/test_stream_audit_browser.py",
+    "tests/dxstream/test_dashboard_live_browser.py",
     "tests/test_tutorial_placement_browser.py",
-    "tests/dx_stream/test_demo_cards_browser.py",
-    "tests/dx_stream/test_demo_errors_browser.py",
+    "tests/dxstream/test_demo_cards_browser.py",
+    "tests/dxstream/test_demo_errors_browser.py",
     "tests/shared/test_icon_label_browser.py",
     "tests/launcher/test_sdk_library_module_nav_browser.py",
     "tests/launcher/test_sdk_doc_links_browser.py",
@@ -90,27 +90,27 @@ BROWSER_SUITE_PATHS = {
     "tests/shared/test_font_rendering_browser.py",
     "tests/shared/test_demo_stage_browser.py",
     "tests/shared/test_hw_widget_rail_browser.py",
-    "tests/dx_app/test_catalog_task_labels_browser.py",
-    "tests/dx_app/test_lab_flows_browser.py",
+    "tests/dxapp/test_catalog_task_labels_browser.py",
+    "tests/dxapp/test_lab_flows_browser.py",
     "tests/shared/test_graph_canvas_browser.py",
-    "tests/dx_app/test_graph_composer_browser.py",
-    "tests/dx_app/test_graph_logic_browser.py",
-    "tests/dx_app/test_graph_export_browser.py",
-    "tests/dx_app/test_graph_tutorial_browser.py",
-    "tests/dx_app/test_rtsp_address_browser.py",
-    "tests/dx_benchmark/test_phone_layout_browser.py",
-    "tests/dx_benchmark/test_chart_palette_theme_browser.py",
+    "tests/dxapp/test_graph_composer_browser.py",
+    "tests/dxapp/test_graph_logic_browser.py",
+    "tests/dxapp/test_graph_export_browser.py",
+    "tests/dxapp/test_graph_tutorial_browser.py",
+    "tests/dxapp/test_rtsp_address_browser.py",
+    "tests/dxbenchmark/test_phone_layout_browser.py",
+    "tests/dxbenchmark/test_chart_palette_theme_browser.py",
     "tests/shared/test_hw_widget_pill_browser.py",
-    "tests/dx_edge/test_chat_browser.py",
-    "tests/dx_compiler/test_compiler_audit_browser.py",
-    "tests/dx_compiler/test_auto_compile_model_browser.py",
-    "tests/dx_planner/test_lang_summary_browser.py",
-    "tests/dx_planner/test_recommend_engine_browser.py",
-    "tests/dx_planner/test_recommend_explain_browser.py",
-    "tests/dx_modelzoo/test_model_card_export_browser.py",
-    "tests/dx_modelzoo/test_model_card_layout_browser.py",
-    "tests/dx_modelzoo/test_cpp_build_browser.py",
-    "tests/dx_modelzoo/test_supported_hardware_browser.py",
+    "tests/dxcloud/test_chat_browser.py",
+    "tests/dxcompiler/test_compiler_audit_browser.py",
+    "tests/dxcompiler/test_auto_compile_model_browser.py",
+    "tests/dxedgeguide/test_lang_summary_browser.py",
+    "tests/dxedgeguide/test_recommend_engine_browser.py",
+    "tests/dxedgeguide/test_recommend_explain_browser.py",
+    "tests/dxmodelzoo/test_model_card_export_browser.py",
+    "tests/dxmodelzoo/test_model_card_layout_browser.py",
+    "tests/dxmodelzoo/test_cpp_build_browser.py",
+    "tests/dxmodelzoo/test_supported_hardware_browser.py",
     "tests/test_catalog_virtual_scroll_browser.py",
     "tests/test_iframe_lang_sync_browser.py",
     "tests/test_tutorial_stale_step.py",
@@ -128,7 +128,7 @@ def test_run_ci_script_exists_and_executable():
     assert script.is_file()
     text = script.read_text(encoding="utf-8")
     assert "tests/launcher/" in text
-    assert "tests/dx_agent_dev/" in text
+    assert "tests/dxagent/" in text
     assert "i18n_audit_gate.sh" in text
 
 
@@ -305,7 +305,7 @@ def test_numpy_requirements_preserve_system_opencv_and_new_python_support():
 def test_run_ci_runs_inference_e2e_gate_isolated():
     """The inference triple gate blocks merges and MUST run in its own process.
 
-    tests/e2e/conftest.py rebinds DX_APP_ROOT at import time and dx_app.core.config
+    tests/e2e/conftest.py rebinds DX_APP_ROOT at import time and dxapp.core.config
     freezes its paths on first import, so sharing a pytest process with the module
     suites would pin the wrong tree for one of them.
     """
@@ -377,7 +377,7 @@ def test_browser_quarantine_never_grows():
 def test_browser_quarantine_entries_are_documented():
     doc = (ROOT / "docs" / "testing.md").read_text(encoding="utf-8")
     # Require the full name, parameters included. A module name alone such as
-    # "dx_modelzoo" appears all over the doc and would let anything pass.
+    # "dxmodelzoo" appears all over the doc and would let anything pass.
     undocumented = sorted(
         n for n in _browser_quarantined_in_script() if n.split("::")[-1] not in doc
     )
@@ -488,7 +488,7 @@ def test_coverage_measures_from_a_single_root_so_paths_stay_qualified():
     reports the other eight at 0%.
 
     The fix is a single root plus relative_files, which yields
-    filename="dx_app/server.py" and is also what coverage_gate.py splits on.
+    filename="dxapp/server.py" and is also what coverage_gate.py splits on.
     """
     cfg = (ROOT / ".coveragerc").read_text(encoding="utf-8")
     script = (ROOT / "scripts" / "run_ci.sh").read_text(encoding="utf-8")
@@ -539,7 +539,7 @@ def test_every_shipped_module_is_still_covered_by_the_baseline():
 
 
 def test_coverage_uses_append_across_isolated_processes():
-    """launcher/dx_agent_dev/e2e cannot share a pytest process, so coverage must append."""
+    """launcher/dxagent/e2e cannot share a pytest process, so coverage must append."""
     script = (ROOT / "scripts" / "run_ci.sh").read_text(encoding="utf-8")
     cov_block = script.split("== Optional: Python coverage", 1)[1]
     assert cov_block.count("--cov-append") >= 3, (
@@ -550,7 +550,7 @@ def test_coverage_uses_append_across_isolated_processes():
         "coverage must be compared against config/coverage_baseline.json"
     )
     module_run = cov_block.split("-- coverage 3/4:", 1)[1].split("-- coverage 4/4:", 1)[0]
-    assert "tests/dx_edge/" in module_run, "DX Cloud (dx_edge) tests must contribute to coverage"
+    assert "tests/dxcloud/" in module_run, "dxcloud (dxcloud) tests must contribute to coverage"
 
 
 def test_browser_suites_support_sharding():
@@ -717,7 +717,7 @@ def test_mock_e2e_stage_is_hermetic_against_npu_env():
     tests/e2e/conftest.py binds DX_APP_ROOT at import time and selects the NPU
     overlay whenever DX_E2E_NPU_MODEL is set. Without stripping them, running
     `run_ci.sh --npu` fails its own BLOCKING stage — the mock tier goes looking for
-    its fixture model in the real dx_app tree ("model 'e2eyolo' is not in
+    its fixture model in the real dxapp tree ("model 'e2eyolo' is not in
     /api/models"). The blocking gate cannot depend on what the caller exported.
     """
     script = (ROOT / "scripts" / "run_ci.sh").read_text(encoding="utf-8")

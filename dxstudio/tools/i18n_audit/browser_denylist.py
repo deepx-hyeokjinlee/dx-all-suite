@@ -6,7 +6,7 @@ that historically failed to refresh).
 """
 from __future__ import annotations
 
-# High-signal phrases from runtime refresh rollout (Agent Dev picker, status bar, …)
+# High-signal phrases from runtime refresh rollout (dxagent picker, status bar, …)
 STALE_ENGLISH_PHRASES: tuple[str, ...] = (
     "Describe what you want to build",
     "Select a model",

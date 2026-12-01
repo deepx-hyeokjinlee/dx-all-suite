@@ -135,7 +135,7 @@ class TestTheRealRepositoryIsMeasured:
     #   'Inference timed out' -> 'La inferencia agotó el tiempo de espera'
     # Spanish is simply longer, and shortening it would make it worse. Many are error
     # **messages**, not button labels, where length does not matter. Entries keyed by an
-    # error key (e.g. 'runner_error', 'live_deps_missing' in dx_app i18n.js) are not measured:
+    # error key (e.g. 'runner_error', 'live_deps_missing' in dxapp i18n.js) are not measured:
     # the key is no sentence to compare a one-sentence message with.
     # The value of this check is **picking out what is worth a look**, not driving it to 0.
     MAX_LENGTH_OVERFLOW = 14
@@ -189,7 +189,7 @@ class TestServerMessagesAreCounted:
     #
     # Driving it to 0 is therefore not the goal. It only stops new messages from piling
     # up — a new message needs a matching pattern in server-error-i18n.js.
-    # 96: +2 for the arithmetic-transform messages of dx_compiler/core/validation.py (SR-758), both
+    # 96: +2 for the arithmetic-transform messages of dxcompiler/core/validation.py (SR-758), both
     # covered by patterns in server-error-i18n.js (tests/test_server_error_i18n.py samples them).
     MAX_UNTRANSLATED_SERVER_MESSAGES = 96
 

@@ -1,5 +1,5 @@
 """What this machine can run for the acceptance suite: NPU, camera, dx_com, LLM, AWS, browser, and the DEEPX SDK
-pieces a prepared board has (dx_app built with models, dx-runtime, dx-compiler).
+pieces a prepared board has (dxapp built with models, dx-runtime, dx-compiler).
 
 Stdlib only: scripts/acceptance.py imports it before any test runs, and the acceptance tests call
 ``need()`` so a test run directly with pytest says NOT RUN for the same reason instead of passing.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITE = ROOT.parent
-KINDS = ("npu", "camera", "dx_com", "llm", "aws", "browser", "dx_app", "dx_rt", "dx_compiler")
+KINDS = ("npu", "camera", "dx_com", "llm", "aws", "browser", "dxapp", "dx_rt", "dxcompiler")
 # dxcom writes several GB of intermediate files; with less free space a compile fails half way
 # (and can fill the disk for everything else on the board).
 DX_COM_MIN_FREE_GB = 8.0
@@ -109,7 +109,7 @@ def _studio_answer(code: str, timeout: int = 120):
 
 @lru_cache(maxsize=None)
 def _dx_com_status():
-    return _studio_answer("import json; from dx_compiler.core.setup_service import SetupService; "
+    return _studio_answer("import json; from dxcompiler.core.setup_service import SetupService; "
                           "s = SetupService().check_status(); "
                           "print(json.dumps({'ok': s['dx_com_installed'], 'v': s['dx_com_version']}))")
 
@@ -187,19 +187,19 @@ def probe_browser():
 
 
 def probe_dx_app():
-    """dx_app as a prepared board has it: checked out, built (bin/) and with models downloaded."""
-    got = _studio_answer("import json; from dx_app.core.config import DX_APP_ROOT, MODELS_DIR; "
+    """dxapp as a prepared board has it: checked out, built (bin/) and with models downloaded."""
+    got = _studio_answer("import json; from dxapp.core.config import DX_APP_ROOT, MODELS_DIR; "
                          "print(json.dumps({'root': str(DX_APP_ROOT), 'models': str(MODELS_DIR)}))", timeout=60)
     root = Path(got["root"]) if got else SUITE / "dx-runtime" / "dx_app"
     models = Path(got["models"]) if got else root / "assets" / "models"
     if not (root / "config" / "model_registry.json").is_file():
-        return False, f"dx_app is not installed ({root}; the dx-runtime submodule)"
+        return False, f"dxapp is not installed ({root}; the dx-runtime submodule)"
     if not any(p.is_file() and os.access(p, os.X_OK) for p in (root / "bin").glob("*")):
-        return False, f"dx_app is not built ({root}/bin is empty; DX App > Setup > Build)"
+        return False, f"dxapp is not built ({root}/bin is empty; dxapp > Setup > Build)"
     n = sum(1 for p in models.glob("*.dxnn") if p.is_file())
     if not n:
-        return False, f"no dx_app models downloaded ({models}; DX App > Setup)"
-    return True, f"dx_app {root} · {n} models"
+        return False, f"no dxapp models downloaded ({models}; dxapp > Setup)"
+    return True, f"dxapp {root} · {n} models"
 
 
 def probe_dx_rt():
@@ -218,13 +218,13 @@ def probe_dx_compiler():
         return False, f"dx-compiler sample models missing ({samples}; the dx-compiler submodule)"
     got = _dx_com_status()
     if not (got and got["ok"]):
-        return False, "dx_com not installed (dx-compiler venv; DX Compiler > Setup)"
+        return False, "dx_com not installed (dx-compiler venv; dxcompiler > Setup)"
     return True, f"dx_com {got['v']}, sample models in {samples.parent}"
 
 
 _PROBES = {"npu": probe_npu, "camera": probe_camera, "dx_com": probe_dx_com,
            "llm": probe_llm, "aws": probe_aws, "browser": probe_browser,
-           "dx_app": probe_dx_app, "dx_rt": probe_dx_rt, "dx_compiler": probe_dx_compiler}
+           "dxapp": probe_dx_app, "dx_rt": probe_dx_rt, "dxcompiler": probe_dx_compiler}
 
 
 @lru_cache(maxsize=None)

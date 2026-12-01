@@ -4,7 +4,7 @@
    view becomes its own cell in a 4×4 wall, and its colors shift to the wall's grade. Then the boxes
    of the other 15 cells appear in a diagonal wave.
 
-   Images and boxes are real: frames of DEEPX's official sample video run through the official Model Zoo
+   Images and boxes are real: frames of DEEPX's official sample video run through the official dxmodelzoo
    yolov5-s 320 on DX-M1 (scripts/intro/bake_stream.py). Images are baked; boxes are kept as coordinates
    and drawn here.
 

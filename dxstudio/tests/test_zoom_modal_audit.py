@@ -21,7 +21,7 @@ DOC_OVERFLOW_JS = """(zoom) => {
 # module, label, pre_js, open_js, wait_js
 MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
     (
-        "dx_modelzoo",
+        "dxmodelzoo",
         "detail-view",
         "() => {}",
         """async () => {
@@ -37,7 +37,7 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
         }""",
     ),
     (
-        "dx_stream",
+        "dxstream",
         "model-detail-modal",
         "() => DXStream.nav('models')",
         """() => {
@@ -48,7 +48,7 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
         "() => document.getElementById('model-detail-modal')?.open === true",
     ),
     (
-        "dx_stream",
+        "dxstream",
         "model-detail-metadata",
         "() => DXStream.nav('models')",
         """() => {
@@ -60,7 +60,7 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
         "() => document.querySelector('.modal-tab[data-tab=\"metadata\"]')?.classList.contains('active')",
     ),
     (
-        "dx_stream",
+        "dxstream",
         "input-modal",
         "() => {}",
         """() => {
@@ -72,7 +72,7 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
         "() => document.getElementById('dx-input-modal')?.open === true",
     ),
     (
-        "dx_compiler",
+        "dxcompiler",
         "sample-dropdown",
         "() => {}",
         """() => {
@@ -90,28 +90,28 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
         "() => document.getElementById('sample-dropdown')?.classList.contains('open')",
     ),
     (
-        "dx_app",
+        "dxapp",
         "modal-detail",
         "() => nav('bench')",
         "() => openModal('modal-detail')",
         "() => document.getElementById('modal-detail')?.open === true",
     ),
     (
-        "dx_app",
+        "dxapp",
         "modal-fb",
         "() => nav('run')",
         "() => openModal('modal-fb')",
         "() => document.getElementById('modal-fb')?.open === true",
     ),
     (
-        "dx_app",
+        "dxapp",
         "modal-imgpreview",
         "() => {}",
         "() => openModal('modal-imgpreview')",
         "() => document.getElementById('modal-imgpreview')?.open === true",
     ),
     (
-        "dx_planner",
+        "dxedgeguide",
         "detail-panel",
         "() => {}",
         """() => {
@@ -153,22 +153,22 @@ MODAL_SCENARIOS: list[tuple[str, str, str, str, str]] = [
 
 
 def _wait_module_ready(page, module: str) -> None:
-    if module == "dx_app":
+    if module == "dxapp":
         page.wait_for_function("() => typeof nav === 'function'", timeout=20000)
         page.wait_for_function("() => typeof openModal === 'function'", timeout=20000)
-    elif module == "dx_stream":
+    elif module == "dxstream":
         page.wait_for_function(
             "() => typeof DXStream !== 'undefined' && typeof DXStream.nav === 'function'",
             timeout=20000,
         )
-    elif module == "dx_planner":
+    elif module == "dxedgeguide":
         page.wait_for_function("() => typeof PlannerWorkspace !== 'undefined'", timeout=20000)
     elif module == "launcher":
         page.wait_for_function(
             "() => typeof showSdkLibrary === 'function' && typeof openPlatformInfo === 'function'",
             timeout=20000,
         )
-    elif module == "dx_modelzoo":
+    elif module == "dxmodelzoo":
         page.wait_for_function("() => typeof renderDetailPage === 'function'", timeout=20000)
 
 
@@ -200,7 +200,7 @@ def test_modal_state_has_no_document_overflow(
                 page.evaluate(pre_js)
                 page.wait_for_timeout(700)
 
-            if module == "dx_stream" and "models" in pre_js:
+            if module == "dxstream" and "models" in pre_js:
                 page.wait_for_function(
                     "() => Array.isArray(DXStream._allModels) && DXStream._allModels.length > 0",
                     timeout=20000,

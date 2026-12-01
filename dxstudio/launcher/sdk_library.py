@@ -7,7 +7,7 @@ sdk-library-data.json is a hand-picked list (drawer, section, title). That struc
 - a file appears only once per section
 - a new md in a ``docs`` folder that already has registered docs joins that section on its own (title from the
   first ``#`` line). Agent instruction files (CLAUDE, AGENTS, copilot) are not docs.
-- pymdownx snippets (``--8<-- "file"``) are expanded — some docs, like dx_app's change log, are just that one line.
+- pymdownx snippets (``--8<-- "file"``) are expanded — some docs, like dxapp's change log, are just that one line.
 
 Contract: tests/launcher/test_sdk_library_live.py
 """
@@ -67,7 +67,7 @@ def augment(data: dict, suite_root) -> dict:
                     continue
                 for md in sorted(folder.glob("*.md")):
                     rel = f"{d}/{md.name}"
-                    # A broken symlink is not a doc (dx_stream's docs/RELEASE_NOTES.md is a dangling link)
+                    # A broken symlink is not a doc (dxstream's docs/RELEASE_NOTES.md is a dangling link)
                     if rel in registered or _NOT_DOCS.match(md.name) or not md.is_file():
                         continue
                     registered.add(rel)

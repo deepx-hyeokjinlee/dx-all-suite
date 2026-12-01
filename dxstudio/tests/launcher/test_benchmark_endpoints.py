@@ -1,7 +1,7 @@
-"""tests/launcher/test_benchmark_endpoints.py — dx_benchmark thin-viewer server contract.
+"""tests/launcher/test_benchmark_endpoints.py — dxbenchmark thin-viewer server contract.
 
 server.py must serve the bundled dataset.json byte-for-byte and must never
-import dx_benchmark.core.* (all runtime aggregation is dropped; the studio
+import dxbenchmark.core.* (all runtime aggregation is dropped; the studio
 is a pure viewer over the bundled snapshot).
 """
 import importlib
@@ -15,14 +15,14 @@ from pathlib import Path
 import pytest
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_DATASET_PATH = _REPO_ROOT / "dx_benchmark" / "dataset.json"
+_DATASET_PATH = _REPO_ROOT / "dxbenchmark" / "dataset.json"
 
 
 @pytest.fixture
 def benchmark_server():
-    """Start dx_benchmark.server's handler on an ephemeral port, self-contained."""
-    sys.modules.pop("dx_benchmark.server", None)
-    server_module = importlib.import_module("dx_benchmark.server")
+    """Start dxbenchmark.server's handler on an ephemeral port, self-contained."""
+    sys.modules.pop("dxbenchmark.server", None)
+    server_module = importlib.import_module("dxbenchmark.server")
     srv = server_module.create_server(port=0)
     port = srv.server_address[1]
     thread = threading.Thread(target=srv.serve_forever, daemon=True)
@@ -42,22 +42,22 @@ def test_dataset_served_matches_bundled_file_bytes(benchmark_server):
 
 
 def test_no_core_import():
-    """Importing dx_benchmark.server must never pull in dx_benchmark.core.*."""
+    """Importing dxbenchmark.server must never pull in dxbenchmark.core.*."""
     for mod_name in list(sys.modules):
-        if mod_name == "dx_benchmark.server" or mod_name.startswith("dx_benchmark.core"):
+        if mod_name == "dxbenchmark.server" or mod_name.startswith("dxbenchmark.core"):
             sys.modules.pop(mod_name, None)
-    importlib.import_module("dx_benchmark.server")
-    assert not any(m.startswith("dx_benchmark.core") for m in sys.modules)
+    importlib.import_module("dxbenchmark.server")
+    assert not any(m.startswith("dxbenchmark.core") for m in sys.modules)
 
 
 def test_config_served_static_no_core_import(benchmark_server):
-    """/api/config must return a static dict without touching dx_benchmark.core.*."""
+    """/api/config must return a static dict without touching dxbenchmark.core.*."""
     body = urllib.request.urlopen(benchmark_server + "/api/config", timeout=5).read()
     payload = json.loads(body)
     for key in ("model_dir", "video_dir", "results_dir", "cooldown_temp",
                 "wait_interval", "iterations", "warmup", "fps_threshold"):
         assert key in payload
-    assert not any(m.startswith("dx_benchmark.core") for m in sys.modules)
+    assert not any(m.startswith("dxbenchmark.core") for m in sys.modules)
 
 
 def test_config_post_returns_501(benchmark_server):

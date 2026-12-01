@@ -1,7 +1,7 @@
-"""Shared catalog *parsers* used by both dx_app and dx_modelzoo.
+"""Shared catalog *parsers* used by both dxapp and dxmodelzoo.
 
-dx_app and dx_modelzoo keep genuinely different views over the parsed catalog
-data (dx_app wants a lightweight id -> file map; dx_modelzoo wants rich UI
+dxapp and dxmodelzoo keep genuinely different views over the parsed catalog
+data (dxapp wants a lightweight id -> file map; dxmodelzoo wants rich UI
 metadata) — this module is the home for only the parsing logic that was
 literally copy-drifted across the two apps, not a merged "catalog API".
 """
@@ -33,12 +33,12 @@ def parse_test_models_conf(conf_path):
         model_name = parts[0].strip()
         category = parts[1].strip()
         model_file = parts[2].strip()
-        # Per-model dx_app layout: family<TAB>task<TAB>model_file<TAB>variant. Column 1 is the family (shared by
+        # Per-model dxapp layout: family<TAB>task<TAB>model_file<TAB>variant. Column 1 is the family (shared by
         # several lines); the model is the variant in column 4 (the .dxnn name).
         variant = parts[3].strip() if len(parts) > 3 else ""
         if variant:
             # Registry aliases (deit_base384_distilled → deit_base_distilled_2) share a variant and give two
-            # conf lines; keep one line per model so the Model Zoo does not list it twice.
+            # conf lines; keep one line per model so the dxmodelzoo does not list it twice.
             if variant in seen_variants:
                 continue
             seen_variants.add(variant)

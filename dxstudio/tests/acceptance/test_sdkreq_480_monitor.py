@@ -1,4 +1,4 @@
-"""SDKREQ-480 [Monitor] NPU and system monitoring — DX Monitor inside a real ./launcher.sh studio.
+"""SDKREQ-480 [Monitor] NPU and system monitoring — dxmonitor inside a real ./launcher.sh studio.
 
 On a board with a DX-M1 the telemetry is real (no mock banner). The no-NPU and degraded-connection
 states are shown by answering the monitor's own API calls from the test.
@@ -17,8 +17,8 @@ MODES = ["cm-temp", "cm-volt", "cm-clock", "cm-dram", "cm-util", "cm-ctemp", "cm
 def _monitor(pages, page=None):
     page = page or pages.new("/")
     wait_home(page)
-    page.evaluate("() => DXLauncher.launch('dx_monitor')")
-    return page, module_frame(page, "dx_monitor", ready="#chart-mode-btns")
+    page.evaluate("() => DXLauncher.launch('dxmonitor')")
+    return page, module_frame(page, "dxmonitor", ready="#chart-mode-btns")
 
 
 def test_six_time_ranges_switch_the_chart_window(pages):
@@ -53,7 +53,7 @@ def test_npu_topology_system_info_and_runtime_event_log(pages):
 
 def test_real_npu_telemetry_streams_over_sse_without_a_mock_banner(pages, studio):
     need("npu")
-    status, headers, body = http_get(studio.base + "/dx_monitor/api/hw_status", headers={"Sec-Fetch-Dest": "empty"})
+    status, headers, body = http_get(studio.base + "/dxmonitor/api/hw_status", headers={"Sec-Fetch-Dest": "empty"})
     hw = json.loads(body)
     assert hw.get("npus"), hw
     assert (hw.get("telemetry") or {}).get("source_mode") == "real", hw.get("telemetry")

@@ -70,7 +70,7 @@ def _state(page):
 
 
 def test_no_stale_spotlight_while_polling_for_a_missing_target(page):
-    server, port = start_module_server("dx_modelzoo")
+    server, port = start_module_server("dxmodelzoo")
     try:
         page.goto(f"http://127.0.0.1:{port}/", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_function("() => window._dxTutorial", timeout=20000)
@@ -101,7 +101,7 @@ def test_no_stale_spotlight_while_polling_for_a_missing_target(page):
 
 def test_anchored_steps_are_unaffected(page):
     """A step whose target is found on the first lookup keeps the direct path (no tooltip flicker)."""
-    server, port = start_module_server("dx_modelzoo")
+    server, port = start_module_server("dxmodelzoo")
     try:
         page.goto(f"http://127.0.0.1:{port}/", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_function("() => window._dxTutorial", timeout=20000)

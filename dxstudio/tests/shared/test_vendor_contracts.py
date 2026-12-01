@@ -47,7 +47,7 @@ class TestChartVendorFile(unittest.TestCase):
 
 
 class TestMermaidVendorFile(unittest.TestCase):
-    """mermaid.min.js — Agent Dev markdown diagrams."""
+    """mermaid.min.js — dxagent markdown diagrams."""
 
     mermaid_path = VENDOR_DIR / "mermaid.min.js"
 

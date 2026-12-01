@@ -1,7 +1,7 @@
 """Studio never runs the SDK's sample download scripts (SR-847 / SR-848).
 
-dx_stream's setup_sample_models.sh ignores a failed mkdir and reports it as a download failure
-(SR-847); dx_app's download_models.py writes straight to the final path, so an interrupted run
+dxstream's setup_sample_models.sh ignores a failed mkdir and reports it as a download failure
+(SR-847); dxapp's download_models.py writes straight to the final path, so an interrupted run
 leaves a truncated model that a re-run skips (SR-848). Both are SDK scripts that are already
 being released, so Studio installs samples itself (shared/asset_setup.py over
 shared/atomic_download.py) and reads those scripts only as declarations. This pins that no

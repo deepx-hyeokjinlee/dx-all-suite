@@ -28,7 +28,7 @@ def _maybe_sync_knowledge():
 class ChatEngine:
     def __init__(self, app_name: str, context_callback=None, fallback_rules=None):
         """
-        app_name: "dx_app", "dx_stream", "dx_modelzoo", "dx_compiler", etc.
+        app_name: "dxapp", "dxstream", "dxmodelzoo", "dxcompiler", etc.
         context_callback: callable returning dict (runtime context for prompt)
         fallback_rules: list of (keywords, response) tuples for app-specific fallback
         """

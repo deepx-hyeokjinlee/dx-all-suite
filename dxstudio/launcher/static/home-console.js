@@ -3,7 +3,7 @@
  * Runs an agent from the front door without leaving the page.
  *
  * It adds no way to run an agent. The launcher already reverse proxies
- * dx_agent_dev at /agent/, so this calls the endpoints the module itself calls
+ * dxagent at /agent/, so this calls the endpoints the module itself calls
  * — same adapters, same effort levels, same targets. If the module's API moves,
  * this follows for free. What is new is only the layout.
  *
@@ -68,10 +68,10 @@
     return turn;
   }
 
-  /* One turn's text is one block, merged by the same rule as Agent Dev (console.js applyAssistantText):
+  /* One turn's text is one block, merged by the same rule as dxagent (console.js applyAssistantText):
      final replaces, delta appends, otherwise a longer text replaces (cumulative snapshot) and a shorter
      one appends. A paragraph per message scattered the pieces and broke line breaks, lists and headings.
-     Rendered with the same renderer as Agent Dev (shared/static/markdown_render.js), once per frame. */
+     Rendered with the same renderer as dxagent (shared/static/markdown_render.js), once per frame. */
   function _say(text, ev) {
     if (!text) return;
     if (!_turn) _turn = _newTurn();
@@ -292,7 +292,7 @@
     _ended = '';
     _failed = false;
     _setBusy(true);
-    fetch('/agent/api/agent/run', {
+    fetch('/dxagent/api/agent/run', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -310,19 +310,19 @@
       })
     }).then(function (resp) {
       if (!resp.ok || !resp.body) {
-        _error(_t('Could not reach DX Agent Dev') + ' (HTTP ' + resp.status + ')');
+        _error(_t('Could not reach dxagent') + ' (HTTP ' + resp.status + ')');
         _finish(false);
         return;
       }
       _consume(resp);
     }).catch(function () {
-      _error(_t('Could not reach DX Agent Dev'));
+      _error(_t('Could not reach dxagent'));
       _finish(false);
     });
   }
 
   function stop() {
-    fetch('/agent/api/agent/cancel', { method: 'POST' }).catch(function () {});
+    fetch('/dxagent/api/agent/cancel', { method: 'POST' }).catch(function () {});
     _finish(false);
   }
 
@@ -355,7 +355,7 @@
   /* On open, attach to a run that is already going. Otherwise, after leaving home and
      coming back, the work would look lost even though the server still holds the run. */
   function attachIfRunning() {
-    return fetch('/agent/api/agent/status').then(function (r) { return r.json(); })
+    return fetch('/dxagent/api/agent/status').then(function (r) { return r.json(); })
       .then(function (st) {
         if (!st || !st.run_id || st.run_done) return false;
         var view = $('homeWork');
@@ -372,7 +372,7 @@
         _showReply(false);
         _turn = null; _turns = []; _ended = ''; _failed = false; _follow = true;
         _setBusy(true);
-        return fetch('/agent/api/agent/run/events?from=0').then(function (resp) {
+        return fetch('/dxagent/api/agent/run/events?from=0').then(function (resp) {
           if (!resp.ok || !resp.body) { _finish(false); return false; }
           _consume(resp);
           return true;
@@ -445,7 +445,7 @@
       openModule.addEventListener('click', function () {
         /* A full navigation drops the stream; the run itself is held by the server.
            Moving inside the shell switches the view instantly. */
-        var path = '/agent/#ask=' + encodeURIComponent($('workAsk').textContent || '');
+        var path = '/dxagent/#ask=' + encodeURIComponent($('workAsk').textContent || '');
         if (ns.homeLeaveTo) { ns.homeLeaveTo(path); return; }
         window.location.assign(path);
       });

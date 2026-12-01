@@ -21,7 +21,7 @@ def test_a_module_server_exits_promptly_on_sigterm(tmp_path):
     # repo root on PYTHONPATH, as launcher/launcher.py starts its servers
     env = dict(os.environ, DX_PORT_FILE=str(port_file), PYTHONUNBUFFERED="1",
                PYTHONPATH=str(ROOT) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""))
-    proc = subprocess.Popen([sys.executable, str(ROOT / "dx_planner" / "server.py"), "--port", "0", "--no-browser"],
+    proc = subprocess.Popen([sys.executable, str(ROOT / "dxedgeguide" / "server.py"), "--port", "0", "--no-browser"],
                             cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         deadline = time.monotonic() + 20

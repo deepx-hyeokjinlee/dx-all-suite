@@ -9,7 +9,7 @@ manifest so we regenerate only when sources change (lazy resync on startup / man
 (MEMORY.md, common_pitfalls, performance_patterns, …), not customer-facing SDK reference, so they
 must not leak into the shipped chatbot knowledge.
 
-Self-contained (stdlib only); no dependency on dx_agent_dev.
+Self-contained (stdlib only); no dependency on dxagent.
 """
 from __future__ import annotations
 

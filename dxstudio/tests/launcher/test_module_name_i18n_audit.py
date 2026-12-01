@@ -11,20 +11,16 @@ ROOT = Path(__file__).resolve().parents[2]
 LAUNCHER = ROOT / "launcher" / "static"
 REQUIRED_LANGS = ("en", "ko", "ja", "zh-CN", "zh-TW", "es")
 
-# Top-bar nav tabs and status-dot abbreviations stay English for all UI languages.
-# The strip carries eleven tabs and, at 1440, exactly 939px to put them in.
-# "DX " was 25px per tab of nothing — everything on this row is DX, and each
-# module's own chrome renders the brand separately ("DX | Stream"). The home's
-# module list already used the short names; the strip now agrees with it.
+# Module names stay identical across languages, navigation, status and page headers.
 ENGLISH_NAV_TAB_LABELS = {
-    "app": "App",
-    "stream": "Stream",
-    "zoo": "Model Zoo",
-    "compiler": "Compiler",
-    "planner": "EdgeGuide",
-    "benchmark": "Benchmark",
-    "dx_monitor": "Monitor",
-    "agent": "Agent Dev",
+    "app": "dxapp",
+    "stream": "dxstream",
+    "zoo": "dxmodelzoo",
+    "compiler": "dxcompiler",
+    "planner": "dxedgeguide",
+    "benchmark": "dxbenchmark",
+    "dxmonitor": "dxmonitor",
+    "agent": "dxagent",
     "sdk-library": "SDK Library",
     "about": "About",
 }
@@ -79,10 +75,10 @@ def test_nav_tab_labels_do_not_use_runtime_localization(frame_js: str):
 
 def test_status_dot_labels_are_english_fixed(frame_js: str):
     for label_id, expected in (
-        ("statusLabelZoo", "Zoo"),
-        ("statusLabelCompiler", "Compiler"),
-        ("statusLabelBenchmark", "Benchmark"),
-        ("statusLabelMonitor", "Monitor"),
+        ("statusLabelZoo", "dxmodelzoo"),
+        ("statusLabelCompiler", "dxcompiler"),
+        ("statusLabelBenchmark", "dxbenchmark"),
+        ("statusLabelMonitor", "dxmonitor"),
     ):
         assert f"{label_id}: '{expected}'" in frame_js or f'{label_id}: "{expected}"' in frame_js, (
             f"{label_id} must stay English-fixed"
@@ -94,19 +90,19 @@ def test_status_dot_labels_are_english_fixed(frame_js: str):
 
 def test_prohibited_module_name_patterns_removed(frame_js: str):
     combined = frame_js + _read("launcher/static/tutorial.js") + _read("launcher/static/sdk-tutorial.js")
-    combined += _read("dx_modelzoo/templates/index.html")
+    combined += _read("dxmodelzoo/templates/index.html")
     for bad in PROHIBITED_PATTERNS:
         assert bad not in combined, f"prohibited pattern still present: {bad!r}"
 
 
-def test_model_zoo_brand_name_uses_official_spacing():
-    html = _read("dx_modelzoo/templates/index.html")
-    assert "name: 'Model Zoo'" in html or 'name: "Model Zoo"' in html
+def test_model_zoo_brand_name_uses_standard_name():
+    html = _read("dxmodelzoo/templates/index.html")
+    assert "name: 'dxmodelzoo'" in html or 'name: "dxmodelzoo"' in html
 
 
 def test_model_zoo_explorer_keeps_product_name_in_all_langs():
-    catalog = _read("dx_modelzoo/static/js/i18n-dict-catalog.js")
-    block = re.search(r"'DX Model Zoo Explorer':\s*\{(?P<body>[^}]+)\}", catalog, re.S)
+    catalog = _read("dxmodelzoo/static/js/i18n-dict-catalog.js")
+    block = re.search(r"'dxmodelzoo Explorer':\s*\{(?P<body>[^}]+)\}", catalog, re.S)
     assert block
     body = block.group("body")
     for lang in REQUIRED_LANGS:
@@ -114,7 +110,7 @@ def test_model_zoo_explorer_keeps_product_name_in_all_langs():
     for lang in REQUIRED_LANGS:
         value = re.search(rf"['\"]?{re.escape(lang)}['\"]?\s*:\s*'([^']*)'", body)
         assert value, lang
-        assert "Model Zoo" in value.group(1), f"{lang} explorer title must keep Model Zoo product name"
+        assert "dxmodelzoo" in value.group(1), f"{lang} explorer title must keep dxmodelzoo product name"
 
 
 def test_about_deepx_loading_copy_localized():
@@ -161,14 +157,14 @@ def test_about_view_uses_shared_brand():
 
 def test_dx_brand_subtitles_have_six_langs_for_core_modules():
     modules = (
-        "dx_app/templates/index.html",
-        "dx_stream/templates/index.html",
-        "dx_modelzoo/templates/index.html",
-        "dx_compiler/templates/base.html",
-        "dx_planner/templates/index.html",
-        "dx_benchmark/templates/index.html",
-        "dx_monitor/templates/index.html",
-        "dx_agent_dev/templates/index.html",
+        "dxapp/templates/index.html",
+        "dxstream/templates/index.html",
+        "dxmodelzoo/templates/index.html",
+        "dxcompiler/templates/base.html",
+        "dxedgeguide/templates/index.html",
+        "dxbenchmark/templates/index.html",
+        "dxmonitor/templates/index.html",
+        "dxagent/templates/index.html",
     )
     for rel in modules:
         html = _read(rel)

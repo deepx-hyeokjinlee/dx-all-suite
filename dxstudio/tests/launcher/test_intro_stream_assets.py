@@ -1,6 +1,6 @@
 """Assets for the intro Stream scene: 16 channels of real video and real detections from a DX-M1.
 
-Frames come from DEEPX's official sample videos, and the boxes are the result of the official Model Zoo
+Frames come from DEEPX's official sample videos, and the boxes are the result of the official dxmodelzoo
 yolov5-s 320 on a DX-M1 (`scripts/bake_intro_stream.py`). This checks that the baked outputs keep the shape the
 screen relies on, with no debug traces (scores).
 """

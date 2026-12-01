@@ -7,7 +7,7 @@ it cannot catch "the header lost its border" or "the hub tiles shifted 20px".
 Each module's landing page is screenshotted at a fixed viewport and compared to a
 committed baseline. Determinism was measured, not assumed — with a fresh context
 per capture, reduced motion, animations disabled and the tutorial TOC closed, all
-nine modules reproduce byte-identically (0 changed pixels) except dx_monitor, whose
+nine modules reproduce byte-identically (0 changed pixels) except dxmonitor, whose
 live telemetry is masked.
 
 Baselines are HOST-SPECIFIC (font rendering differs across machines), so this suite
@@ -134,7 +134,7 @@ def test_axes_cover_every_module_theme_and_locale():
     from tests.visual.baseline_spec import LOCALES, THEMES
 
     assert len(_AXES) == len(SPECS) * len(THEMES) * len(LOCALES)
-    assert ("dx_app", "light", "es") in _AXES
+    assert ("dxapp", "light", "es") in _AXES
 
 
 @pytest.mark.visual

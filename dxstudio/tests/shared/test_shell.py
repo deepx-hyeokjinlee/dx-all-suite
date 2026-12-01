@@ -24,7 +24,7 @@ def test_every_module_has_an_icon_and_an_absolute_path(m):
 def test_rail_marks_the_active_module_only_once():
     html = render_rail("app")
     assert html.count('aria-current="page"') == 1
-    assert 'href="/app/"' in html
+    assert 'href="/dxapp/"' in html
 
 
 def test_rail_renders_all_modules_plus_a_hub_link():
@@ -41,7 +41,7 @@ def test_rail_rejects_an_unknown_module():
 
 
 def test_header_carries_brand_page_name_and_toolbar_slot():
-    html = render_header("DX App", "Run Inference")
+    html = render_header("dxapp", "Run Inference")
     assert 'id="dxBrand"' in html, "brand.js가 마운트할 자리가 필요하다"
     assert 'class="dx-brand-slot"' in html
     assert "Run Inference" in html
@@ -53,13 +53,13 @@ def test_header_carries_brand_page_name_and_toolbar_slot():
 
 def test_header_does_not_print_the_module_name_twice():
     """brand.js inserts the name, so a header that also prints it shows it twice."""
-    html = render_header("DX App", "Run Inference")
-    assert html.count("DX App") == 1, "aria-label 한 번만 나와야 한다"
-    assert 'aria-label="DX App"' in html
+    html = render_header("dxapp", "Run Inference")
+    assert html.count("dxapp") == 1, "aria-label 한 번만 나와야 한다"
+    assert 'aria-label="dxapp"' in html
 
 
 def test_header_escapes_untrusted_page_titles():
-    html = render_header("DX App", '<img src=x onerror="alert(1)">')
+    html = render_header("dxapp", '<img src=x onerror="alert(1)">')
     assert "<img" not in html
     assert "&lt;img" in html
 
@@ -87,7 +87,7 @@ def test_rendered_markup_has_no_emoji():
     """Emoji render differently per OS and cannot be sized or coloured."""
     html = (
         render_rail("app")
-        + render_header("DX App", "Run")
+        + render_header("dxapp", "Run")
         + render_tabs([("setup", "Setup", "setup")], active="setup")
     )
     found = re.findall(r"[\U0001F300-\U0001FAFF]", html)
@@ -96,6 +96,6 @@ def test_rendered_markup_has_no_emoji():
 
 def test_rendered_markup_references_only_sprite_icons():
     """Inline paths scattered around would let the icons drift apart again."""
-    html = render_rail("app") + render_header("DX App", "Run")
+    html = render_rail("app") + render_header("dxapp", "Run")
     assert "<path" not in html
     assert html.count("/static/shared/dx-icons.svg#") == html.count("<use ")

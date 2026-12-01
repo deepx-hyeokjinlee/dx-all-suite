@@ -21,34 +21,34 @@ DOC_OVERFLOW_JS = """(zoom) => {
 
 # module, label, setup_js, wait_selector
 AUDIT_SCENARIOS: list[tuple[str, str, str, str]] = [
-    # 1 DX App — all nav pages
+    # 1 dxapp — all nav pages
     *[
-        ("dx_app", f"page:{p}", f"() => nav('{p}')", f"#page-{p}.active")
+        ("dxapp", f"page:{p}", f"() => nav('{p}')", f"#page-{p}.active")
         for p in ("setup", "models", "run", "bench", "compare", "modelzoo", "graph", "lab", "outputs", "reference")
     ],
-    # 2 DX Stream
+    # 2 dxstream
     *[
-        ("dx_stream", f"page:{p}", f"() => DXStream.nav('{p}')", f"#page-{p}.active")
+        ("dxstream", f"page:{p}", f"() => DXStream.nav('{p}')", f"#page-{p}.active")
         for p in ("setup", "dashboard", "demo", "pipeline", "models", "elements", "custom", "reference")
     ],
-    # 3 Model Zoo
-    ("dx_modelzoo", "entry", "() => {}", "body"),
+    # 3 dxmodelzoo
+    ("dxmodelzoo", "entry", "() => {}", "body"),
     # 4 Compiler
-    ("dx_compiler", "entry", "() => {}", "main"),
-    ("dx_compiler", "explorer", "() => document.getElementById('explorer-toggle')?.click()", "#explorer-panel"),
-    # 5 EdgeGuide
-    ("dx_planner", "entry", "() => {}", "#plannerWorkspace"),
-    ("dx_planner", "methodology", "() => document.querySelector('[data-open-methodology]')?.click()", "#methodologyDialog[open]"),
-    ("dx_planner", "priority-step2", "() => document.getElementById('btnSetupNext')?.click()", "#requirementsStep2"),
+    ("dxcompiler", "entry", "() => {}", "main"),
+    ("dxcompiler", "explorer", "() => document.getElementById('explorer-toggle')?.click()", "#explorer-panel"),
+    # 5 dxedgeguide
+    ("dxedgeguide", "entry", "() => {}", "#plannerWorkspace"),
+    ("dxedgeguide", "methodology", "() => document.querySelector('[data-open-methodology]')?.click()", "#methodologyDialog[open]"),
+    ("dxedgeguide", "priority-step2", "() => document.getElementById('btnSetupNext')?.click()", "#requirementsStep2"),
     # 6 Benchmark
     *[
-        ("dx_benchmark", f"tab:{t}", f"() => BenchApp.switchTab('{t}')", f"#tab-{t}.active")
+        ("dxbenchmark", f"tab:{t}", f"() => BenchApp.switchTab('{t}')", f"#tab-{t}.active")
         for t in ("dashboard", "results", "settings")
     ],
     # 7 Monitor
-    ("dx_monitor", "entry", "() => {}", ".monitor-main"),
-    # 8 Agent Dev
-    ("dx_agent_dev", "entry", "() => {}", ".agent-layout"),
+    ("dxmonitor", "entry", "() => {}", ".monitor-main"),
+    # 8 dxagent
+    ("dxagent", "entry", "() => {}", ".agent-layout"),
     # 9 SDK Library (launcher)
     ("launcher", "sdk-library", "() => { sessionStorage.setItem('dx-splash-seen','1'); showSdkLibrary(); }", "#sdk-library-view.visible"),
     ("launcher", "sdk-cabinet", "() => { sessionStorage.setItem('dx-splash-seen','1'); showSdkLibrary(); setTimeout(()=>document.querySelector('.sdk-toggle-btn[data-mode=\"cabinet\"]')?.click(),400); }", ".cabinet-drawers"),
@@ -74,12 +74,12 @@ def test_module_state_has_no_document_overflow(module: str, label: str, setup_js
             # boot gate never clears headless and gated views stay hidden. Clear it for the audit.
             if module == "launcher":
                 page.evaluate("() => document.documentElement.classList.remove('launcher-boot-pending')")
-            if module == "dx_app":
+            if module == "dxapp":
                 page.wait_for_function("() => typeof nav === 'function'", timeout=20000)
                 page.wait_for_function("() => typeof S !== 'undefined' && Array.isArray(S.models)", timeout=20000)
-            elif module == "dx_stream":
+            elif module == "dxstream":
                 page.wait_for_function("() => typeof DXStream !== 'undefined' && typeof DXStream.nav === 'function'", timeout=20000)
-            elif module == "dx_benchmark":
+            elif module == "dxbenchmark":
                 page.wait_for_function("() => typeof BenchApp !== 'undefined' && typeof BenchApp.switchTab === 'function'", timeout=20000)
             elif module == "launcher":
                 page.wait_for_function(

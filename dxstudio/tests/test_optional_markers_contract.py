@@ -166,7 +166,7 @@ class TestI18nAttributeMarkers:
     """test_shared_i18n_behavior_runtime must carry the requires_node marker."""
 
     def test_runtime_function_has_requires_node(self):
-        filepath = TESTS_DIR / "dx_stream" / "test_i18n_attributes.py"
+        filepath = TESTS_DIR / "dxstream" / "test_i18n_attributes.py"
         markers = _get_effective_function_marker_list(filepath, "test_shared_i18n_behavior_runtime")
         assert markers.count("requires_node") == 1, (
             f"test_shared_i18n_behavior_runtime must have exactly one requires_node marker, found: {markers}"
@@ -211,7 +211,7 @@ class TestModelzooVirtualizedPerformanceMarkers:
 
 
 class TestBenchmarkMarkers:
-    """The dx_stream/benchmark test modules must carry the requires_dx_runtime marker."""
+    """The dxstream/benchmark test modules must carry the requires_dx_runtime marker."""
 
     BENCHMARK_FILES = [
         "test_config_expansion.py",
@@ -223,7 +223,7 @@ class TestBenchmarkMarkers:
 
     @pytest.mark.parametrize("filename", BENCHMARK_FILES)
     def test_benchmark_module_has_requires_dx_runtime(self, filename):
-        filepath = TESTS_DIR / "dx_stream" / "benchmark" / filename
+        filepath = TESTS_DIR / "dxstream" / "benchmark" / filename
         markers = _get_module_marker_list(filepath)
         assert markers.count("requires_dx_runtime") == 1, (
             f"benchmark/{filename} must have exactly one requires_dx_runtime in pytestmark, found: {markers}"
@@ -231,7 +231,7 @@ class TestBenchmarkMarkers:
 
     @pytest.mark.parametrize("filename", BENCHMARK_FILES)
     def test_benchmark_module_preserves_skipif(self, filename):
-        filepath = TESTS_DIR / "dx_stream" / "benchmark" / filename
+        filepath = TESTS_DIR / "dxstream" / "benchmark" / filename
         markers = _get_module_markers(filepath)
         assert "skipif" in markers, (
             f"benchmark/{filename} must still have skipif in pytestmark, found: {markers}"

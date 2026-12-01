@@ -1,9 +1,9 @@
-"""The two names of a task key — the dx_app per-model layout key and the legacy key.
+"""The two names of a task key — the dxapp per-model layout key and the legacy key.
 
 The per-model layout names task folders after dx-modelzoo (22 → 28 tasks): 7 tasks are renamed and 7 are new. The
 studio's task tables (label · icon · default input · image-only · result notes) are looked up by key, so this module
 pairs the names and a value written under one name is also found under the other. The tables themselves stay in
-``dx_modelzoo/core/config.py`` (CATEGORIES).
+``dxmodelzoo/core/config.py`` (CATEGORIES).
 
 ``ppu`` is a group of models, not a task — the per-model layout spreads it over ``object_detection/yolo_ppu`` and
 similar, so it has no new key.
@@ -23,7 +23,7 @@ LEGACY_TO_TASK = {
 }
 TASK_TO_LEGACY = {v: k for k, v in LEGACY_TO_TASK.items()}
 
-# Labels the publish page uses that are not runtime category keys (dx_modelzoo CATEGORIES / dx-runtime layout).
+# Labels the publish page uses that are not runtime category keys (dxmodelzoo CATEGORIES / dx-runtime layout).
 PUBLISH_TO_RUNTIME = {
     "face_landmark_detection": "face_landmark",
     "face_attribute_recognition": "face_attribute",

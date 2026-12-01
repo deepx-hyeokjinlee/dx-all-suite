@@ -299,7 +299,7 @@
         <h4 class="about-sdk-howto-title">${T({en:'How to Use DXNN SDK', ko:'DXNN SDK 사용법', ja:'DXNN SDKの使い方', 'zh-CN':'DXNN SDK 使用方法', 'zh-TW':'DXNN SDK 使用方法', es:'Cómo usar el DXNN SDK'})}</h4>
         ${t.sdk.prebuiltSteps ? `
         <div class="about-sdk-flow">
-          <div class="about-sdk-flow-label">${T({en:'Pre-Built — start from DX Model Zoo', ko:'사전 구축 — DX Model Zoo에서 시작', ja:'ビルド済み — DX Model Zooから開始', 'zh-CN':'预构建 — 从 DX Model Zoo 开始', 'zh-TW':'預建 — 從 DX Model Zoo 開始', es:'Prediseñado — desde DX Model Zoo'})}</div>
+          <div class="about-sdk-flow-label">${T({en:'Pre-Built — start from dxmodelzoo', ko:'사전 구축 — dxmodelzoo에서 시작', ja:'ビルド済み — dxmodelzooから開始', 'zh-CN':'预构建 — 从 dxmodelzoo 开始', 'zh-TW':'預建 — 從 dxmodelzoo 開始', es:'Prediseñado — desde dxmodelzoo'})}</div>
           <div class="about-sdk-flow-row">
             ${t.sdk.prebuiltSteps.map(s => `
               <div class="sdk-flow-card">

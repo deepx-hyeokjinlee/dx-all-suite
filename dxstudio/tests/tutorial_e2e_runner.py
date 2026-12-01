@@ -91,7 +91,7 @@ def analyze_step(metrics: dict[str, Any]) -> list[tuple[str, str]]:
     if selector:
         if metrics.get("floating"):
             # Floating is expected for optional targets — controls that exist only in states the
-            # tutorial cannot create, such as a DX App connection or an installed model. A step
+            # tutorial cannot create, such as a dxapp connection or an installed model. A step
             # that does not declare it is still caught when it floats (no stale selectors slip by).
             if not metrics.get("optionalTarget"):
                 issues.append(("FLOATING_FALLBACK", f"target {selector!r} floating"))

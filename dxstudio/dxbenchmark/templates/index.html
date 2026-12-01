@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dxbenchmark</title>
+  <link rel="icon" type="image/svg+xml" href="/static/shared/favicons/dxbenchmark.svg">
+  <link rel="stylesheet" href="/static/shared/dx-fonts.css">
+  <link rel="stylesheet" href="/static/shared/dx-tokens.css">
+  <link rel="stylesheet" href="/static/shared/dx-semantic.css">
+  <link rel="stylesheet" href="/static/shared/dx-theme-light.css">
+  <link rel="stylesheet" href="/static/shared/dx-shell.css">
+  <link rel="stylesheet" href="/static/shared/dx-base.css">
+  <link rel="stylesheet" href="/static/shared/dx-utilities.css">
+  <link rel="stylesheet" href="/static/shared/dx-components.css">
+  <link rel="stylesheet" href="/static/shared/module-chrome.css">
+  <link rel="stylesheet" href="/static/shared/brand.css">
+  <link rel="stylesheet" href="/static/shared/tutorial.css">
+  <link rel="stylesheet" href="/static/shared/toolbar.css">
+  <link rel="stylesheet" href="/static/shared/chat-widget.css">
+  <link rel="stylesheet" href="/static/css/style.css?m=dxbenchmark">
+<script src="/static/shared/dx-theme.js"></script>
+<script src="/static/shared/dx-icon.js"></script>
+</head>
+<body>
+<div class="dx-shell">
+{{DX_SHELL_RAIL}}
+<div class="dx-shell-body">
+{{DX_SHELL_HEADER}}
+{{DX_SHELL_TABS}}
+<main class="dx-shell-main">
+    <div id="tab-dashboard" class="main-tab-content active"></div>
+    <div id="tab-results" class="main-tab-content"></div>
+    <div id="tab-settings" class="main-tab-content"></div>
+</main><!-- /dx-shell-main -->
+</div><!-- /dx-shell-body -->
+</div><!-- /dx-shell -->
+
+  <script src="/static/shared/markdown_render.js"></script>
+  <script src="/static/js/i18n.js?m=dxbenchmark"></script>
+  <script src="/static/shared/i18n.js"></script>
+  <script src="/static/shared/server-error-i18n.js"></script>
+  <script src="/static/shared/brand.js"></script>
+  <script>
+DXBrand.mount({
+  target: '#dxBrand',
+  name: 'dxbenchmark',
+  subtitle: {
+    ko: '성능 측정 도구',
+    en: 'Performance Analyzer',
+    es: 'Analizador de rendimiento',
+    ja: 'パフォーマンス測定ツール',
+    'zh-CN': '性能测试工具',
+    'zh-TW': '效能測試工具'
+  },
+  accent: 'var(--accent)'
+});
+  </script>
+  <script src="/static/shared/toolbar.js"></script>
+  <script src="/static/shared/dx-tabs.js"></script>
+  <script>
+    DXToolbar.init({ container: '.toolbar' });
+
+  </script>
+  <script src="/static/js/dashboard.js?m=dxbenchmark"></script>
+  <script src="/static/js/results.js?m=dxbenchmark"></script>
+  <script src="/static/js/settings.js?m=dxbenchmark"></script>
+  <script src="/static/js/app.js?m=dxbenchmark"></script>
+  <script src="/static/shared/tutorial-engine.js"></script>
+  <script src="/static/shared/tutorial-init.js"></script>
+  <script src="/static/js/tutorial.js?m=dxbenchmark"></script>
+  <script src="/static/shared/chat-widget.js"></script>
+  <script>DXChat.init({ appName: 'dxbenchmark' });</script>
+</body>
+</html>

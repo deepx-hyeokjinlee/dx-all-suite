@@ -117,7 +117,7 @@ def test_each_hero_chip_resolves(route, chip):
     assert got["routes"], f"the hero offers {chip!r} and the router cannot honour it"
 
 
-ZOO = [  # the Model Zoo's own catalogue calls the task "category"
+ZOO = [  # the dxmodelzoo's own catalogue calls the task "category"
     {"id": "yolo26n", "name": "YOLO26n", "category": "object_detection"},
     {"id": "scrfd500m", "name": "SCRFD500M", "category": "face_detection"},
     {"id": "yolov8n_seg", "name": "YOLOv8n-seg", "category": "instance_segmentation"},
@@ -147,7 +147,7 @@ def test_a_korean_source_word_is_read(route):
 
 
 def test_the_zoo_catalogue_counts_by_category(route):
-    """Model Zoo's catalog gives task as category; reading it is what makes 'Pick a model' appear."""
+    """dxmodelzoo's catalog gives task as category; reading it is what makes 'Pick a model' appear."""
     got = json.loads(route("segmentation", ZOO, DEMOS))
     models = [r for r in got["routes"] if r["kind"] == "models"]
     assert models and models[0]["count"] == 2, got["routes"]

@@ -13,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 STATIC = ROOT / "launcher" / "static"
 HTML = (STATIC / "index.html").read_text(encoding="utf-8")
-APPS = ["app", "stream", "zoo", "compiler", "benchmark", "planner", "dx_monitor", "agent"]
+APPS = ["app", "stream", "zoo", "compiler", "benchmark", "planner", "dxmonitor", "agent"]
 
 
 def _css() -> str:
@@ -46,7 +46,7 @@ def test_icon_glass_is_mixed_from_the_module_colour():
 
 # Tile module key → symbol in the shared sprite (same shapes as the rail and tabs).
 SYMBOL = {"app": "app", "stream": "stream", "zoo": "zoo", "compiler": "compiler", "benchmark": "bench",
-          "planner": "edge", "dx_monitor": "monitor", "agent": "agent"}
+          "planner": "edge", "dxmonitor": "monitor", "agent": "agent"}
 SPRITE = (ROOT / "shared" / "static" / "dx-icons.svg").read_text(encoding="utf-8")
 
 

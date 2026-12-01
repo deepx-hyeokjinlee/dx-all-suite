@@ -25,14 +25,14 @@ NEW = ["library", "globe", "theme", "graduation", "gear", "check", "alert", "x",
 MARKS = {"chev", "chevd", "dots", "check", "x", "external", "send", "refresh", "spinner", "search", "circle", "menu", "plus", "minus"}
 DOCUMENTS = [
     "launcher/static/index.html",
-    "dx_app/templates/index.html",
-    "dx_stream/templates/index.html",
-    "dx_modelzoo/templates/index.html",
-    "dx_compiler/templates/base.html",
-    "dx_benchmark/templates/index.html",
-    "dx_planner/templates/index.html",
-    "dx_monitor/templates/index.html",
-    "dx_agent_dev/templates/index.html",
+    "dxapp/templates/index.html",
+    "dxstream/templates/index.html",
+    "dxmodelzoo/templates/index.html",
+    "dxcompiler/templates/base.html",
+    "dxbenchmark/templates/index.html",
+    "dxedgeguide/templates/index.html",
+    "dxmonitor/templates/index.html",
+    "dxagent/templates/index.html",
 ]
 
 
@@ -121,11 +121,11 @@ def test_the_home_uses_the_sprite_for_its_glyphs():
 
 
 FAVICONS = {
-    "launcher/static/index.html": "launcher", "dx_app/templates/index.html": "dx_app",
-    "dx_stream/templates/index.html": "dx_stream", "dx_modelzoo/templates/index.html": "dx_modelzoo",
-    "dx_compiler/templates/base.html": "dx_compiler", "dx_benchmark/templates/index.html": "dx_benchmark",
-    "dx_planner/templates/index.html": "dx_planner", "dx_monitor/templates/index.html": "dx_monitor",
-    "dx_agent_dev/templates/index.html": "dx_agent_dev",
+    "launcher/static/index.html": "launcher", "dxapp/templates/index.html": "dxapp",
+    "dxstream/templates/index.html": "dxstream", "dxmodelzoo/templates/index.html": "dxmodelzoo",
+    "dxcompiler/templates/base.html": "dxcompiler", "dxbenchmark/templates/index.html": "dxbenchmark",
+    "dxedgeguide/templates/index.html": "dxedgeguide", "dxmonitor/templates/index.html": "dxmonitor",
+    "dxagent/templates/index.html": "dxagent",
 }
 
 

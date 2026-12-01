@@ -10,6 +10,7 @@ from typing import Callable, Mapping, Optional, Sequence
 from shared.runtime import installed_runtime_lib_dirs, runtime_python
 from shared.runtime_contract import ContractResult
 from shared.runtime_profile import ContractCheck, RuntimeDefinition
+from shared.module_names import MODULE_NAME_ALIASES
 
 
 DEFAULT_POSTPROCESS_DIR = Path("/usr/local/share/gstdxstream/lib")
@@ -210,18 +211,18 @@ def validate_base_runtime(
         _check(
             "gst.postprocess_directory",
             postprocess,
-            "Install the DX Stream postprocess libraries before activation.",
+            "Install the dxstream postprocess libraries before activation.",
             directory=True,
         ),
     ))
 
 
-# Which base-runtime contracts each inference module actually needs to launch. dx_stream is a
-# pure C++/GStreamer pipeline (no python inference venv); dx_app's python-variant demos need the
+# Which base-runtime contracts each inference module actually needs to launch. dxstream is a
+# pure C++/GStreamer pipeline (no python inference venv); dxapp's python-variant demos need the
 # venv. Splitting these lets one module's broken half not gate the other.
 _MODULE_CONTRACT_IDS = {
-    "dx_stream": frozenset({"gst.plugin", "gst.dxinfer", "gst.postprocess_directory"}),
-    "dx_app": frozenset({"app.python"}),
+    "dxstream": frozenset({"gst.plugin", "gst.dxinfer", "gst.postprocess_directory"}),
+    "dxapp": frozenset({"app.python"}),
 }
 
 
@@ -229,9 +230,9 @@ def validate_module_contracts(module: str, **validation_options: object) -> Cont
     """ContractResult of only the launch contracts the given module needs.
 
     Falls back to the full base-runtime result for unknown modules. Used by the launch gate so a
-    box with (say) a working Stream plugin but no python inference venv can still run dx_stream."""
+    box with (say) a working Stream plugin but no python inference venv can still run dxstream."""
     full = validate_base_runtime(**validation_options)
-    ids = _MODULE_CONTRACT_IDS.get(module)
+    ids = _MODULE_CONTRACT_IDS.get(MODULE_NAME_ALIASES.get(module, module))
     if ids is None:
         return full
     return ContractResult(tuple(c for c in full.checks if c.check_id in ids))

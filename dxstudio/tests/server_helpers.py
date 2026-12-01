@@ -13,15 +13,15 @@ from typing import Any
 
 
 _MODULE_FACTORIES: dict[str, str] = {
-    "dx_app": "dx_app.server",
-    "dx_agent_dev": "dx_agent_dev.server",
-    "dx_benchmark": "dx_benchmark.server",
-    "dx_compiler": "dx_compiler.server",
-    "dx_edge": "dx_edge.server",
-    "dx_modelzoo": "dx_modelzoo.server",
-    "dx_monitor": "dx_monitor.server",
-    "dx_planner": "dx_planner.server",
-    "dx_stream": "dx_stream.server",
+    "dxapp": "dxapp.server",
+    "dxagent": "dxagent.server",
+    "dxbenchmark": "dxbenchmark.server",
+    "dxcompiler": "dxcompiler.server",
+    "dxcloud": "dxcloud.server",
+    "dxmodelzoo": "dxmodelzoo.server",
+    "dxmonitor": "dxmonitor.server",
+    "dxedgeguide": "dxedgeguide.server",
+    "dxstream": "dxstream.server",
     "launcher": "launcher.server",
 }
 
@@ -47,13 +47,13 @@ def start_module_server(module: str) -> tuple[Any, int]:
     if factory_module in sys.modules:
         del sys.modules[factory_module]
     previous_skip = os.environ.get(_MONITOR_SKIP_HARDWARE_ENV)
-    if module == "dx_monitor":
+    if module == "dxmonitor":
         os.environ[_MONITOR_SKIP_HARDWARE_ENV] = "1"
     try:
         mod = importlib.import_module(factory_module)
         srv = mod.create_server(port=0)
     finally:
-        if module == "dx_monitor":
+        if module == "dxmonitor":
             if previous_skip is None:
                 os.environ.pop(_MONITOR_SKIP_HARDWARE_ENV, None)
             else:

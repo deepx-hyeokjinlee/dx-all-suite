@@ -14,7 +14,7 @@ def test_lib_dirs_include_dx_rt():
     assert "/usr/local/lib" in libs
     assert "/usr/lib" in libs
     # Order matters: system dirs first, dx_rt build lib before dx_rt lib — this is the
-    # exact order the two duplicate _lib_dirs lists in dx_app/core/inference.py used.
+    # exact order the two duplicate _lib_dirs lists in dxapp/core/inference.py used.
     assert libs[0] == "/usr/local/lib"
     assert libs[1] == "/usr/lib"
     assert libs[2].endswith("dx_rt/build_x86_64/lib")
@@ -238,7 +238,7 @@ def test_telemetry_worker_env_skips_pythonpath_fallback_for_working_dx_engine(mo
 
 
 # ── dx_postprocess into the isolated inference venv ─────────────────────────────────────────────
-# dx_app build.sh pip-installs dx_postprocess into whatever python3 it runs with (from Studio's Setup:
+# dxapp build.sh pip-installs dx_postprocess into whatever python3 it runs with (from Studio's Setup:
 # the system python's ~/.local), which the isolated venv-dxstudio-infer cannot see — so every
 # *_cpp_postprocess execution path failed with "No module named 'dx_postprocess'".
 import subprocess as _sp
@@ -300,6 +300,6 @@ def test_sync_removes_a_copy_the_target_cannot_import(tmp_path):
 def test_inference_venv_paths_sync_dx_postprocess():
     import inspect
     from shared import runtime
-    from dx_app.core import setup_steps
+    from dxapp.core import setup_steps
     assert inspect.getsource(runtime.ensure_inference_venv).count("sync_dx_postprocess(") >= 2
     assert "sync_dx_postprocess(" in inspect.getsource(setup_steps._setup_start)

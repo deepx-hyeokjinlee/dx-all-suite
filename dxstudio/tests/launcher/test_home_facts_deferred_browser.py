@@ -1,7 +1,7 @@
 """Home's module numbers are fetched when home shows, not on every screen.
 
 The launcher shell keeps home in the document on every route. Fetching the module facts (/zoo/api/catalog, 2.5 MB)
-at boot would cost that even when the user opens /app/ or /compiler/ and never sees home, and Model Zoo would pay for
+at boot would cost that even when the user opens /app/ or /compiler/ and never sees home, and dxmodelzoo would pay for
 the catalog twice. The facts load the first time home becomes visible.
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ def _open(browser, port, path):
 
 
 def test_a_module_route_does_not_fetch_home_numbers(browser, port):
-    ctx, page, asked = _open(browser, port, "/compiler/")
+    ctx, page, asked = _open(browser, port, "/dxcompiler/")
     try:
         page.wait_for_function("!!(window.DXLauncher && window.DXLauncher.goHome)", timeout=30000)
         page.wait_for_timeout(2500)

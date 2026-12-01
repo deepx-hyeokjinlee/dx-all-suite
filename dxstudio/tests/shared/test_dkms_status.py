@@ -1,7 +1,7 @@
 """DKMS check asks for the DX-RT driver module only.
 
 A bare `dkms status` walks every DKMS module on every installed kernel. On a Raspberry Pi with v4l2loopback and
-seven kernels it took 6.5 s (the driver module alone: 0.8 s), so DX Stream's /api/diagnostics outran a 5 s client.
+seven kernels it took 6.5 s (the driver module alone: 0.8 s), so dxstream's /api/diagnostics outran a 5 s client.
 Falls back to the full listing when the module query finds nothing (older packages named the module differently).
 """
 from __future__ import annotations
@@ -49,8 +49,8 @@ def test_missing_dkms_is_reported(monkeypatch):
 
 
 def test_both_diagnostics_use_it(monkeypatch):
-    from dx_stream.core import diagnostics
-    from dx_app.core import setup_steps
+    from dxstream.core import diagnostics
+    from dxapp.core import setup_steps
     seen = []
     monkeypatch.setattr(dxrt, "dkms_dxrt_status", lambda: seen.append(1) or (0, DXRT_LINE))
     assert diagnostics._check_dkms()["ok"] is True

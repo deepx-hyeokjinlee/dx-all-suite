@@ -11,9 +11,9 @@ pytest.importorskip("playwright.sync_api")
 from tests.server_helpers import start_module_server  # noqa: E402
 
 MODULE_TABS = (
-    ("app", "dx_app", "DX_APP_PORT", "#dxToolbar"),
-    ("benchmark", "dx_benchmark", "DX_BENCHMARK_PORT", "#tab-dashboard"),
-    ("dx_monitor", "dx_monitor", "DX_MONITOR_PORT", ".monitor-main"),
+    ("app", "dxapp", "DX_APP_PORT", "#dxToolbar"),
+    ("benchmark", "dxbenchmark", "DX_BENCHMARK_PORT", "#tab-dashboard"),
+    ("dxmonitor", "dxmonitor", "DX_MONITOR_PORT", ".monitor-main"),
 )
 
 

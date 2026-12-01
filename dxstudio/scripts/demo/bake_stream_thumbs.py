@@ -1,17 +1,17 @@
 """Bake the Stream Demo Launcher card and stage preview images from real inference results.
 
 Each demo runs its model on DX-M1 over one frame of an official DEEPX sample video. Inference and drawing come
-straight from the dx_app Python examples (IFactory, SyncRunner); each example writes its result to `DXAPP_SAVE_IMAGE`.
+straight from the dxapp Python examples (IFactory, SyncRunner); each example writes its result to `DXAPP_SAVE_IMAGE`.
 
     dx-runtime/venv-dx-runtime/bin/python3 scripts/demo/bake_stream_thumbs.py --videos <videos> --models <models>
 
 Inputs (not kept in the repo):
-    videos: blackbox-city-road.mp4 · dance-group.mov, from the official bundle the dx_stream demos use
+    videos: blackbox-city-road.mp4 · dance-group.mov, from the official bundle the dxstream demos use
             curl -s https://sdk.deepx.ai/res/video/sample_videos.tar.gz | tar -xz -C <videos> \\
                 --wildcards '*blackbox-city-road.mp4' '*dance-group.mov'
-    models: official Model Zoo .dxnn files, saved under the dx_stream demo names (MODEL_ZOO table)
+    models: official dxmodelzoo .dxnn files, saved under the dxstream demo names (MODEL_ZOO table)
 
-Output: dx_stream/static/img/demo/<id>.webp (640×360, ≤ 60 KB) + SOURCE.md
+Output: dxstream/static/img/demo/<id>.webp (640×360, ≤ 60 KB) + SOURCE.md
 """
 from __future__ import annotations
 
@@ -27,13 +27,13 @@ STUDIO = Path(__file__).resolve().parents[2]
 SUITE = STUDIO.parent
 DX_APP = Path(os.environ.get("DX_APP_ROOT") or SUITE / "dx-runtime" / "dx_app")
 EXAMPLES = DX_APP / "src" / "python_example"
-OUT = STUDIO / "dx_stream" / "static" / "img" / "demo"
+OUT = STUDIO / "dxstream" / "static" / "img" / "demo"
 SIZE = (640, 360)
 MAX_BYTES = 60 * 1024
 
 ROAD, DANCE = "blackbox-city-road.mp4", "dance-group.mov"
 
-# dx_stream demo model name → official Model Zoo file (2_4_0)
+# dxstream demo model name → official dxmodelzoo file (2_4_0)
 MODEL_ZOO = {
     "yolo26n.dxnn": "q-lite-dxnn/2_4_0/yolo26-n_640x640.dxnn",
     "YoloV5S_PPU.dxnn": "q-lite-dxnn/2_4_0/yolov5-s_640x640_ppu.dxnn",
@@ -46,9 +46,9 @@ MODEL_ZOO = {
     "SCRFD500M.dxnn": "q-lite-dxnn/2_4_0/scrfd-500m_640x640.dxnn",
 }
 
-# demo id → its model, the dx_app example to run, and the source frame. `steps` are drawn on top of each other in
+# demo id → its model, the dxapp example to run, and the source frame. `steps` are drawn on top of each other in
 # order (secondary inference). `grid` tiles four frames 2×2, like multi-stream. The table must match DEMOS in
-# dx_stream/core/demos.py (tests/dx_stream/test_demo_thumbs.py).
+# dxstream/core/demos.py (tests/dxstream/test_demo_thumbs.py).
 PLAN = {
     0: {"model": "yolo26n.dxnn", "steps": [("object_detection/yolo26n", "yolo26n.dxnn")], "video": ROAD, "at": [6.0]},
     1: {"model": "YoloV5S_PPU.dxnn", "steps": [("ppu/yolov5s_ppu", "YoloV5S_PPU.dxnn")], "video": ROAD, "at": [6.0]},
@@ -86,8 +86,8 @@ def grab(video: Path, at: float, out: Path) -> None:
 
 
 def example_dir(example: str, model: str) -> Path:
-    """PLAN examples use the <task>/<model> layout. When dx_app uses the per-model layout, use the model's
-    Model Zoo stem folder (<task>/<family>/<stem>) instead, the same shape as shared/dx_app_layout.py."""
+    """PLAN examples use the <task>/<model> layout. When dxapp uses the per-model layout, use the model's
+    dxmodelzoo stem folder (<task>/<family>/<stem>) instead, the same shape as shared/dx_app_layout.py."""
     legacy = EXAMPLES / example
     if legacy.is_dir():
         return legacy
@@ -187,11 +187,11 @@ def main() -> None:
     lines = [
         "# Stream demo 이미지 — 출처",
         "",
-        f"`scripts/demo/bake_stream_thumbs.py` 로 {datetime.date.today().isoformat()} 에 DX-M1 에서 구웠다. 소재는 dx_stream demo 가",
+        f"`scripts/demo/bake_stream_thumbs.py` 로 {datetime.date.today().isoformat()} 에 DX-M1 에서 구웠다. 소재는 dxstream demo 가",
         "쓰는 DEEPX 공식 sample 영상 묶음 (https://sdk.deepx.ai/res/video/sample_videos.tar.gz), model 은 공식",
-        "Model Zoo (https://sdk.deepx.ai/modelzoo/). 추론 · 그리기는 dx_app Python 예제 (SyncRunner) 그대로.",
+        "dxmodelzoo (https://sdk.deepx.ai/modelzoo/). 추론 · 그리기는 dxapp Python 예제 (SyncRunner) 그대로.",
         "",
-        "| id | 영상 · 시점 | model (Model Zoo) | 메모 | 크기 |",
+        "| id | 영상 · 시점 | model (dxmodelzoo) | 메모 | 크기 |",
         "|---|---|---|---|---|",
     ]
     for demo_id, video, at, models, note, size in rows:

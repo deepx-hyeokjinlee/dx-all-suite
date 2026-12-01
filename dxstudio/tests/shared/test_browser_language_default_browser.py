@@ -20,8 +20,8 @@ _QUIET = ("try{sessionStorage.setItem('dx-splash-seen','1');localStorage.setItem
 @pytest.fixture(scope="module")
 def servers():
     launcher, lport = start_module_server("launcher")
-    app, aport = start_module_server("dx_app")
-    yield {"launcher": lport, "dx_app": aport}
+    app, aport = start_module_server("dxapp")
+    yield {"launcher": lport, "dxapp": aport}
     launcher.shutdown()
     app.shutdown()
 
@@ -65,5 +65,5 @@ def test_a_saved_choice_wins_over_the_browser(browser, servers):
 
 
 def test_a_module_opened_alone_follows_the_browser_too(browser, servers):
-    lang, saved, _ = _lang(browser, servers["dx_app"], "ko-KR")
+    lang, saved, _ = _lang(browser, servers["dxapp"], "ko-KR")
     assert lang == "ko" and saved == "ko"

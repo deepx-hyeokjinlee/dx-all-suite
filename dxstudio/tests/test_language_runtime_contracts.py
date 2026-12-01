@@ -119,13 +119,13 @@ def test_launcher_frame_dynamic_copy_supplies_spanish_argument():
 def test_locale_visibility_css_hides_spanish_in_other_languages():
     for rel_path in (
         "launcher/static/style.css",
-        "dx_app/static/css/style.css",
-        "dx_modelzoo/static/css/style.css",
-        "dx_compiler/static/css/style.css",
-        "dx_monitor/static/css/style.css",
-        "dx_stream/static/css/stream.css",
-        "dx_benchmark/static/css/style.css",
-        "dx_planner/static/css/style.css",
+        "dxapp/static/css/style.css",
+        "dxmodelzoo/static/css/style.css",
+        "dxcompiler/static/css/style.css",
+        "dxmonitor/static/css/style.css",
+        "dxstream/static/css/stream.css",
+        "dxbenchmark/static/css/style.css",
+        "dxedgeguide/static/css/style.css",
     ):
         source = read(rel_path)
         assert ".es" in source, f"{rel_path} missing .es selector"

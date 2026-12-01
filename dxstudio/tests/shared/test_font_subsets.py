@@ -45,11 +45,11 @@ def test_dictionary_glyphs_are_per_language(glyphs):
 
 
 def test_language_tagged_content_files_count_as_that_languages_dictionary(glyphs):
-    """content.<lang>.json (DX Cloud console guide) is translated text for one language, like a dictionary."""
+    """content.<lang>.json (dxcloud console guide) is translated text for one language, like a dictionary."""
     from scripts.font_glyphs import is_cjk
 
     dic = glyphs[0]
-    files = sorted((ROOT / "dx_edge" / "static" / "guide").glob("content.*.json"))
+    files = sorted((ROOT / "dxcloud" / "static" / "guide").glob("content.*.json"))
     assert files
     for path in files:
         lang = path.name.split(".")[1]
@@ -227,6 +227,6 @@ def test_retired_cjk_family_is_not_referenced_anywhere():
 def test_modules_carry_no_font_copies():
     """Every module page loads /static/shared/dx-fonts.css, which points at shared/static/fonts only, so per-module
     font copies are dead weight (megabytes that nothing requests)."""
-    for module in ("dx_app", "dx_benchmark", "dx_compiler", "dx_monitor", "dx_planner", "dx_stream", "dx_modelzoo",
-                   "dx_agent_dev"):
+    for module in ("dxapp", "dxbenchmark", "dxcompiler", "dxmonitor", "dxedgeguide", "dxstream", "dxmodelzoo",
+                   "dxagent"):
         assert not (ROOT / module / "static" / "fonts").exists(), module

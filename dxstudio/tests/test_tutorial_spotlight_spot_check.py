@@ -73,19 +73,19 @@ GOTO_STEP_JS = """async ([sectionId, stepIndex]) => {
 }"""
 
 SPOT_CHECKS = [
-    # dx_app — user-reported problem steps
-    ("dx_app", "global", 5, "#dxt-mock-toast", 0.35),
-    ("dx_app", "run-single", None, "#r-export-btn", 0.25),  # step index resolved at runtime
-    ("dx_app", "modelzoo", None, "#mz-cart", 0.25),
-    ("dx_app", "outputs", None, "#gallery-lightbox", 0.20),
-    # dx_stream
-    ("dx_stream", "global", None, "#dxt-mock-stream-toast", 0.35),
-    ("dx_stream", "demo", None, "#demo-root .dds-stage .dds-extra", 0.25),
-    ("dx_stream", "pipeline", None, ".palette-item", 0.20),
-    ("dx_stream", "models", None, "#model-detail-modal .modal", 0.15),
-    ("dx_stream", "models", None, "#model-detail-download-btn", 0.20),
-    ("dx_stream", "models", None, ".download-model-btn", 0.25),
-    ("dx_stream", "setup", None, "#setup-env-tbody", 0.25),
+    # dxapp — user-reported problem steps
+    ("dxapp", "global", 5, "#dxt-mock-toast", 0.35),
+    ("dxapp", "run-single", None, "#r-export-btn", 0.25),  # step index resolved at runtime
+    ("dxapp", "modelzoo", None, "#mz-cart", 0.25),
+    ("dxapp", "outputs", None, "#gallery-lightbox", 0.20),
+    # dxstream
+    ("dxstream", "global", None, "#dxt-mock-stream-toast", 0.35),
+    ("dxstream", "demo", None, "#demo-root .dds-stage .dds-extra", 0.25),
+    ("dxstream", "pipeline", None, ".palette-item", 0.20),
+    ("dxstream", "models", None, "#model-detail-modal .modal", 0.15),
+    ("dxstream", "models", None, "#model-detail-download-btn", 0.20),
+    ("dxstream", "models", None, ".download-model-btn", 0.25),
+    ("dxstream", "setup", None, "#setup-env-tbody", 0.25),
 ]
 
 APP_EXPORT_STEP = None
@@ -108,8 +108,8 @@ def _resolve_step_indices():
     from pathlib import Path
     import re
 
-    app_src = (Path(__file__).resolve().parents[1] / "dx_app/static/js/tutorial.js").read_text()
-    stream_src = (Path(__file__).resolve().parents[1] / "dx_stream/static/js/tutorial.js").read_text()
+    app_src = (Path(__file__).resolve().parents[1] / "dxapp/static/js/tutorial.js").read_text()
+    stream_src = (Path(__file__).resolve().parents[1] / "dxstream/static/js/tutorial.js").read_text()
 
     def idx(src: str, section: str, target: str) -> int:
         sec = re.search(rf"id:\s*'{section}'[\s\S]*?steps:\s*\[([\s\S]*?)\n\s*\]", src)
@@ -133,18 +133,18 @@ def _resolve_step_indices():
 _resolve_step_indices()
 
 RESOLVED_CHECKS = [
-    ("dx_app", "global", 5, "#dxt-mock-toast", 0.35),
-    ("dx_app", "run-single", APP_EXPORT_STEP, "#r-export-btn", 0.25),
-    ("dx_app", "modelzoo", APP_CART_STEP, "#mz-cart", 0.25),
-    ("dx_app", "outputs", APP_LIGHTBOX_STEP, "#gallery-lightbox", 0.20),
-    ("dx_app", "graph", APP_GRAPH_RESULTS_STEP, "#gc-run-results", 0.25),
-    ("dx_stream", "global", STREAM_TOAST_STEP, "#dxt-mock-stream-toast", 0.35),
-    ("dx_stream", "demo", STREAM_PIPELINE_STEP, "#demo-root .dds-stage .dds-extra", 0.25),
-    ("dx_stream", "pipeline", STREAM_PALETTE_STEP, ".palette-item", 0.20),
-    ("dx_stream", "models", STREAM_MODAL_STEP, "#model-detail-modal .modal", 0.15),
-    ("dx_stream", "models", STREAM_DL_BTN_STEP, "#model-detail-download-btn", 0.20),
-    ("dx_stream", "models", STREAM_INDIV_DL_STEP, "#dxt-stream-mock-download-btn", 0.25),
-    ("dx_stream", "setup", STREAM_ENV_STEP, "#setup-env-tbody", 0.25),
+    ("dxapp", "global", 5, "#dxt-mock-toast", 0.35),
+    ("dxapp", "run-single", APP_EXPORT_STEP, "#r-export-btn", 0.25),
+    ("dxapp", "modelzoo", APP_CART_STEP, "#mz-cart", 0.25),
+    ("dxapp", "outputs", APP_LIGHTBOX_STEP, "#gallery-lightbox", 0.20),
+    ("dxapp", "graph", APP_GRAPH_RESULTS_STEP, "#gc-run-results", 0.25),
+    ("dxstream", "global", STREAM_TOAST_STEP, "#dxt-mock-stream-toast", 0.35),
+    ("dxstream", "demo", STREAM_PIPELINE_STEP, "#demo-root .dds-stage .dds-extra", 0.25),
+    ("dxstream", "pipeline", STREAM_PALETTE_STEP, ".palette-item", 0.20),
+    ("dxstream", "models", STREAM_MODAL_STEP, "#model-detail-modal .modal", 0.15),
+    ("dxstream", "models", STREAM_DL_BTN_STEP, "#model-detail-download-btn", 0.20),
+    ("dxstream", "models", STREAM_INDIV_DL_STEP, "#dxt-stream-mock-download-btn", 0.25),
+    ("dxstream", "setup", STREAM_ENV_STEP, "#setup-env-tbody", 0.25),
 ]
 
 
@@ -178,7 +178,7 @@ def page(browser):
 def test_tutorial_spotlight_alignment(page, server_name, section, step_idx, selector, min_overlap):
     server, port = start_module_server(server_name)
     try:
-        setup = "() => { const d = document.getElementById('dx-input-modal'); if (d && d.open) d.close(); }" if server_name == "dx_stream" else "() => {}"
+        setup = "() => { const d = document.getElementById('dx-input-modal'); if (d && d.open) d.close(); }" if server_name == "dxstream" else "() => {}"
         page.goto(f"http://127.0.0.1:{port}/", wait_until="domcontentloaded", timeout=60000)
         page.evaluate(setup)
         page.wait_for_selector("#dxToolbar", timeout=30000)

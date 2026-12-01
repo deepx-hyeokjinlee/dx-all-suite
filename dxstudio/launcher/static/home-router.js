@@ -73,7 +73,7 @@
     return best;
   }
 
-  /* The Model Zoo catalogue calls the task "category"; older lists call it "task". */
+  /* The dxmodelzoo catalogue calls the task "category"; older lists call it "task". */
   function _taskOf(entry) {
     return (entry && (entry.task || entry.category)) || null;
   }
@@ -174,7 +174,7 @@
         });
       }
 
-      /* Channels or a frame-rate target is a sizing question, and EdgeGuide is
+      /* Channels or a frame-rate target is a sizing question, and dxedgeguide is
          the only place that answers it from measured numbers. */
       if (parsed.channels || parsed.fps) {
         routes.push({

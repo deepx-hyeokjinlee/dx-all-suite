@@ -1,4 +1,4 @@
-"""SDKREQ-479 [EdgeGuide] product recommendation — DX EdgeGuide inside a real ./launcher.sh studio."""
+"""SDKREQ-479 [dxedgeguide] product recommendation — dxedgeguide inside a real ./launcher.sh studio."""
 from __future__ import annotations
 
 from tests.acceptance.conftest import module_frame, wait_home

@@ -10,7 +10,7 @@
   and NPU hardware. Setup/reference views do not require a running NPU job, but
   execution needs the relevant runtime, models and runners. Missing SDKs do **not**
   automatically turn inference or Monitor telemetry into mock data.
-- DX Cloud AWS operations only: optional `boto3` (`python3 -m pip install -e '.[aws]'`
+- dxcloud AWS operations only: optional `boto3` (`python3 -m pip install -e '.[aws]'`
   from the Studio root in its launch environment). The page/guide work without it.
   Credentials are resolved on the Studio host; AWS CLI is a setup/SSO helper, not
   the backend API transport.
@@ -34,7 +34,7 @@ python3 -m venv .venv
 ./launcher.sh --no-kill       # do not kill our own stale servers first
 ```
 
-`launcher.sh` kills only *our own* stale `launcher.py` / `dx_*/server.py` processes,
+`launcher.sh` kills only *our own* stale `launcher.py` / module `server.py` processes,
 picks a free launcher port (remembered in `dxstudio/.launcher-port`), then execs
 `python3 launcher/launcher.py`. The launcher spawns all nine modules on ephemeral
 ports and reverse-proxies them — you only ever touch the one launcher port.
@@ -46,15 +46,15 @@ Each module is a self-contained server. Run it directly for focused work
 
 ```bash
 # Run any module's server directly (port defaults to its DEFAULT_PORT):
-./.venv/bin/python dx_app/server.py       --port 8080 --no-browser
-./.venv/bin/python dx_stream/server.py    --port 8093 --no-browser
-./.venv/bin/python dx_modelzoo/server.py  --port 8094 --no-browser
-./.venv/bin/python dx_compiler/server.py  --port 8095 --no-browser
-./.venv/bin/python dx_planner/server.py   --port 8096 --no-browser
-./.venv/bin/python dx_benchmark/server.py --port 8097 --no-browser
-./.venv/bin/python dx_monitor/server.py   --port 8098 --no-browser
-./.venv/bin/python dx_agent_dev/server.py --port 8099 --no-browser
-./.venv/bin/python dx_edge/server.py      --port 8100 --no-browser
+./.venv/bin/python dxapp/server.py       --port 8080 --no-browser
+./.venv/bin/python dxstream/server.py    --port 8093 --no-browser
+./.venv/bin/python dxmodelzoo/server.py  --port 8094 --no-browser
+./.venv/bin/python dxcompiler/server.py  --port 8095 --no-browser
+./.venv/bin/python dxedgeguide/server.py   --port 8096 --no-browser
+./.venv/bin/python dxbenchmark/server.py --port 8097 --no-browser
+./.venv/bin/python dxmonitor/server.py   --port 8098 --no-browser
+./.venv/bin/python dxagent/server.py --port 8099 --no-browser
+./.venv/bin/python dxcloud/server.py      --port 8100 --no-browser
 ```
 
 `--port 0` picks a free ephemeral port. The full studio (all modules + proxy) is
@@ -62,7 +62,7 @@ started with `./launcher.sh`.
 
 Common flags for every module server: `--port/-p <N>`, `--no-browser`.
 
-> **Note:** `dx_benchmark`'s server is a pure viewer — it serves the bundled
+> **Note:** `dxbenchmark`'s server is a pure viewer — it serves the bundled
 > `dataset.json` as-is and does not perform runtime aggregation. Actually *running*
 > benchmarks happens in the standalone `dx-benchmark` CLI (sibling repo, not part of
 > this studio): `cd dx-benchmark && ./run.sh run` (needs the NPU stack).
@@ -89,8 +89,8 @@ needed. Only Python changes require a restart.
 | `DX_NO_BROWSER=1` | Suppress browser auto-open (also implied under SSH/VS Code remote) |
 | `DX_MONITOR_SKIP_HARDWARE_INIT=1` | Bypass Monitor hardware initialization; NPU telemetry stays unavailable, not synthetic |
 | `DX_MONITOR_EXPLICIT_MOCK=1` | Explicit demo telemetry, labelled Mock, when Monitor initialization is enabled; not a hardware test |
-| `DX_AGENT_ADAPTER=mock` | DX Agent Dev deterministic mock adapter (closed-net) |
-| `DX_HARNESS_ROOT=<path>` | Path to the `dx-all-suite` checkout root, for the `.deepx` harness (agent knowledge/skills) that `dx_agent_dev` needs. Defaults to the auto-detected suite root when run from within the suite; without it (and no discoverable default) agent-dev degrades to a harness-missing notice. |
+| `DX_AGENT_ADAPTER=mock` | dxagent deterministic mock adapter (closed-net) |
+| `DX_HARNESS_ROOT=<path>` | Path to the `dx-all-suite` checkout root, for the `.deepx` harness (agent knowledge/skills) that `dxagent` needs. Defaults to the auto-detected suite root when run from within the suite; without it (and no discoverable default) agent-dev degrades to a harness-missing notice. |
 | `DX_CHAT_KNOWLEDGE_SYNC=1` | Regenerate the chat SDK-knowledge cache from the suite docs |
 
 The default user settings directory is `~/.dxstudio/`. On first use, dxstudio
@@ -107,15 +107,15 @@ previous checkout directory when the new location is absent.
   live validation of that module's own contracts. If blocked, open Stream **Setup →
   DX-Runtime Dependencies**, resolve the reported driver/runtime/plugin issues,
   validate and retry. Do not replace a missing-runtime error with fabricated output.
-- **DX App's Graph Composer:** build/provide `multi_model_graph_sync` or
+- **dxapp's Graph Composer:** build/provide `multi_model_graph_sync` or
   `multi_model_graph_async` in `DX_APP_ROOT`'s build/bin search paths, prepare the
   graph's model artifacts, validate, then run. Validation calls the runner's `--check`;
   it is not just browser schema validation. Graph Live also needs its display/capture
   tools (Xvfb/libxcb/Pillow); video frame extraction uses `ffmpeg`. Projects, run
-  artifacts and C++ ZIP exports are separate under `outputs/dx_app/graph/`.
+  artifacts and C++ ZIP exports are separate under `outputs/dxapp/graph/`.
   Project history retains the newest 50 saves.
 - **NPU contention:** graph run-once, graph Live, Run-page Live and gallery builds
-  share `dx_app/core/npu_jobs.py`. Run-page Live slots may coexist, but graph/gallery
+  share `dxapp/core/npu_jobs.py`. Run-page Live slots may coexist, but graph/gallery
   jobs exclude them. Stop or wait for the named holder, then retry. This registry
   does not lock arbitrary NPU programs outside Studio App.
 - **Monitor:** native telemetry runs in `telemetry_worker.py` under its runtime
@@ -129,9 +129,9 @@ before the next). The first bypasses hardware and shows unavailable NPU telemetr
 the second explicitly requests demo values if real telemetry is unavailable:
 
 ```bash
-DX_MONITOR_SKIP_HARDWARE_INIT=1 python3 dx_monitor/server.py --port 8098 --no-browser
+DX_MONITOR_SKIP_HARDWARE_INIT=1 python3 dxmonitor/server.py --port 8098 --no-browser
 # Separate run: do not combine SKIP_HARDWARE_INIT with EXPLICIT_MOCK
-DX_MONITOR_EXPLICIT_MOCK=1 python3 dx_monitor/server.py --port 8098 --no-browser
+DX_MONITOR_EXPLICIT_MOCK=1 python3 dxmonitor/server.py --port 8098 --no-browser
 ```
 
 Visual fixtures and mock runners test UI/contracts, not actual NPU performance or
@@ -181,7 +181,7 @@ via Playwright (`bash scripts/run_ci.sh --browser`).
 - Gotcha: avoid `Path.is_relative_to()` and `str.removeprefix/removesuffix` (3.9+) —
   `tests/shared/test_python_floor.py` guards the string ones. The studio supports Python 3.8, so
   use `path.resolve().relative_to(root.resolve())` and catch `ValueError` instead
-  (see `dx_modelzoo/server.py`).
+  (see `dxmodelzoo/server.py`).
 
 ## Managed runtime profiles
 
@@ -226,5 +226,5 @@ Debian package metadata, not the version of a source checkout.
 
 Installing or changing a DKMS driver can require a reboot before NPU device nodes are
 available. After a reboot, run the **DX-Runtime Dependencies** / **NPU Linux Driver** steps
-in DX Stream **Setup** again to validate and activate the installed profile before starting
+in dxstream **Setup** again to validate and activate the installed profile before starting
 inference.

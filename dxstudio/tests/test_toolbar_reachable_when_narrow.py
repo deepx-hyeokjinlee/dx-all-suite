@@ -53,13 +53,13 @@ _UNREACHABLE_JS = """() => {
 
 # All eight modules share the shell (dx-shell.css), so a fix in shared styles is checked in
 # every module, not only the one where a problem shows up first.
-MODULES = ("dx_app", "dx_compiler", "dx_modelzoo", "dx_benchmark",
-           "dx_stream", "dx_planner", "dx_monitor", "dx_agent_dev")
+MODULES = ("dxapp", "dxcompiler", "dxmodelzoo", "dxbenchmark",
+           "dxstream", "dxedgeguide", "dxmonitor", "dxagent")
 
 
 @pytest.mark.parametrize("width", WIDTHS)
 def test_no_toolbar_control_is_pushed_out_of_reach(width: int):
-    server, port = start_module_server("dx_app")
+    server, port = start_module_server("dxapp")
     try:
         with sync_playwright() as p:
             browser = launch_browser(p, "chromium")
@@ -84,7 +84,7 @@ def test_every_module_shell_survives_the_narrowest_width(module: str):
     """Checks only the narrowest width — passing there means wider widths pass too.
 
     Eight modules × three widths would mean 24 browser launches, which is slow. The test
-    above covers the widths with dx_app; this one checks only **differences between modules**.
+    above covers the widths with dxapp; this one checks only **differences between modules**.
     """
     server, port = start_module_server(module)
     try:

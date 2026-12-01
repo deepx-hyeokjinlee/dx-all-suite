@@ -19,7 +19,7 @@ NOTES = """# RELEASE_NOTES
 - DX_FW: v2.8.0
 - NPU Driver: v2.7.0
 - DX-RT: v3.6.1
-- DX-Stream: v3.2.0
+- dxstream: v3.2.0
 - DX-APP: v3.3.0
 """
 

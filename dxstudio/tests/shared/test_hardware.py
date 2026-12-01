@@ -356,7 +356,7 @@ def test_get_hw_retries_when_telemetry_binds_during_legacy_host_probe(
 def test_hardware_init_serializes_singleton_lifecycle_without_sys_path_mutation(
     monkeypatch,
 ):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
 
     class _Supervisor:
         instances = []
@@ -432,7 +432,7 @@ def test_hardware_init_serializes_singleton_lifecycle_without_sys_path_mutation(
 def test_hardware_init_waits_for_shutdown_stop_before_replacing_supervisor(
     monkeypatch,
 ):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
 
     class _BlockingSupervisor:
         instances = []
@@ -532,7 +532,7 @@ def test_hardware_init_waits_for_shutdown_stop_before_replacing_supervisor(
 def test_hardware_shutdown_detaches_telemetry_without_losing_host_metrics(
     monkeypatch,
 ):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
     from shared import hardware as shared_hardware
 
     class _Supervisor:
@@ -603,7 +603,7 @@ def test_hardware_shutdown_detaches_telemetry_without_losing_host_metrics(
 
 
 def test_hardware_shutdown_invalidates_cached_telemetry_before_stop(monkeypatch):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
     from shared import hardware as shared_hardware
 
     class _BlockingSupervisor:
@@ -664,7 +664,7 @@ def test_hardware_shutdown_invalidates_cached_telemetry_before_stop(monkeypatch)
 def test_hardware_shutdown_does_not_detach_replacement_telemetry_binding(
     monkeypatch,
 ):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
     from shared import hardware as shared_hardware
 
     class _ReplacementSupervisor:
@@ -723,7 +723,7 @@ def test_hardware_shutdown_does_not_detach_replacement_telemetry_binding(
 
 
 def test_hardware_init_exception_after_binding_detaches_candidate(monkeypatch):
-    from dx_monitor.core import events, hardware_init
+    from dxmonitor.core import events, hardware_init
     from shared import hardware as shared_hardware
 
     class _Supervisor:
@@ -918,7 +918,7 @@ def test_get_sysinfo_discards_telemetry_rebound_during_host_probe(tmp_path, monk
 
 
 def test_events_provider_routes_to_supervisor_without_native_dispatcher():
-    from dx_monitor.core import events
+    from dxmonitor.core import events
 
     supervisor = _FakeTelemetrySupervisor(
         _telemetry_snapshot(),
@@ -936,7 +936,7 @@ def test_events_provider_routes_to_supervisor_without_native_dispatcher():
 
 
 def test_events_provider_result_is_deeply_isolated_from_caller_mutation():
-    from dx_monitor.core import events
+    from dxmonitor.core import events
 
     provider_events = [
         {
@@ -966,7 +966,7 @@ def test_events_provider_result_is_deeply_isolated_from_caller_mutation():
 
 
 def test_events_discards_result_when_provider_is_replaced_while_blocked():
-    from dx_monitor.core import events
+    from dxmonitor.core import events
 
     class _BlockingProvider:
         started = threading.Event()
@@ -1004,9 +1004,9 @@ def test_events_discards_result_when_provider_is_replaced_while_blocked():
 def test_monitor_hardware_paths_do_not_import_native_runtime_modules():
     studio_root = Path(__file__).resolve().parents[2]
     paths = (
-        studio_root / "dx_monitor" / "core" / "hardware_init.py",
+        studio_root / "dxmonitor" / "core" / "hardware_init.py",
         studio_root / "shared" / "hardware.py",
-        studio_root / "dx_monitor" / "core" / "events.py",
+        studio_root / "dxmonitor" / "core" / "events.py",
     )
 
     for path in paths:
@@ -1113,12 +1113,12 @@ def test_get_hw_includes_metadata_from_optional_npu_stats_binary(tmp_path):
 
 
 def test_get_sysinfo_reads_runtime_release_versions_from_suite_root(tmp_path):
-    """dx_rt/dx_app versions must resolve to <SUITE_ROOT>/dx-runtime/{dx_rt,dx_app}/release.ver,
-    not to the studio's own dx_app dir (which has no release.ver -> always N/A)."""
+    """dx_rt/dxapp versions must resolve to <SUITE_ROOT>/dx-runtime/{dx_rt,dx_app}/release.ver,
+    not to the studio's own dxapp dir (which has no release.ver -> always N/A)."""
     import hardware
 
-    # Canonical layout: <suite>/dxstudio/dx_app is the app_root the monitor passes.
-    app_root = tmp_path / "dxstudio" / "dx_app"
+    # Canonical layout: <suite>/dxstudio/dxapp is the app_root the monitor passes.
+    app_root = tmp_path / "dxstudio" / "dxapp"
     app_root.mkdir(parents=True)
     rt = tmp_path / "dx-runtime"
     (rt / "dx_rt").mkdir(parents=True)

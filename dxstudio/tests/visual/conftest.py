@@ -16,25 +16,25 @@ import pytest
 
 from tests.browser_support import launch_browser, selected_engines
 
-# dx_app's model table renders differently depending on **what is installed locally**:
+# dxapp's model table renders differently depending on **what is installed locally**:
 # models.js's `dl = !!runnable` turns on the C++/PYTHON/MODE columns and adds a Graph
 # button under ACTIONS only for installed models. Five column widths change and the whole
 # table reflows, moving the baseline by up to 22% — the capture would photograph the
 # developer's filesystem.
 #
 # Pointing at an empty directory pins "nothing installed", for the same reason
-# DX_MONITOR_SKIP_HARDWARE_INIT turns off real hardware reads in dx_monitor.
+# DX_MONITOR_SKIP_HARDWARE_INIT turns off real hardware reads in dxmonitor.
 # This suite runs as `pytest tests/visual/` in a **separate process** (run_ci.sh), so
 # setting the environment here does not leak into other suites.
-# Contract: tests/dx_app/test_models_dir_is_configurable.py
+# Contract: tests/dxapp/test_models_dir_is_configurable.py
 _EMPTY_MODELS_DIR = tempfile.mkdtemp(prefix="dx-visual-empty-models-")
 atexit.register(shutil.rmtree, _EMPTY_MODELS_DIR, True)
 os.environ.setdefault("DX_APP_MODELS_DIR", _EMPTY_MODELS_DIR)
 
-# For the same reason the dx_agent_dev console's agent dropdown is pinned. Otherwise the
+# For the same reason the dxagent console's agent dropdown is pinned. Otherwise the
 # capture shows what is on PATH and which CLIs are logged in (a VS Code session putting
 # copilot on PATH would break 8 shots with no code change).
-# Contract: tests/dx_agent_dev/test_agents_can_be_pinned.py
+# Contract: tests/dxagent/test_agents_can_be_pinned.py
 # Two agents, so the multi-agent layout with the picker visible is captured
 # (console.js updateAgentPickerLayout).
 os.environ.setdefault("DX_AGENT_DEV_PIN_AGENTS", "claude,cursor")

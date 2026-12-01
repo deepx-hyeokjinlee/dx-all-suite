@@ -2,8 +2,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLANNER_JS = ROOT / "dx_planner/static/js"
-MODELZOO_JS = ROOT / "dx_modelzoo/static/js"
+PLANNER_JS = ROOT / "dxedgeguide/static/js"
+MODELZOO_JS = ROOT / "dxmodelzoo/static/js"
 
 
 def _read(path: Path) -> str:

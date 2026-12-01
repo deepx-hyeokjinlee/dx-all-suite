@@ -3,13 +3,13 @@
 Two shapes are supported, in order:
 
 1. **Installed tree** — the model named by ``DX_E2E_NPU_MODEL`` is already under
-   ``dx-runtime/dx_app/assets/models/``, i.e. the machine ran dx_app's setup.sh.
+   ``dx-runtime/dx_app/assets/models/``, i.e. the machine ran dxapp's setup.sh.
    The real root is used unchanged; nothing is created.
 2. **Overlay** — the model lives elsewhere (``DX_E2E_NPU_MODEL_FILE``, e.g. a
    ModelZoo download cache). A throwaway root is built from symlinks to the real
    bin/src/config/sample plus an ``assets/models/`` holding just that model.
 
-The overlay exists because ``dx_app/assets/`` is root-owned on a provisioned
+The overlay exists because ``dxapp/assets/`` is root-owned on a provisioned
 board: dropping a model in requires sudo, and a test must not need it — nor
 should it mutate the runtime tree to run.
 
@@ -38,7 +38,7 @@ def _real_root() -> Path:
 
 
 def registry_lookup(real_root: Path, model_name: str) -> str | None:
-    """model_file for *model_name* from dx_app's test_models.conf, or None.
+    """model_file for *model_name* from dxapp's test_models.conf, or None.
 
     *model_name* is the name /api/models and the picker show — the conf's 4th column
     (``yolo26-n_640x640``). The 1st column is a family shared by many rows
@@ -123,7 +123,7 @@ def unavailable_reason() -> str:
     model_name = os.environ[_MODEL_ENV].strip()
     model_file = registry_lookup(real_root, model_name)
     if not model_file:
-        return f"{model_name!r} is not in dx_app's test_models.conf"
+        return f"{model_name!r} is not in dxapp's test_models.conf"
     return (
         f"{model_file} is not under {real_root} and {_MODEL_FILE_ENV} "
         "does not point at a readable .dxnn"

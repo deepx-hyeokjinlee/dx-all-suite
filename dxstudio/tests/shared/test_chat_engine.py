@@ -34,7 +34,7 @@ class TestChatEngineNoConfig(unittest.TestCase):
         self.config_dir = tempfile.mkdtemp()
         os.environ["DX_CHAT_CONFIG_DIR"] = self.config_dir
         _reset_config_cache()
-        self.engine = ChatEngine(app_name="dx_app")
+        self.engine = ChatEngine(app_name="dxapp")
 
     def tearDown(self):
         shutil.rmtree(self.config_dir, ignore_errors=True)
@@ -67,7 +67,7 @@ class TestChatEngineWithConfig(unittest.TestCase):
         os.environ["DX_CHAT_CONFIG_DIR"] = self.config_dir
         _reset_config_cache()
         save_config(provider="openai", api_key="sk-test123456", model="gpt-4o-mini")
-        self.engine = ChatEngine(app_name="dx_app")
+        self.engine = ChatEngine(app_name="dxapp")
 
     def tearDown(self):
         shutil.rmtree(self.config_dir, ignore_errors=True)
@@ -145,7 +145,7 @@ class TestContextCallback(unittest.TestCase):
         def my_context():
             return {"device": "DX-M1", "status": "running"}
 
-        engine = ChatEngine(app_name="dx_app", context_callback=my_context)
+        engine = ChatEngine(app_name="dxapp", context_callback=my_context)
         with _patch_engine_stream_chat(engine, mock_stream):
             list(engine.stream("현재 상태는?"))
 
@@ -163,7 +163,7 @@ class TestContextCallback(unittest.TestCase):
         def broken_callback():
             raise ValueError("callback broke")
 
-        engine = ChatEngine(app_name="dx_app", context_callback=broken_callback)
+        engine = ChatEngine(app_name="dxapp", context_callback=broken_callback)
         with _patch_engine_stream_chat(engine, mock_stream):
             tokens = list(engine.stream("test"))
         self.assertEqual(tokens, ["ok"])

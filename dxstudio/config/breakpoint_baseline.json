@@ -1,53 +1,53 @@
 {
-  "dx_agent_dev/static/css/console.css": [
+  "dxagent/static/css/console.css": [
     600,
     768,
     1200
   ],
-  "dx_app/static/css/graph-composer.css": [
+  "dxapp/static/css/graph-composer.css": [
     900,
     1200
   ],
-  "dx_app/static/css/style.css": [
+  "dxapp/static/css/style.css": [
     900
   ],
-  "dx_benchmark/static/css/style.css": [
+  "dxbenchmark/static/css/style.css": [
     600,
     900
   ],
-  "dx_compiler/static/css/style.css": [
+  "dxcompiler/static/css/style.css": [
     600,
     768,
     1200
   ],
-  "dx_edge/static/css/guide.css": [
+  "dxcloud/static/css/guide.css": [
     600,
     900
   ],
-  "dx_edge/static/css/style.css": [
+  "dxcloud/static/css/style.css": [
     600
   ],
-  "dx_modelzoo/static/css/style.css": [
+  "dxmodelzoo/static/css/style.css": [
     600,
     768,
     900,
     1440
   ],
-  "dx_monitor/static/css/style.css": [
+  "dxmonitor/static/css/style.css": [
     600,
     900
   ],
-  "dx_planner/static/css/style.css": [
+  "dxedgeguide/static/css/style.css": [
     768,
     900,
     1200,
     1440,
     1600
   ],
-  "dx_stream/static/css/pipeline-iso.css": [
+  "dxstream/static/css/pipeline-iso.css": [
     900
   ],
-  "dx_stream/static/css/stream.css": [
+  "dxstream/static/css/stream.css": [
     600,
     1200
   ],

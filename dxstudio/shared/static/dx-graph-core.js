@@ -9,7 +9,7 @@
   var NODE_W = 160, NODE_H = 56, PORT_R = 6, PORT_HIT = 12, GRID = 20, HISTORY_MAX = 50;
   var MIN_ZOOM = 0.3, MAX_ZOOM = 3, FIT_MAX_ZOOM = 1.25;
   var ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
-  /* dx_app's --output-layers names a frame's files <frame>_<node id>.png beside <frame>_base.png (the clean frame) and
+  /* dxapp's --output-layers names a frame's files <frame>_<node id>.png beside <frame>_base.png (the clean frame) and
      <frame>_events.png (the event panel); its --check refuses nodes with those ids. */
   var RESERVED_IDS = ['base', 'events'];
 

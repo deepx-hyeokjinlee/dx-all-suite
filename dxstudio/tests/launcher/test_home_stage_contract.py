@@ -71,7 +71,7 @@ def test_grid_is_eleven_tiles_in_spec_order():
     tiles = re.findall(r'class="(orbital-card|about-book-card(?: sdk-card)?)"(?:[^>]*data-app="(\w+)")?', grid)
     got = [app or ("sdk" if "sdk" in cls else "about") for cls, app in tiles]
     assert got == ["app", "stream", "zoo", "compiler", "benchmark", "planner",
-                   "dx_monitor", "agent", "edge", "sdk", "about"]
+                   "dxmonitor", "agent", "edge", "sdk", "about"]
 
 
 @pytest.mark.parametrize("gone", [

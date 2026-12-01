@@ -506,4 +506,4 @@ class TestLiveModulePortLabels:
         body = _function_body(src, "updateModulePortLabels")
         assert ".orbital-card[data-app]" in body
         assert "MODULE_PORT_HEALTH_KEYS" in body
-        assert "dx_monitor: 'monitor'" in src or 'dx_monitor: "monitor"' in src
+        assert "dxmonitor: 'monitor'" in src or 'dxmonitor: "monitor"' in src

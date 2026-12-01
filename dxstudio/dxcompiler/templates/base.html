@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dxcompiler — ONNX Compiler GUI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/shared/favicons/dxcompiler.svg">
+    <link rel="stylesheet" href="/static/shared/dx-fonts.css">
+    <link rel="stylesheet" href="/static/shared/dx-tokens.css">
+    <link rel="stylesheet" href="/static/shared/dx-semantic.css">
+    <link rel="stylesheet" href="/static/shared/dx-theme-light.css">
+    <link rel="stylesheet" href="/static/shared/dx-shell.css">
+    <link rel="stylesheet" href="/static/shared/dx-base.css">
+    <link rel="stylesheet" href="/static/shared/dx-utilities.css">
+    <link rel="stylesheet" href="/static/shared/dx-components.css">
+    <link rel="stylesheet" href="/static/shared/module-chrome.css?v={{ v }}">
+    <link rel="stylesheet" href="/static/shared/brand.css?v={{ v }}">
+    <link rel="stylesheet" href="/static/shared/tutorial.css">
+    <link rel="stylesheet" href="/static/shared/toolbar.css">
+    <link rel="stylesheet" href="/static/shared/chat-widget.css">
+    <link rel="stylesheet" href="/static/css/graph_viewer.css?m=dxcompiler&v={{ v }}">
+    <link rel="stylesheet" href="/static/css/style.css?m=dxcompiler&v={{ v }}">
+<script src="/static/shared/dx-theme.js"></script>
+<script src="/static/shared/dx-icon.js"></script>
+</head>
+<body>
+<div class="dx-shell dx-shell--no-tabs">
+{{DX_SHELL_RAIL}}
+<div class="dx-shell-body">
+{{DX_SHELL_HEADER}}
+    <main class="dx-shell-main">
+        {% block content %}{% endblock %}
+    </main>
+</div><!-- /dx-shell-body -->
+</div><!-- /dx-shell -->
+    <script src="/static/js/compiler-i18n.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/shared/i18n.js?v={{ v }}"></script>
+    <script src="/static/shared/dx-steps.js?v={{ v }}"></script>
+    <script src="/static/shared/server-error-i18n.js?v={{ v }}"></script>
+    <script src="/static/shared/brand.js?v={{ v }}"></script>
+    <script>
+DXBrand.mount({
+  target: '#dxBrand',
+  name: 'dxcompiler',
+  subtitle: {
+    ko: 'ONNX 컴파일러',
+    en: 'ONNX Compiler',
+    es: 'Compilador ONNX',
+    ja: 'ONNX コンパイラ',
+    'zh-CN': 'ONNX 编译器',
+    'zh-TW': 'ONNX 編譯器'
+  },
+  accent: 'var(--accent)'
+});
+    </script>
+    <script src="/static/shared/toolbar.js"></script>
+    <script>DXToolbar.init({ container: '.toolbar' });</script>
+    <script src="/static/js/dagre.min.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/graph_renderer.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/graph_viewer.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/viewer_panel.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/auto_compile.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/config_wizard.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/js/setup_panel.js?m=dxcompiler&v={{ v }}"></script>
+    <script src="/static/shared/chat-widget.js"></script>
+    <script>DXChat.init({ appName: 'dxcompiler' });</script>
+    <script src="/static/shared/tutorial-engine.js"></script>
+    <script src="/static/shared/tutorial-init.js"></script>
+    <script src="/static/js/tutorial.js?m=dxcompiler&v={{ v }}"></script>
+</body>
+</html>

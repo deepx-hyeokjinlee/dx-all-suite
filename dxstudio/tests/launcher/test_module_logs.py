@@ -15,7 +15,7 @@ import launcher.launcher as lmod
 
 def test_module_log_path_is_under_the_state_dir(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
-    assert lmod._module_log_path("dx_app") == tmp_path / "dxstudio" / "logs" / "dx_app.log"
+    assert lmod._module_log_path("dxapp") == tmp_path / "dxstudio" / "logs" / "dxapp.log"
 
 
 def test_pump_writes_stderr_and_rotates_at_the_cap(tmp_path):

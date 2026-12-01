@@ -3,7 +3,7 @@
 The About panel is driven by launcher/static/about-data.json, which is maintained
 quarterly and therefore goes stale between releases. This module refreshes the
 ``news.media`` list from a live DEEPX page so the panel can stay current without a
-release. It mirrors dx_modelzoo's public adapter (inject a ``fetch_text`` so it is
+release. It mirrors dxmodelzoo's public adapter (inject a ``fetch_text`` so it is
 offline-testable) and preserves the 6-language schema the About data + i18n audit
 require (auto-fetched titles are English; the other locales fall back to English until
 a human translation lands, which keeps the i18n contract green).

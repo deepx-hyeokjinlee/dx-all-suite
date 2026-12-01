@@ -94,7 +94,7 @@ def main() -> int:
         f"(v{meta.get('version', '?')}, imgsz {meta.get('imgsz', '?')})",
         f"- node {len(pts)} · edge {len(edges)} · 깊이 {max(depth) + 1} 층 · parameter {params:,}",
         "- op: " + " · ".join(f"{k} {v}" for k, v in ops.most_common()),
-        f"- compile 결과: 공식 Model Zoo `{args.dxnn.name}` ({args.dxnn.stat().st_size / 1e6:.1f} MB, "
+        f"- compile 결과: 공식 dxmodelzoo `{args.dxnn.name}` ({args.dxnn.stat().st_size / 1e6:.1f} MB, "
         f"onnx {args.onnx.stat().st_size / 1e6:.1f} MB)",
     ]
     if args.fps:

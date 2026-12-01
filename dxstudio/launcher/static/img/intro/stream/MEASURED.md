@@ -17,7 +17,7 @@ caption 은 가장 낮은 값을 내려 쓴다: **495 fps** — 16 × 30 = 480 �
 같은 조건의 다른 detection model (비교용): yolo26-n 640 212.21 · yolov8-n 640 199.32 · yolov5-n 640 141.04 ·
 yolov5-xs 512 151.55 FPS.
 
-## dx_stream 16채널 end-to-end
+## dxstream 16채널 end-to-end
 
 pipeline (채널마다, 16개 병렬, `sync=false`):
 
@@ -30,4 +30,4 @@ pipeline (채널마다, 16개 병렬, `sync=false`):
 - 병목은 NPU 가 아니라 host 다 (1080p decode 16개 + 320 resize 를 4-core N97 이 따라가지 못한다).
   그래서 caption 은 "16 × 30 fps" 가 아니라, 참인 NPU 수치로 말한다 (사용자 결정).
 - `dxpostprocess` 는 빠져 있다: 설치된 `libpostprocess_yolov5s_6.so` 가 이 model 에서 SIGSEGV 를
-  낸다 (vah264dec · avdec_h264 둘 다, 입력 320 으로 다시 build 해도 같다). dx_stream 쪽 문제로 따로 본다.
+  낸다 (vah264dec · avdec_h264 둘 다, 입력 320 으로 다시 build 해도 같다). dxstream 쪽 문제로 따로 본다.

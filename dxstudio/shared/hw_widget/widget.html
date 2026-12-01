@@ -409,7 +409,7 @@ body:has(.dx-shell-rail) .hw-float{left:calc(var(--dx-rail-w,56px) + var(--sp-3,
 
   /* ── Threshold loading ── */
   function _loadThresholds(){
-    fetch('/dx_monitor/api/system_info').then(function(r){return r.json();})
+    fetch('/dxmonitor/api/system_info').then(function(r){return r.json();})
       .then(function(d){_thresholds=(d&&d.thresholds)||{};if(_lastPayload)_update(_lastPayload);})
       .catch(function(){});
   }
@@ -417,7 +417,7 @@ body:has(.dx-shell-rail) .hw-float{left:calc(var(--dx-rail-w,56px) + var(--sp-3,
   /* ── HW data receiver ──────────────────────────────────────────────────
      This widget is injected into EVERY module page AND the launcher shell.
      It must NOT open its own EventSource: kept-alive module iframes would each
-     hold a permanent /dx_monitor/api/hw_stream connection, and N of them
+     hold a permanent /dxmonitor/api/hw_stream connection, and N of them
      exhaust the browser's ~6-connections-per-origin limit (everything is
      proxied through one origin), starving module navigation and health-checks.
 

@@ -1,8 +1,8 @@
 """The NPU Monitor float, folded, docks into the module rail.
 
 A folded float over the bottom-left of a module page covers controls there (at 1440 and 390 px, scrolled to the
-end: the Model Zoo category checkbox, the Compiler's Nodes/Edges/Zoom status, EdgeGuide's channel slider and task
-buttons, an Agent Dev example card, the DX App model table). On a page with the module rail the folded widget is
+end: the dxmodelzoo category checkbox, the Compiler's Nodes/Edges/Zoom status, dxedgeguide's channel slider and task
+buttons, an dxagent example card, the dxapp model table). On a page with the module rail the folded widget is
 a rail button above Hub; opening it shows the panel beside the rail. A page without the rail (the launcher's SDK
 Library) keeps the floating pill.
 """
@@ -63,7 +63,7 @@ def _open(browser, module, width):
 
 
 @pytest.mark.parametrize("width", [1440, 390])
-@pytest.mark.parametrize("module", ["dx_planner", "dx_compiler", "dx_modelzoo"])
+@pytest.mark.parametrize("module", ["dxedgeguide", "dxcompiler", "dxmodelzoo"])
 def test_folded_widget_is_a_rail_button_and_covers_nothing(browser, module, width):
     srv, ctx, pg = _open(browser, module, width)
     try:
@@ -96,7 +96,7 @@ def test_folded_widget_is_a_rail_button_and_covers_nothing(browser, module, widt
 
 
 def test_rail_button_shows_the_npu_temperature_state(browser):
-    srv, ctx, pg = _open(browser, "dx_planner", 1440)
+    srv, ctx, pg = _open(browser, "dxedgeguide", 1440)
     try:
         btn = pg.locator(".dx-shell-rail-foot .hw-rail-btn")
         btn.wait_for(timeout=5000)

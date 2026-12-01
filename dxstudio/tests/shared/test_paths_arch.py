@@ -31,8 +31,8 @@ def test_pick_build_dir_prefers_existing_then_host(tmp_path, monkeypatch):
 
 
 def test_configs_use_shared_build_dir_rule():
-    from dx_app.core import config as app_config
-    from dx_modelzoo.core import config as mz_config
+    from dxapp.core import config as app_config
+    from dxmodelzoo.core import config as mz_config
     assert app_config.BUILD_DIR == paths.pick_build_dir(app_config.DX_APP_ROOT)
     assert mz_config.BUILD_DIR == paths.pick_build_dir(mz_config.DX_APP_ROOT)
     assert app_config._BUILD_DIR_CANDIDATES[0].parent.parent.name == f"build_{paths.host_arch()}"

@@ -14,14 +14,14 @@ bash scripts/i18n_audit_gate.sh
 echo ""
 echo "== Module runtime refresh contracts =="
 "$PY" -m pytest \
-  tests/dx_app/test_runtime_lang_refresh.py \
-  tests/dx_stream/test_runtime_lang_refresh.py \
-  tests/dx_compiler/test_runtime_lang_refresh.py \
-  tests/dx_modelzoo/test_runtime_lang_refresh.py \
-  tests/dx_benchmark/test_runtime_lang_refresh.py \
-  tests/dx_planner/test_runtime_lang_refresh.py \
-  tests/dx_agent_dev/test_runtime_lang_refresh.py \
-  tests/dx_edge/test_ui.py \
+  tests/dxapp/test_runtime_lang_refresh.py \
+  tests/dxstream/test_runtime_lang_refresh.py \
+  tests/dxcompiler/test_runtime_lang_refresh.py \
+  tests/dxmodelzoo/test_runtime_lang_refresh.py \
+  tests/dxbenchmark/test_runtime_lang_refresh.py \
+  tests/dxedgeguide/test_runtime_lang_refresh.py \
+  tests/dxagent/test_runtime_lang_refresh.py \
+  tests/dxcloud/test_ui.py \
   tests/launcher/test_runtime_lang_refresh_contracts.py \
   tests/shared/test_lang_refresh_contracts.py \
   tests/shared/test_chat_runtime_lang_refresh.py \

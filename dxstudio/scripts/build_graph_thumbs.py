@@ -1,19 +1,19 @@
-"""Result thumbnails of the Graph Composer's example graphs (dx_app's samples: the templates with logic blocks and
+"""Result thumbnails of the Graph Composer's example graphs (dxapp's samples: the templates with logic blocks and
 the engine examples).
 
-Runs each example whose models are installed once on the NPU through dx_app/core/graph_run.py (the real graph
+Runs each example whose models are installed once on the NPU through dxapp/core/graph_run.py (the real graph
 binary, the graph's own sample input, one frame) and writes its rendered result, cropped to 16:9 (or, for an
-example in FRAMING, shown whole on the backdrop) and scaled to 320x180, to dx_app/static/img/graph-examples/<id>.jpg; an example with a model missing is named and left out. A
+example in FRAMING, shown whole on the backdrop) and scaled to 320x180, to dxapp/static/img/graph-examples/<id>.jpg; an example with a model missing is named and left out. A
 run of several sources becomes a grid, one cell per source, as the results view lays them out. The palette shows it
-(graph_catalog._thumb) unless dx_app ships its own <id>.jpg next to the graph.
+(graph_catalog._thumb) unless dxapp ships its own <id>.jpg next to the graph.
 
     .venv/bin/python -m scripts.build_graph_thumbs [--only <id> ...]
     .venv/bin/python -m scripts.build_graph_thumbs --tutorial-preview multistream_people_count
 
 --tutorial-preview records the tutorial's result preview instead (tutorial.js, graph section): one image run of that
-example with its layers, scaled down, into dx_app/static/img/graph-tutorial/ with preview.json.
+example with its layers, scaled down, into dxapp/static/img/graph-tutorial/ with preview.json.
 
-Contract: tests/dx_app/test_graph_thumbs.py
+Contract: tests/dxapp/test_graph_thumbs.py
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ SIZE = (320, 180)
 QUALITY = 80
 GAP = 2                       # px between the cells of a grid thumbnail
 BACKDROP = (16, 16, 16)       # an empty cell of a 2x2 grid
-TUTORIAL_DIR = Path(__file__).resolve().parents[1] / "dx_app" / "static" / "img" / "graph-tutorial"
+TUTORIAL_DIR = Path(__file__).resolve().parents[1] / "dxapp" / "static" / "img" / "graph-tutorial"
 TUTORIAL_URL = "/static/img/graph-tutorial/"
 PREVIEW_WIDTH = 640
 # What the tutorial's recorded result keeps of a run's result (graph_run.result): no run id (nothing on the server
@@ -163,14 +163,14 @@ def write_preview(r: dict, outputs_dir: Path, out_dir: Path = None, url: str = T
 
 def result_picture(output: Path) -> bytes:
     """The rendered result of a run: the image, or a video's first frame."""
-    from dx_app.core import graph_frame, graph_run
+    from dxapp.core import graph_frame, graph_run
     if output.suffix.lower() in graph_run._VIDEO_EXT:
         return graph_frame._video_frame(output)
     return output.read_bytes()
 
 
 def run_once(graph: dict, timeout: float = 180.0) -> dict:
-    from dx_app.core import graph_run
+    from dxapp.core import graph_run
     body, code = graph_run.start(graph, frames=1)
     if code != 200:
         return {"ok": False, "errors": [{"code": body.get("error_key"), "what": body.get("error")}]}
@@ -200,7 +200,7 @@ def plan(examples: list, installed: set, only=None) -> tuple:
 
 def record_preview(example_id: str) -> int:
     """Run one example once on the NPU and keep its result as the tutorial's preview."""
-    from dx_app.core import config, graph_catalog
+    from dxapp.core import config, graph_catalog
     ex = next((e for e in graph_catalog.examples() if e["id"] == example_id), None)
     if ex is None:
         print(f"FAIL {example_id}: no such example")
@@ -222,7 +222,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tutorial-preview", metavar="ID", default=None,
                     help="record the tutorial's result preview from this example instead of thumbnails")
     args = ap.parse_args(argv)
-    from dx_app.core import config, graph_catalog
+    from dxapp.core import config, graph_catalog
     if args.tutorial_preview:
         return record_preview(args.tutorial_preview)
     out_dir = graph_catalog.THUMBS_DIR

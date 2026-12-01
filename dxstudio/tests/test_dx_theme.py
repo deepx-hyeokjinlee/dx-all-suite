@@ -12,14 +12,14 @@ THEME_JS = ROOT / "shared" / "static" / "dx-theme.js"
 TOOLBAR_JS = ROOT / "shared" / "static" / "toolbar.js"
 
 SURFACES = (
-    "dx_app/templates/index.html",
-    "dx_stream/templates/index.html",
-    "dx_benchmark/templates/index.html",
-    "dx_monitor/templates/index.html",
-    "dx_modelzoo/templates/index.html",
-    "dx_planner/templates/index.html",
-    "dx_compiler/templates/base.html",
-    "dx_agent_dev/templates/index.html",
+    "dxapp/templates/index.html",
+    "dxstream/templates/index.html",
+    "dxbenchmark/templates/index.html",
+    "dxmonitor/templates/index.html",
+    "dxmodelzoo/templates/index.html",
+    "dxedgeguide/templates/index.html",
+    "dxcompiler/templates/base.html",
+    "dxagent/templates/index.html",
     "launcher/static/index.html",
 )
 

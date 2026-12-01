@@ -1,6 +1,6 @@
-"""SDKREQ-474 [DX App] integrated workflow — DX App inside a real ./launcher.sh studio.
+"""SDKREQ-474 [dxapp] integrated workflow — dxapp inside a real ./launcher.sh studio.
 
-DX App runs on the real dx-runtime/dx_app tree. NPU checks run real inference on the board's DX-M1
+dxapp runs on the real dx-runtime/dx_app tree. NPU checks run real inference on the board's DX-M1
 and are separate tests (and separate AC) so their time shows on their own. Where a check would
 download or change files (ModelZoo download, benchmark runs) the API is answered by the test.
 """
@@ -75,7 +75,7 @@ def _benchmark_model(frame) -> dict:
 
 def _graph_example(catalog) -> dict:
     if catalog.get("available") is False and catalog.get("error") == "graph_binary_missing":
-        pytest.skip("NOT RUN: Graph binaries not built; in dx_app run "
+        pytest.skip("NOT RUN: Graph binaries not built; in dxapp run "
                     "./build.sh --target multi_model_graph_sync multi_model_graph_async or ./build.sh --all")
     assert not catalog.get("error"), catalog
     examples = [example for example in catalog.get("examples", []) if not example.get("logic")]
@@ -156,7 +156,7 @@ def test_run_inference_offers_image_video_camera_and_rtsp_inputs(pages):
     frame.locator('.run-tab[data-rtab="continuous"]').click()
     kinds = frame.locator("#c-input-type option").evaluate_all("els => els.map(e => e.value)")
     assert {"video", "camera", "rtsp"} <= set(kinds), kinds
-    cams = json.loads(http_get(pages.studio.base + "/app/api/cameras", headers={"Sec-Fetch-Dest": "empty"})[2])
+    cams = json.loads(http_get(pages.studio.base + "/dxapp/api/cameras", headers={"Sec-Fetch-Dest": "empty"})[2])
     assert isinstance(cams, list)
     frame.select_option("#c-input-type", "camera")
     if not cams:
@@ -247,7 +247,7 @@ def test_benchmark_runs_the_checked_models_and_shows_results_and_a_chart(pages):
         route.fulfill(status=200, content_type="application/json", body=json.dumps({
             "exit_code": 0, "fps": 123.4, "latency_ms": 8.1, "output": "", "elapsed": 1.2, "perf": {"fps": 123.4}}))
 
-    # DX App calls /api/... from inside its iframe; the launcher routes it to DX App by the frame it came from.
+    # dxapp calls /api/... from inside its iframe; the launcher routes it to dxapp by the frame it came from.
     page.route("**/api/run", run)
     _nav(frame, "bench")
     frame.wait_for_function("() => document.getElementById('bench-sel')?.querySelector('tbody')"
@@ -391,7 +391,7 @@ def test_outputs_filter_and_view_and_reference_points_to_the_compiler(pages):
 def test_a_bad_run_request_gets_a_clear_error(studio):
     import urllib.request
 
-    req = urllib.request.Request(studio.base + "/app/api/run", data=json.dumps({"category": "bogus", "model": "x"}).encode(),
+    req = urllib.request.Request(studio.base + "/dxapp/api/run", data=json.dumps({"category": "bogus", "model": "x"}).encode(),
                                  headers={"Content-Type": "application/json", "Origin": studio.base}, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=30) as r:

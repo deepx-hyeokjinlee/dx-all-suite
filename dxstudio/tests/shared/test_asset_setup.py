@@ -474,8 +474,8 @@ def test_app_cli_matches_actual_sdk_checkout_and_media_consumers(tmp_path, monke
     (root / "scripts" / "modelzoo_manifest.json").write_text(json.dumps(manifest[:1]))
 
     module = assets()
-    gallery = importlib.import_module("dx_app.core.assets")
-    config = importlib.import_module("dx_app.core.config")
+    gallery = importlib.import_module("dxapp.core.assets")
+    config = importlib.import_module("dxapp.core.config")
     assert config.SAMPLE_DIR == config.DX_APP_ROOT / "sample"
     assert config.ASSETS_DIR == config.DX_APP_ROOT / "assets"
     default_video = Path(config._DEFAULT_VIDEO)

@@ -23,66 +23,66 @@ JOURNEY_MODULES = [
         "ready_timeout": 60000,
     },
     {
-        "id": "dx_modelzoo",
-        "server": "dx_modelzoo",
+        "id": "dxmodelzoo",
+        "server": "dxmodelzoo",
         "setup": "() => {}",
         "wait": "#dxToolbar",
         "ready": "() => window._dxTutorial && document.querySelector('.mz-card')",
         "ready_timeout": 60000,
     },
     {
-        "id": "dx_app",
-        "server": "dx_app",
+        "id": "dxapp",
+        "server": "dxapp",
         "setup": "() => {}",
         "wait": "#dxToolbar",
         "ready": "() => typeof nav==='function' && window._dxTutorial",
     },
     {
-        "id": "dx_stream",
-        "server": "dx_stream",
+        "id": "dxstream",
+        "server": "dxstream",
         "setup": "() => { const d = document.getElementById('dx-input-modal'); if (d && d.open) d.close(); }",
         "wait": "#dxToolbar",
         "ready": "() => typeof DXStream!=='undefined' && window._dxTutorial",
     },
     {
         # Every module with a tutorial needs a journey here, Compiler included.
-        "id": "dx_compiler",
-        "server": "dx_compiler",
+        "id": "dxcompiler",
+        "server": "dxcompiler",
         "setup": "() => {}",
         "wait": "#dxToolbar",
         "ready": "() => window._dxTutorial && document.getElementById('compile-main-btn')",
     },
     {
-        "id": "dx_planner",
-        "server": "dx_planner",
+        "id": "dxedgeguide",
+        "server": "dxedgeguide",
         "setup": "() => {}",
         "wait": "#plannerWorkspace",
         "ready": "() => window._dxTutorial",
     },
     {
-        "id": "dx_benchmark",
-        "server": "dx_benchmark",
+        "id": "dxbenchmark",
+        "server": "dxbenchmark",
         "setup": "() => {}",
         "wait": "#dxToolbar",
         "ready": "() => typeof BenchApp!=='undefined' && window._dxTutorial",
     },
     {
-        "id": "dx_monitor",
-        "server": "dx_monitor",
+        "id": "dxmonitor",
+        "server": "dxmonitor",
         "setup": "() => {}",
         "wait": ".monitor-main",
         "ready": "() => window._dxTutorial",
     },
     {
-        "id": "dx_edge",
-        "server": "dx_edge",
+        "id": "dxcloud",
+        "server": "dxcloud",
         "setup": "() => {}",
         "wait": ".edge-main",
         "ready": "() => window._dxTutorial",
     },
     {
-        "id": "dx_agent_dev",
-        "server": "dx_agent_dev",
+        "id": "dxagent",
+        "server": "dxagent",
         "setup": "() => {}",
         "wait": ".agent-layout",
         "ready": "() => window._dxTutorial",
@@ -141,7 +141,7 @@ _JOURNEY_AXES = [(m, lang) for m in JOURNEY_MODULES for lang in JOURNEY_LANGS]
     ids=[f"{m['id']}-{lang}" for m, lang in _JOURNEY_AXES],
 )
 def test_tutorial_ui_journey_no_visual_defects(page, mod, lang, monkeypatch):
-    if mod["id"] == "dx_agent_dev":
+    if mod["id"] == "dxagent":
         monkeypatch.setenv("DX_AGENT_DEV_PIN_AGENTS", "copilot,claude")
     server, port = start_module_server(mod["server"])
     try:
@@ -156,7 +156,7 @@ def test_tutorial_ui_journey_no_visual_defects(page, mod, lang, monkeypatch):
         )
         failures = summarize(results)
         if not installed_sdk.dx_app_root().is_dir() and not installed_sdk.strict():
-            # Without dx_app, Run Demo has no demos and Model Zoo no example code: those steps float by design.
+            # Without dxapp, Run Demo has no demos and dxmodelzoo no example code: those steps float by design.
             failures = [f for f in failures if "|FLOATING_FALLBACK|" not in f]
         assert results, f"{mod['id']}[{lang}]: journey produced no step checks"
         assert not failures, (

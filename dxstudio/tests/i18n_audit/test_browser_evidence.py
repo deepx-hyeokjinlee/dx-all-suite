@@ -10,7 +10,7 @@ from tools.i18n_audit.browser_evidence import (
 
 def test_browser_observation_writes_stable_json(tmp_path):
     observation = BrowserObservation(
-        module="dx_stream",
+        module="dxstream",
         state="entry",
         route="/",
         locale="es",
@@ -23,10 +23,10 @@ def test_browser_observation_writes_stable_json(tmp_path):
     path = write_browser_observation(tmp_path, observation)
 
     payload = json.loads(path.read_text(encoding="utf-8"))
-    assert payload["module"] == "dx_stream"
+    assert payload["module"] == "dxstream"
     assert payload["locale"] == "es"
     assert payload["issue_type"] == "runtime-not-switching"
-    assert path.name == "dx_stream-entry-es.json"
+    assert path.name == "dxstream-entry-es.json"
 
 
 def test_load_browser_evidence_reads_all_json(tmp_path):

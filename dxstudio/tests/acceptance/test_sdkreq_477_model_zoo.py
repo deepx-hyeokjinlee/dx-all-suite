@@ -1,6 +1,6 @@
-"""SDKREQ-477 [Model Zoo] browse and run models — DX Model Zoo inside a real ./launcher.sh studio.
+"""SDKREQ-477 [dxmodelzoo] browse and run models — dxmodelzoo inside a real ./launcher.sh studio.
 
-Run Inference goes through DX App (the launcher's DX App) to the board's NPU.
+Run Inference goes through dxapp (the launcher's dxapp) to the board's NPU.
 """
 from __future__ import annotations
 
@@ -26,14 +26,14 @@ def _zoo(pages, path="", lang="en"):
 
 
 def _catalog(studio):
-    d = json.loads(http_get(studio.base + "/zoo/api/catalog", headers={"Sec-Fetch-Dest": "empty"})[2])
+    d = json.loads(http_get(studio.base + "/dxmodelzoo/api/catalog", headers={"Sec-Fetch-Dest": "empty"})[2])
     return d.get("models", d) if isinstance(d, dict) else d
 
 
 def _downloaded_detector(studio) -> dict:
     ms = [m for m in _catalog(studio) if (m.get("downloaded_qlite") or m.get("downloaded"))
           and m.get("category") == "object_detection"]
-    assert ms, "no downloaded object detection model in the Model Zoo"
+    assert ms, "no downloaded object detection model in the dxmodelzoo"
     for pref in ("yolov8n", "yolo26n", "yolov5s"):
         for m in ms:
             if m.get("id") == pref:
@@ -101,10 +101,10 @@ def test_model_detail_has_its_sections_code_tabs_and_downloads(pages, studio):
     assert rows.count() >= 5
     href = frame.locator("a.mz-artifact-link").first.get_attribute("href")
     if href.startswith("/"):     # local bytes (200), the CDN (302) or not published yet (404) — never an error page
-        url = studio.base + ("/zoo" + href if href.startswith("/api") else href)
+        url = studio.base + ("/dxmodelzoo" + href if href.startswith("/api") else href)
         status = http_get(url, timeout=30, headers={"Sec-Fetch-Dest": "empty"}, follow=False)[0]
         assert status in (200, 302, 404), status
-    assert frame.locator('[data-quant="qlite"]').count() >= 1, "DX App is running, so Download Q-Lite is offered"
+    assert frame.locator('[data-quant="qlite"]').count() >= 1, "dxapp is running, so Download Q-Lite is offered"
 
 
 def test_run_inference_with_the_default_image_on_the_npu(pages, studio):
@@ -126,7 +126,7 @@ def test_without_dx_app_run_inference_is_disabled_with_a_reason(pages, studio):
     model = _downloaded_detector(studio)
     page = pages.new(None)
     def health(route):
-        if "/zoo/" in (route.request.headers.get("referer") or ""):    # Model Zoo's own health, not the launcher's
+        if "/dxmodelzoo/" in (route.request.headers.get("referer") or ""):    # dxmodelzoo's own health, not the launcher's
             route.fulfill(status=200, content_type="application/json",
                           body=json.dumps({"ok": True, "dx_app_alive": False}))
         else:
@@ -142,7 +142,7 @@ def test_without_dx_app_run_inference_is_disabled_with_a_reason(pages, studio):
     frame.evaluate("() => document.querySelectorAll('#sectionExample details').forEach(d => d.open = true)")
     frame.wait_for_function("() => { const b = document.getElementById('btnRunDefault'); return b && b.disabled; }",
                             timeout=30000)
-    assert "DX App is not running" in frame.locator("#inferencePanel").inner_text()
+    assert "dxapp is not running" in frame.locator("#inferencePanel").inner_text()
 
 
 _CARD_PROBE = """async (id) => {
@@ -156,7 +156,7 @@ _CARD_PROBE = """async (id) => {
 
 def _card_model(frame, studio) -> dict:
     """A downloaded model whose card the server can render. The card is rendered from the
-    installed dx_app example; an SDK whose dx_app has none for the downloaded models cannot
+    installed dxapp example; an SDK whose dxapp has none for the downloaded models cannot
     produce one (NOT RUN), while any other refusal is a failure."""
     models = [m for m in _catalog(studio) if m.get("downloaded_qlite") or m.get("downloaded")]
     models.sort(key=lambda m: (m.get("category") != "object_detection", m.get("id") or ""))
@@ -166,8 +166,8 @@ def _card_model(frame, studio) -> dict:
         if got["status"] == 200:
             return model
         refused.append(f"{model['id']}: {got['status']} {got['error']}")
-        assert got["error"] == "No dx_app example for this model", "; ".join(refused)
-    pytest.skip("NOT RUN: the installed dx_app has no example for any downloaded model, and the card is "
+        assert got["error"] == "No dxapp example for this model", "; ".join(refused)
+    pytest.skip("NOT RUN: the installed dxapp has no example for any downloaded model, and the card is "
                 "rendered from it (" + "; ".join(refused[:3]) + ")")
 
 

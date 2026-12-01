@@ -9,13 +9,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 ZOOM_SAFE_MODULES = {
-    "dx_app": ROOT / "dx_app/static/css/style.css",
-    "dx_stream": ROOT / "dx_stream/static/css/stream.css",
-    "dx_compiler": ROOT / "dx_compiler/static/css/style.css",
-    "dx_benchmark": ROOT / "dx_benchmark/static/css/style.css",
+    "dxapp": ROOT / "dxapp/static/css/style.css",
+    "dxstream": ROOT / "dxstream/static/css/stream.css",
+    "dxcompiler": ROOT / "dxcompiler/static/css/style.css",
+    "dxbenchmark": ROOT / "dxbenchmark/static/css/style.css",
 }
 
-PIPELINE_ISO = ROOT / "dx_stream/static/css/pipeline-iso.css"
+PIPELINE_ISO = ROOT / "dxstream/static/css/pipeline-iso.css"
 TOOLBAR_CSS = ROOT / "shared/static/toolbar.css"
 LAUNCHER_CSS = ROOT / "launcher/static/style.css"
 SDK_LIBRARY_CSS = ROOT / "launcher/static/sdk-library.css"
@@ -45,8 +45,8 @@ def test_body_allows_horizontal_scroll_on_zoom(module: str, css_path: Path):
 # Modules on the shared App Shell have .dx-shell from shared/static/dx-shell.css as their
 # shell root instead of .app. Add each module here when it moves to the shared shell.
 SHELL_ROOTS = {
-    "dx_app": (ROOT / "shared/static/dx-shell.css", ".dx-shell"),
-    "dx_stream": (ROOT / "shared/static/dx-shell.css", ".dx-shell"),
+    "dxapp": (ROOT / "shared/static/dx-shell.css", ".dx-shell"),
+    "dxstream": (ROOT / "shared/static/dx-shell.css", ".dx-shell"),
 }
 
 # .modal-overlay lives in the shared component layer for all eight modules. The contract
@@ -72,7 +72,7 @@ def test_app_shell_uses_percent_width_not_viewport(module: str):
     assert "width:100%" in body
 
 
-@pytest.mark.parametrize("module,css_path", [("dx_app", ZOOM_SAFE_MODULES["dx_app"]), ("dx_stream", ZOOM_SAFE_MODULES["dx_stream"])])
+@pytest.mark.parametrize("module,css_path", [("dxapp", ZOOM_SAFE_MODULES["dxapp"]), ("dxstream", ZOOM_SAFE_MODULES["dxstream"])])
 def test_modal_overlay_uses_percent_not_viewport(module: str, css_path: Path):
     css = _owner_css(css_path, ".modal-overlay")
     overlay = re.search(r"\.modal-overlay\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
@@ -102,7 +102,7 @@ def test_pipeline_property_panel_can_shrink():
 
 
 def test_compiler_form_panel_uses_min_width():
-    css = _read(ZOOM_SAFE_MODULES["dx_compiler"])
+    css = _read(ZOOM_SAFE_MODULES["dxcompiler"])
     assert "width: min(550px" in css or "width:min(550px" in css.replace(" ", "")
 
 
@@ -138,7 +138,7 @@ def test_sdk_list_sidebar_can_shrink():
 
 @pytest.mark.parametrize(
     "module",
-    ["dx_app", "dx_stream", "dx_compiler", "dx_benchmark", "dx_planner", "dx_modelzoo", "dx_monitor", "dx_agent_dev"],
+    ["dxapp", "dxstream", "dxcompiler", "dxbenchmark", "dxedgeguide", "dxmodelzoo", "dxmonitor", "dxagent"],
 )
 def test_entry_page_no_horizontal_overflow_at_browser_zoom(module: str):
     pytest.importorskip("playwright.sync_api")
@@ -225,7 +225,7 @@ def test_dx_stream_pipeline_page_no_horizontal_overflow(zoom: float):
 
     from tests.server_helpers import start_module_server
 
-    server, port = start_module_server("dx_stream")
+    server, port = start_module_server("dxstream")
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -236,7 +236,7 @@ def test_dx_stream_pipeline_page_no_horizontal_overflow(zoom: float):
             page.wait_for_selector("#page-pipeline.active", timeout=10000)
             page.wait_for_selector(".pipeline-builder", timeout=10000)
             overflow = _doc_overflow(page, zoom)
-            assert overflow == 0, f"dx_stream pipeline overflow {overflow}px at zoom {zoom}"
+            assert overflow == 0, f"dxstream pipeline overflow {overflow}px at zoom {zoom}"
             browser.close()
     finally:
         server.shutdown()

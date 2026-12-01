@@ -23,7 +23,7 @@
   // Order matters: **more specific patterns first** —
   // 'Invalid input_shapes for X' comes before 'Invalid input_shapes:'.
   var _SERVER_ERROR_PATTERNS = [
-    // DX Stream runtime contract
+    // dxstream runtime contract
     {
       re: /^Runtime contract failed: (\S+)$/,
       ko: '런타임 점검을 통과하지 못했습니다 ($1)',
@@ -66,7 +66,7 @@
       'zh-TW': '目前的執行階段設定中沒有原生函式庫目錄。',
     },
     {
-      re: /^Run the DX-Runtime Dependencies step in (?:DX Stream )?Setup, then try again\.$/,
+      re: /^Run the DX-Runtime Dependencies step in (?:dxstream )?Setup, then try again\.$/,
       ko: 'Setup에서 DX-Runtime 종속성 설치 단계를 실행한 뒤 다시 시도하세요.',
       ja: 'Setup で DX-Runtime 依存関係のステップを実行してから、もう一度お試しください。',
       es: 'Ejecute el paso DX-Runtime Dependencies en Setup y vuelva a intentarlo.',
@@ -273,7 +273,7 @@
       'zh-CN': '$1 必须是路径字符串（收到 $2）',
       'zh-TW': '$1 必須是路徑字串（收到 $2）',
     },
-    // Arithmetic transforms (add/sub/mul/div .x) — dx_compiler/core/validation.py
+    // Arithmetic transforms (add/sub/mul/div .x) — dxcompiler/core/validation.py
     {
       re: /^Invalid (.+?): (.+?) — expected a finite number or a non-empty list of finite numbers$/,
       ko: '$1의 $2을(를) 쓸 수 없습니다 — 유한한 숫자 또는 비어 있지 않은 유한 숫자 목록이어야 합니다',
@@ -362,7 +362,7 @@
       'zh-CN': '需要 $1 参数',
       'zh-TW': '需要 $1 參數',
     },
-    // Compile path policy (dx_compiler/core/path_policy.py)
+    // Compile path policy (dxcompiler/core/path_policy.py)
     {
       re: /^(.+?) is outside the allowed folders$/,
       ko: '$1이(가) 허용된 폴더 밖에 있습니다 (suite 폴더 · studio var · 홈 · /media · /mnt)',

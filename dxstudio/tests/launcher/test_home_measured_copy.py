@@ -1,4 +1,4 @@
-"""The Hub's "Measured on DX-M1" card shows DX Model Zoo figures (catalog performance.fps) — DEEPX's measurements
+"""The Hub's "Measured on DX-M1" card shows dxmodelzoo figures (catalog performance.fps) — DEEPX's measurements
 on DX-M1, not a run on this PC. Its tour step and the manual must not say "measured on this device"."""
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def test_tour_step_says_whose_measurement_it_is():
     step = _tour_step()
     for phrase in THIS_DEVICE:
         assert phrase not in step, phrase
-    for lang_text in ("DEEPX", "DX-M1", "DX Model Zoo"):
+    for lang_text in ("DEEPX", "DX-M1", "dxmodelzoo"):
         assert step.count(lang_text) >= 6, lang_text      # every language names the source
 
 
@@ -33,4 +33,4 @@ def test_hub_manual_does_not_claim_a_local_run():
         pytest.skip("manual not shipped in this checkout (read on developer.deepx.ai)")
     hub = manual.read_text(encoding="utf-8")
     line = next(l for l in hub.splitlines() if "**Measured on DX-M1**" in l)
-    assert "this device" not in line and "DX Model Zoo" in line
+    assert "this device" not in line and "dxmodelzoo" in line

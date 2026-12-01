@@ -234,7 +234,7 @@ def _deep(browser, port, path):
 
 def test_a_deep_link_into_a_module_does_not_open_the_launcher_guide_over_it(port, browser):
     """Entering by a module URL must not open the 'Launcher Home' guide on top of the module's guide."""
-    ctx, page = _deep(browser, port, "/zoo")
+    ctx, page = _deep(browser, port, "/dxmodelzoo")
     try:
         assert page.evaluate("DXLauncher.currentApp") == "zoo"
         assert page.locator(".dxt-toc.open").count() == 0

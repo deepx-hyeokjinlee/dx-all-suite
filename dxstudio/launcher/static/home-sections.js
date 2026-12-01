@@ -10,7 +10,7 @@
  *
  * The home is a workspace, so it shows only the one number worth seeing from
  * the front door, on the card that opens that module; browsing models belongs
- * in Model Zoo.
+ * in dxmodelzoo.
  */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
   /* card data-app → the key checkHealth() files it under */
   var HEALTH_KEY = {
     app: 'app', stream: 'stream', zoo: 'zoo', compiler: 'compiler',
-    planner: 'planner', benchmark: 'benchmark', dx_monitor: 'monitor', agent: 'agent',
+    planner: 'planner', benchmark: 'benchmark', dxmonitor: 'monitor', agent: 'agent',
     edge: 'edge'
   };
 
@@ -43,7 +43,7 @@
      shipped prose.
      Contract: tests/launcher/test_home_module_facts.py */
   var MODULE_FACTS = [
-    { app: 'zoo', url: '/zoo/api/catalog', pick: function (d) {
+    { app: 'zoo', url: '/dxmodelzoo/api/catalog', pick: function (d) {
         var models = (d && d.models) || (Array.isArray(d) ? d : []);
         if (!models.length) return null;
         var tasks = {};
@@ -55,29 +55,29 @@
         document.dispatchEvent(new CustomEvent('dx-home-catalog', { detail: models }));
         return [[models.length, 'models'], [Object.keys(tasks).length, 'tasks']];
       } },
-    { app: 'app', url: '/app/api/demos', pick: function (d) {
+    { app: 'app', url: '/dxapp/api/demos', pick: function (d) {
         var demos = (d && d.demos) || [];
         if (!demos.length) return null;
         var groups = {};
         demos.forEach(function (x) { if (x.group) groups[x.group] = 1; });
         return [[demos.length, 'demos'], [Object.keys(groups).length, 'groups']];
       } },
-    { app: 'stream', url: '/stream/api/demos', pick: function (d) {
+    { app: 'stream', url: '/dxstream/api/demos', pick: function (d) {
         var n = Array.isArray(d) ? d.length : 0;
         return n ? [[n, 'demos']] : null;
       } },
-    { app: 'agent', url: '/agent/api/agent/showcases', pick: function (d) {
+    { app: 'agent', url: '/dxagent/api/agent/showcases', pick: function (d) {
         var n = ((d && d.showcases) || []).length;
         return n ? [[n, 'showcases']] : null;
       } },
-    { app: 'benchmark', url: '/benchmark/api/results', pick: function (d) {
+    { app: 'benchmark', url: '/dxbenchmark/api/results', pick: function (d) {
         var rows = Array.isArray(d) ? d : [];
         if (!rows.length) return null;
         var runs = 0;
         rows.forEach(function (r) { runs += ((r && r.runs) || []).length; });
         return [[rows.length, 'platforms'], [runs, 'runs']];
       } },
-    { app: 'dx_monitor', url: '/dx_monitor/api/hw_status', pick: function (d) {
+    { app: 'dxmonitor', url: '/dxmonitor/api/hw_status', pick: function (d) {
         var npu = ((d && d.npus) || [])[0];
         if (!npu) return null;
         var out = [];
@@ -119,8 +119,8 @@
   function _fmt(n) {
     return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
-  /* One line in the right-hand widget. Speed is shown by Benchmark and Model Zoo; this
-     line only says how many models DEEPX measured on DX-M1 (Model Zoo catalog). */
+  /* One line in the right-hand widget. Speed is shown by Benchmark and dxmodelzoo; this
+     line only says how many models DEEPX measured on DX-M1 (dxmodelzoo catalog). */
   function _paintMeasuredCount(models) {
     var note = $('measuredCount');
     if (!note) return;
@@ -218,7 +218,7 @@
   }
 
   ns.refreshModuleState = refreshModuleState;
-  /* A card's data-app and its health key differ (dx_monitor → monitor). A contract test
+  /* A card's data-app and its health key differ (dxmonitor → monitor). A contract test
      that copied the mapping by hand would drift silently, so the real one is exported. */
   ns._HEALTH_KEY = HEALTH_KEY;
   if (document.readyState === 'loading') {

@@ -1,4 +1,4 @@
-"""Reader for the public DEEPX Model Zoo (developer.deepx.ai/modelzoo).
+"""Reader for the public DEEPX dxmodelzoo (developer.deepx.ai/modelzoo).
 
 The page embeds a structured payload in the document:
 
@@ -180,7 +180,7 @@ def _artifact_model_id(artifacts: dict) -> str:
     strips it twice and breaks names with a dot inside a number
     (`...mobilnet0.5_120x120.dxnn` → `...mobilnet0`).
     """
-    from dx_modelzoo.metadata.normalization import canonical_model_id
+    from dxmodelzoo.metadata.normalization import canonical_model_id
 
     for key in ("qlite_dxnn", "qpro_dxnn", "onnx"):
         url = artifacts.get(key)
@@ -211,7 +211,7 @@ def parse_public_modelzoo_html(html: str) -> tuple[dict, list[str]]:
 
         mid = _artifact_model_id(row["artifacts"])
         if not mid:
-            from dx_modelzoo.metadata.normalization import canonical_model_id
+            from dxmodelzoo.metadata.normalization import canonical_model_id
             mid = canonical_model_id(row.get("name") or row.get("display") or "")
         if not mid:
             warnings.append(f"모델 id 를 만들 수 없는 행: {row.get('display')!r}")

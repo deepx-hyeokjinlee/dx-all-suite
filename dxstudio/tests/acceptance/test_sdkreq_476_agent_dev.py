@@ -1,4 +1,4 @@
-"""SDKREQ-476 [Agent Dev] agent console — DX Agent Dev inside a real ./launcher.sh studio.
+"""SDKREQ-476 [dxagent] agent console — dxagent inside a real ./launcher.sh studio.
 
 Tests never run a real coding-agent CLI (DX_AGENT_NO_REAL_RUN). The studio here uses the mock adapter
 with two pinned agents, so the console behaves as on a machine with Claude and Copilot installed; the
@@ -11,7 +11,7 @@ import json
 from tests.acceptance.conftest import module_frame, wait_home
 
 LAUNCHER_ENV = {"DX_AGENT_ADAPTER": "mock", "DX_AGENT_DEV_PIN_AGENTS": "claude,copilot"}
-TARGETS = ["suite", "dx-runtime", "dx_app", "dx_stream", "dx-compiler"]
+TARGETS = ["suite", "dx-runtime", "dx_app", "dxstream", "dx-compiler"]
 
 
 def _agent(pages):
@@ -62,7 +62,7 @@ def test_target_and_mode_are_sent_with_the_request(pages):
     frame.locator("#agent-controls").wait_for(state="visible", timeout=30000)
     assert frame.locator("#target-select option").evaluate_all("els => els.map(e => e.value)") == TARGETS
     assert frame.locator("#mode-select option").evaluate_all("els => els.map(e => e.value)") == ["interactive", "autopilot"]
-    frame.select_option("#target-select", "dx_app")
+    frame.select_option("#target-select", "dxapp")
     frame.select_option("#mode-select", "autopilot")
     frame.locator("#console-input").fill("Build a YOLO26n detection app")
     frame.locator("#console-send").click()
@@ -70,7 +70,7 @@ def test_target_and_mode_are_sent_with_the_request(pages):
         if sent:
             break
         page.wait_for_timeout(250)
-    assert sent and sent[0].get("target") == "dx_app" and sent[0].get("mode") == "autopilot", sent
+    assert sent and sent[0].get("target") == "dxapp" and sent[0].get("mode") == "autopilot", sent
 
 
 def test_a_showcase_card_shows_a_preview_and_opens_its_readme(pages):

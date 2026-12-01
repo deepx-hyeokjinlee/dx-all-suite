@@ -47,11 +47,11 @@
      host's (N97) end-to-end rate is about 18 fps per channel, so the note quotes
      the NPU figure, which is true. */
   var _WORK = [
-    { ask: '16-channel CCTV object detection', by: 'Stream', note: '16 channels on one DX-M1 · 495 fps NPU',
+    { ask: '16-channel CCTV object detection', by: 'dxstream', note: '16 channels on one DX-M1 · 495 fps NPU',
       ms: 4700, answerAt: 2600, scene: 'stream' },
-    { ask: 'segment a video file', by: 'App', note: 'segformer · 200 fps on one DX-M1',
+    { ask: 'segment a video file', by: 'dxapp', note: 'segformer · 200 fps on one DX-M1',
       ms: 4600, answerAt: 2650, scene: 'app' },
-    { ask: 'compile yolo26n to DXNN', by: 'Compiler', note: 'yolo26n → DXNN · 212 fps on DX-M1',
+    { ask: 'compile yolo26n to DXNN', by: 'dxcompiler', note: 'yolo26n → DXNN · 212 fps on DX-M1',
       ms: 4600, answerAt: 2650, scene: 'compile' }
   ];
   /* The scene that fills the screen on each beat; each one has prepare / play / stop.

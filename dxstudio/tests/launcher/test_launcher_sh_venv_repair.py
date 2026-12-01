@@ -1,7 +1,7 @@
 """launcher.sh gives an old .venv the system GStreamer bindings.
 
 The .venv is created with --system-site-packages only when it is missing. One made by an older launcher.sh had none,
-so the module servers could not import gi: DX Stream ran no in-process pipeline and Local (WebRTC) playback always
+so the module servers could not import gi: dxstream ran no in-process pipeline and Local (WebRTC) playback always
 fell back to MJPEG even with gstreamer1.0-nice installed. Turning system site packages on in such a venv broke
 `import cv2` (the venv's pip numpy 2.x against the system OpenCV built for numpy 1.x), so only `gi` is linked in.
 """

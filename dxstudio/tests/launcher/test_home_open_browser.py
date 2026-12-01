@@ -101,7 +101,7 @@ def test_a_route_card_opens_inside_the_same_shell(browser, server):
         page.wait_for_function("() => DXLauncher.currentApp === 'compiler'", timeout=5000)
         page.wait_for_timeout(500)
         assert _same_document(page), "문서를 새로 불렀다"
-        assert page.evaluate("() => location.pathname").startswith("/compiler")
+        assert page.evaluate("() => location.pathname").startswith("/dxcompiler")
     finally:
         ctx.close()
 

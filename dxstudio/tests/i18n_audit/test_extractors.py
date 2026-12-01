@@ -42,8 +42,8 @@ def test_extract_html_language_span_group_with_line_break_keeps_missing_language
 
     records = extract_from_html(
         html,
-        module="dx_stream",
-        source_file="dx_stream/templates/index.html",
+        module="dxstream",
+        source_file="dxstream/templates/index.html",
     )
 
     record = next(r for r in records if r.selector_or_key.endswith(".compat-help"))
@@ -54,7 +54,7 @@ def test_extract_html_language_span_group_with_line_break_keeps_missing_language
 def test_extract_html_attributes_for_placeholder_title_and_aria():
     html = '<input placeholder="Search models" title="Search" aria-label="Model search">'
 
-    records = extract_from_html(html, module="dx_modelzoo", source_file="x.html")
+    records = extract_from_html(html, module="dxmodelzoo", source_file="x.html")
 
     keys = {r.selector_or_key for r in records}
     assert "placeholder:Search models" in keys
@@ -63,14 +63,14 @@ def test_extract_html_attributes_for_placeholder_title_and_aria():
 
 
 def test_iter_source_files_excludes_submodule_and_pycache(tmp_path):
-    (tmp_path / "dx_app/static/js").mkdir(parents=True)
-    (tmp_path / "dx_app/static/js/i18n.js").write_text("", encoding="utf-8")
+    (tmp_path / "dxapp/static/js").mkdir(parents=True)
+    (tmp_path / "dxapp/static/js/i18n.js").write_text("", encoding="utf-8")
     (tmp_path / "dc_dx_studio").mkdir()
     (tmp_path / "dc_dx_studio/main.py").write_text("", encoding="utf-8")
 
     files = [p.as_posix() for p in iter_source_files(tmp_path)]
 
-    assert any(path.endswith("dx_app/static/js/i18n.js") for path in files)
+    assert any(path.endswith("dxapp/static/js/i18n.js") for path in files)
     assert not any("dc_dx_studio" in path for path in files)
 
 
@@ -86,7 +86,7 @@ def test_extract_json_language_maps_recursively():
 def test_extract_js_i18n_dictionary_entries():
     source = "window._DX_I18N_DICT = {'Run': { ko:'실행', ja:'実行', 'zh-CN':'运行', 'zh-TW':'執行' }};"
 
-    records = extract_js_i18n_entries(source, module="dx_stream", source_file="stream-i18n.js")
+    records = extract_js_i18n_entries(source, module="dxstream", source_file="stream-i18n.js")
 
     assert records[0].selector_or_key == "Run"
     assert records[0].texts["en"] == "Run"
@@ -103,7 +103,7 @@ def test_extract_js_i18n_dictionary_decodes_quoted_keys_and_escapes():
         "};"
     )
 
-    records = extract_js_i18n_entries(source, module="dx_stream", source_file="stream-i18n.js")
+    records = extract_js_i18n_entries(source, module="dxstream", source_file="stream-i18n.js")
     by_key = {record.selector_or_key: record for record in records}
 
     assert by_key['Click "Analyze"'].texts["ko"] == '"분석" 클릭'
@@ -156,7 +156,7 @@ def test_extract_html_emits_nearest_language_wrapper_only():
     </div>
     """
 
-    records = extract_from_html(html, module="dx_app", source_file="dx_app/templates/index.html")
+    records = extract_from_html(html, module="dxapp", source_file="dxapp/templates/index.html")
     static_records = [r for r in records if r.surface == "static-html"]
 
     assert len(static_records) == 1
@@ -189,7 +189,7 @@ def test_extract_html_ignores_direct_text_when_deciding_locale_group():
 def test_extract_js_i18n_dictionary_keeps_braces_inside_strings():
     source = "window._DX_I18N_DICT = {'Model {0}': { ko:'모델 {0}', ja:'モデル {0}', 'zh-CN':'模型 {0}' }};"
 
-    records = extract_js_i18n_entries(source, module="dx_modelzoo", source_file="i18n-dict.js")
+    records = extract_js_i18n_entries(source, module="dxmodelzoo", source_file="i18n-dict.js")
 
     assert len(records) == 1
     assert records[0].selector_or_key == "Model {0}"
@@ -326,8 +326,8 @@ def test_extract_from_python_source_brand_terms():
 # --- Python extractor handles annotated assignments ---
 
 def test_extract_inventory_reads_python_annotated_language_maps(tmp_path):
-    (tmp_path / "dx_app").mkdir()
-    (tmp_path / "dx_app/messages.py").write_text(
+    (tmp_path / "dxapp").mkdir()
+    (tmp_path / "dxapp/messages.py").write_text(
         'LABELS: dict[str, object] = {"hero": {"title": {"en": "Hello", "ko": "안녕", "ja": "こんにちは"}}}\n',
         encoding="utf-8",
     )
@@ -335,7 +335,7 @@ def test_extract_inventory_reads_python_annotated_language_maps(tmp_path):
     records = extract_inventory(tmp_path)
 
     assert records
-    assert records[0].source_file == "dx_app/messages.py"
+    assert records[0].source_file == "dxapp/messages.py"
     assert records[0].selector_or_key.endswith("hero.title")
     assert records[0].texts["en"] == "Hello"
 
@@ -343,7 +343,7 @@ def test_extract_inventory_reads_python_annotated_language_maps(tmp_path):
 def test_extract_from_python_source_annotated_assign():
     """AnnAssign nodes (typed assignments) should be extracted like Assign."""
     source = 'LABELS: dict[str, object] = {"en": "Hello", "ko": "안녕"}\n'
-    records = extract_from_python_source(source, module="dx_app", source_file="msgs.py")
+    records = extract_from_python_source(source, module="dxapp", source_file="msgs.py")
     assert len(records) >= 1
     assert records[0].texts["en"] == "Hello"
 
@@ -351,7 +351,7 @@ def test_extract_from_python_source_annotated_assign():
 def test_extract_from_python_source_annotated_assign_no_value():
     """AnnAssign without a value (declaration only) should not crash."""
     source = 'LABELS: dict[str, object]\n'
-    records = extract_from_python_source(source, module="dx_app", source_file="msgs.py")
+    records = extract_from_python_source(source, module="dxapp", source_file="msgs.py")
     assert records == []
 
 

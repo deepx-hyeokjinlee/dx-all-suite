@@ -56,7 +56,7 @@ def test_unrelated_process_with_a_recorded_pid_survives(launcher_mod, procs):
     L = launcher_mod
     stranger = _spawn([sys.executable, "-c", "import time; time.sleep(60)"])
     procs.append(stranger)
-    _write_pids(L, {"DX Stream": stranger})
+    _write_pids(L, {"dxstream": stranger})
     L._cleanup_old_pids()
     time.sleep(0.2)
     assert _alive(stranger), "번호만 같은 무관한 프로세스를 죽였다"
@@ -70,7 +70,7 @@ def test_server_py_outside_the_studio_survives(launcher_mod, procs, tmp_path):
     other.write_text("import time\ntime.sleep(60)\n")
     p = _spawn([sys.executable, str(other), "--port", "0", "--no-browser"])
     procs.append(p)
-    _write_pids(L, {"DX Stream": p})
+    _write_pids(L, {"dxstream": p})
     L._cleanup_old_pids()
     time.sleep(0.2)
     assert _alive(p), "studio 밖의 server.py 까지 죽였다"
@@ -125,7 +125,7 @@ def test_unreadable_pidfile_is_removed_without_killing(launcher_mod):
     assert not L._PIDFILE.exists()
 
 
-@pytest.mark.parametrize("payload", ["[1, 2]", '"x"', "null", '{"DX Stream": "123"}'])
+@pytest.mark.parametrize("payload", ["[1, 2]", '"x"', "null", '{"dxstream": "123"}'])
 def test_wrong_shape_pidfile_does_not_crash_startup(launcher_mod, payload):
     L = launcher_mod
     L._PIDFILE.write_text(payload)

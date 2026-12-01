@@ -36,7 +36,7 @@ PROBE = """async ([lang, text]) => {
 def page():
     from playwright.sync_api import sync_playwright
 
-    server, port = start_module_server("dx_app")
+    server, port = start_module_server("dxapp")
     try:
         with sync_playwright() as p:
             browser = launch_browser(p, "chromium")

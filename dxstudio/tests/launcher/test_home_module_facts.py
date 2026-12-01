@@ -1,13 +1,13 @@
 """Home's module list carries the numbers each module reports about itself.
 
 Eight rows of a name plus one line of prose do not tell modules apart, and the list reads as one block.
-The Model Zoo approach (`/zoo/api/catalog` through the proxy, written into `.card-desc`, e.g.
+The dxmodelzoo approach (`/dxmodelzoo/api/catalog` through the proxy, written into `.card-desc`, e.g.
 `347 models · 22 tasks`) applies to the others too.
 
 **One table.** One function per module would add another copy with every new module, a pattern this
 repo avoids elsewhere (`_CHIP_DIRS`, `MZ_CHIPS`).
 
-Compiler and EdgeGuide are left out on purpose: they have nothing to count (`/api/listdir`, `/api/mkdir`
+Compiler and dxedgeguide are left out on purpose: they have nothing to count (`/api/listdir`, `/api/mkdir`
 and `/api/hb` only), and adding an endpoint just to show a number is not the goal. Keeping the asymmetry
 is the honest choice.
 """
@@ -34,12 +34,12 @@ def _facts_block() -> str:
 
 def test_every_module_with_a_number_is_in_the_table():
     block = _facts_block()
-    for app in ("zoo", "app", "stream", "agent", "benchmark", "dx_monitor"):
+    for app in ("zoo", "app", "stream", "agent", "benchmark", "dxmonitor"):
         assert f"'{app}'" in block, f"MODULE_FACTS 에 {app} 이 없다"
 
 
 def test_modules_with_nothing_to_count_are_left_out():
-    """Compiler and EdgeGuide have nothing to count; forcing them in would produce empty numbers."""
+    """Compiler and dxedgeguide have nothing to count; forcing them in would produce empty numbers."""
     block = _facts_block()
     for app in ("compiler", "planner"):
         assert f"'{app}'" not in block, (

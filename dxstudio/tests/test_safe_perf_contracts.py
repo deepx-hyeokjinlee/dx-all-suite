@@ -36,7 +36,7 @@ def _function_body(source: str, signature: str) -> str:
 
 
 def test_monitor_dashboard_skips_hidden_polling_and_unchanged_status_render():
-    source = _read(ROOT / "dx_monitor/static/js/dashboard.js")
+    source = _read(ROOT / "dxmonitor/static/js/dashboard.js")
     apply_body = _function_body(source, "function _applyHWData(")
     poll_body = _function_body(source, "function _startHWPoll(")
     events_body = _function_body(source, "function pollEvents(")
@@ -49,7 +49,7 @@ def test_monitor_dashboard_skips_hidden_polling_and_unchanged_status_render():
 
 
 def test_benchmark_hover_hit_testing_is_raf_throttled():
-    source = _read(ROOT / "dx_benchmark/static/js/dashboard.js")
+    source = _read(ROOT / "dxbenchmark/static/js/dashboard.js")
 
     assert "function scheduleBenchmarkHover(chart, event)" in source
     assert "chart._hoverRaf = requestAnimationFrame(function()" in source
@@ -58,7 +58,7 @@ def test_benchmark_hover_hit_testing_is_raf_throttled():
 
 
 def test_benchmark_canvas_resize_writes_only_on_dimension_changes():
-    source = _read(ROOT / "dx_benchmark/static/js/dashboard.js")
+    source = _read(ROOT / "dxbenchmark/static/js/dashboard.js")
 
     assert "function setBenchmarkCanvasSize(" in source
     assert "if (canvas.width !== nextW) canvas.width = nextW;" in source
@@ -82,10 +82,10 @@ def test_safe_transition_contracts_avoid_transition_all_on_hot_controls():
         # Module status is shown by .orbital-status on the module cards.
         (ROOT / "launcher/static/style.css", ".orbital-status", ("background",)),
         (ROOT / "launcher/static/style.css", ".launch-card", ("background", "transform")),
-        (ROOT / "dx_app/static/css/style.css", ".chat-model-btn",
+        (ROOT / "dxapp/static/css/style.css", ".chat-model-btn",
          ("background-color", "color", "border-color", "box-shadow")),
-        (ROOT / "dx_stream/static/css/stream.css", ".palette-item", ("background-color", "color")),
-        (ROOT / "dx_benchmark/static/css/style.css", ".edgeguide-link", ("box-shadow", "transform")),
+        (ROOT / "dxstream/static/css/stream.css", ".palette-item", ("background-color", "color")),
+        (ROOT / "dxbenchmark/static/css/style.css", ".edgeguide-link", ("box-shadow", "transform")),
     ]
     for path, selector, props in checks:
         source = _read(path)

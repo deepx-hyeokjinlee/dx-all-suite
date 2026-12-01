@@ -17,10 +17,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 
-DX_APP_DICT = ROOT / "dx_app/static/js/i18n.js"
-MODELZOO_DICT = ROOT / "dx_modelzoo/static/js/i18n-dict-inference.js"
-STREAM_DICT = ROOT / "dx_stream/static/js/stream-i18n.js"
-PIPELINE_JS = ROOT / "dx_app/static/js/pipeline.js"
+DX_APP_DICT = ROOT / "dxapp/static/js/i18n.js"
+MODELZOO_DICT = ROOT / "dxmodelzoo/static/js/i18n-dict-inference.js"
+STREAM_DICT = ROOT / "dxstream/static/js/stream-i18n.js"
+PIPELINE_JS = ROOT / "dxapp/static/js/pipeline.js"
 
 _PAIR = re.compile(r"""(?:'([\w-]+)'|([\w-]+))\s*:\s*'((?:[^'\\]|\\.)*)'""")
 
@@ -33,7 +33,7 @@ def _entry(path: Path, key: str) -> dict[str, str]:
     return {(a or b): v for a, b, v in _PAIR.findall(m.group(1))}
 
 
-@pytest.mark.parametrize("path", [DX_APP_DICT, MODELZOO_DICT], ids=["dx_app", "dx_modelzoo"])
+@pytest.mark.parametrize("path", [DX_APP_DICT, MODELZOO_DICT], ids=["dxapp", "dxmodelzoo"])
 def test_sync_mode_is_synchronous_in_spanish(path):
     assert _entry(path, "Sync")["es"] == "Síncrono"
 
@@ -41,15 +41,15 @@ def test_sync_mode_is_synchronous_in_spanish(path):
 def test_cancel_run_is_not_undo_in_korean():
     assert _entry(DX_APP_DICT, "Cancel run")["ko"] == "실행 중단"
     assert _entry(DX_APP_DICT, "Undo")["ko"] == "실행 취소"
-    lab = (ROOT / "dx_app/static/js/lab-portal.js").read_text(encoding="utf-8")
+    lab = (ROOT / "dxapp/static/js/lab-portal.js").read_text(encoding="utf-8")
     assert "_text('Cancel run', '실행 중단')" in lab
 
 
-@pytest.mark.parametrize("path", [DX_APP_DICT, STREAM_DICT], ids=["dx_app", "dx_stream"])
+@pytest.mark.parametrize("path", [DX_APP_DICT, STREAM_DICT], ids=["dxapp", "dxstream"])
 def test_setup_does_not_collide_with_settings(path):
     setup = _entry(path, "Setup")
     assert setup == {**setup, "ko": "설치", "zh-CN": "安装", "zh-TW": "安裝", "es": "Instalación"}
-    if path is DX_APP_DICT:  # dx_stream has no Settings entry of its own
+    if path is DX_APP_DICT:  # dxstream has no Settings entry of its own
         settings = _entry(path, "Settings")
         for lang in ("ko", "zh-CN", "zh-TW", "es"):
             assert setup[lang] != settings[lang], (lang, setup[lang])

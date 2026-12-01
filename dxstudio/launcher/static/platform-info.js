@@ -9,7 +9,7 @@
     'pm-compiler': 'compiler',
     'pm-edgeguide': 'planner',
     'pm-benchmark': 'benchmark',
-    'pm-monitor': 'dx_monitor',
+    'pm-monitor': 'dxmonitor',
     'pm-agent-dev': 'agent',
     'pm-dx-edge': 'edge',
     'pm-sdk-library': 'sdk-library',

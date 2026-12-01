@@ -32,7 +32,7 @@ ROUTES = {
     "**/stream/api/demos": STREAM_DEMOS,
     "**/agent/api/agent/showcases": SHOWCASES,
     "**/benchmark/api/results": BENCH,
-    "**/dx_monitor/api/hw_status": HW,
+    "**/dxmonitor/api/hw_status": HW,
 }
 
 
@@ -101,7 +101,7 @@ def test_each_module_carries_its_own_number(home):
     assert "5" in _desc(home, "stream"), _desc(home, "stream")
     assert "3" in _desc(home, "agent"), _desc(home, "agent")
     assert "2" in _desc(home, "benchmark"), _desc(home, "benchmark")
-    assert "40" in _desc(home, "dx_monitor"), _desc(home, "dx_monitor")
+    assert "40" in _desc(home, "dxmonitor"), _desc(home, "dxmonitor")
 
 
 def test_modules_with_nothing_to_count_keep_their_prose(home):
@@ -132,7 +132,7 @@ def test_a_module_that_is_down_does_not_block_the_others(browser):
 # "8 of 8 running" count, no "Running" on every row. Running is told by the icon's light. What this file
 # protects is "show the exception, stay silent otherwise": eight calls to action are no call to action.
 
-# Health keys differ from the cards' data-app (dx_monitor → monitor). A hand-written list would drift
+# Health keys differ from the cards' data-app (dxmonitor → monitor). A hand-written list would drift
 # silently when the mapping changes, so take the mapping the page actually uses.
 _KEYS_FROM_PAGE = """() => {
   const map = (window.DXLauncher && window.DXLauncher._HEALTH_KEY) || null;

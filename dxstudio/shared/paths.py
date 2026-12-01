@@ -6,6 +6,7 @@ import platform
 import shutil
 import tempfile
 from pathlib import Path
+from shared.module_names import LEGACY_MODULE_NAMES, MODULE_NAME_ALIASES
 
 STUDIO_ROOT = Path(__file__).resolve().parent.parent          # dxstudio/
 SUITE_ROOT = STUDIO_ROOT.parent                                # dx-all-suite/
@@ -60,17 +61,29 @@ def outputs_dir(app: str | None = None) -> Path:
     """User-viewable results root (STUDIO_ROOT/outputs[/app]); created on demand.
 
     DX_STUDIO_OUTPUTS moves the root — the inference E2E tests point it at a temporary folder so their results do not
-    land in the user's DX App gallery."""
+    land in the user's dxapp gallery."""
     base = Path(os.environ["DX_STUDIO_OUTPUTS"]) if os.environ.get("DX_STUDIO_OUTPUTS") else _workspace_directory("outputs")
-    d = base / app if app else base
+    d = _module_directory(base, app) if app else base
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 def var_dir(app: str, kind: str) -> Path:
     """Internal transient dir (STUDIO_ROOT/var/<app>/<kind>); created on demand."""
-    d = _workspace_directory("var") / app / kind
+    d = _module_directory(_workspace_directory("var"), app) / kind
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def _module_directory(base: Path, app: str) -> Path:
+    name = MODULE_NAME_ALIASES.get(app, app)
+    directory = base / name
+    legacy = base / LEGACY_MODULE_NAMES.get(name, name)
+    if directory != legacy and not directory.exists() and legacy.is_dir():
+        try:
+            directory.symlink_to(legacy.name, target_is_directory=True)
+        except FileExistsError:
+            pass
+    return directory
 
 def is_safe_path(target, roots) -> bool:
     try:
@@ -90,7 +103,7 @@ _KNOWN_ARCHES = ("x86_64", "aarch64")
 
 
 def host_arch() -> str:
-    """This machine's CPU arch in dx_app build.sh terms (x86_64 | aarch64)."""
+    """This machine's CPU arch in dxapp build.sh terms (x86_64 | aarch64)."""
     m = platform.machine().lower()
     return _ARCH_ALIASES.get(m, m)
 

@@ -372,10 +372,10 @@ def test_production_sse_handlers_call_end_sse():
     import ast
 
     handler_files = {
-        "dx_stream/server.py": ["_sse"],
-        "dx_monitor/server.py": ["_sse"],
-        "dx_compiler/server.py": ["_sse_progress", "_sse_setup"],
-        "dx_benchmark/server.py": ["_serve_benchmark_sse"],
+        "dxstream/server.py": ["_sse"],
+        "dxmonitor/server.py": ["_sse"],
+        "dxcompiler/server.py": ["_sse_progress", "_sse_setup"],
+        "dxbenchmark/server.py": ["_serve_benchmark_sse"],
     }
     base = Path(__file__).resolve().parents[2]
     for rel_path, methods in handler_files.items():

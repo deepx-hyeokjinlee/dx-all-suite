@@ -37,9 +37,9 @@ def port():
     # Studio order (claude before copilot) — so pick copilot as the Studio agent, as a user who chose it would.
     from shared import agent_cli
     agent_cli.set_studio_agent("copilot", None)
-    agent, agent_port = start_module_server("dx_agent_dev")
+    agent, agent_port = start_module_server("dxagent")
     server, port = start_module_server("launcher")
-    sys.modules["launcher.launcher"]._LAUNCHER_PROXY_PORTS["dx_agent_dev"] = agent_port
+    sys.modules["launcher.launcher"]._LAUNCHER_PROXY_PORTS["dxagent"] = agent_port
     try:
         yield port
     finally:
@@ -80,7 +80,7 @@ def _home(browser, port, route=None):
 def _runs(page):
     bodies = []
     page.on("request", lambda r: bodies.append(json.loads(r.post_data or "{}"))
-            if r.url.endswith("/agent/api/agent/run") and r.method == "POST" else None)
+            if r.url.endswith("/dxagent/api/agent/run") and r.method == "POST" else None)
     return bodies
 
 
@@ -116,7 +116,7 @@ def test_the_answer_reads_as_formatted_text(browser, port):
         page.evaluate("DXLauncher.homeAgentStart('make a demo')")
         _wait_done(page)
         narr = page.locator("#workNarration")
-        assert narr.locator(":is(h2, h3, h4)").count() >= 1, narr.inner_html()[:300]   # the renderer demotes ## one level (same as Agent Dev)
+        assert narr.locator(":is(h2, h3, h4)").count() >= 1, narr.inner_html()[:300]   # the renderer demotes ## one level (same as dxagent)
         assert narr.locator("ol li").count() == 2
         assert page.locator("#workNarration .work-turn").count() == 1, "한 턴의 글은 한 덩어리"
     finally:

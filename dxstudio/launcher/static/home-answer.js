@@ -16,9 +16,9 @@
   var _loading = null;
 
   var MODULE_PATH = {
-    stream: '/stream/', zoo: '/zoo/', compiler: '/compiler/',
-    planner: '/planner/', benchmark: '/benchmark/', monitor: '/dx_monitor/',
-    app: '/app/', agent: '/agent/'
+    stream: '/dxstream/', zoo: '/dxmodelzoo/', compiler: '/dxcompiler/',
+    planner: '/dxedgeguide/', benchmark: '/dxbenchmark/', monitor: '/dxmonitor/',
+    app: '/dxapp/', agent: '/dxagent/'
   };
 
   var KIND_LABEL = {
@@ -58,16 +58,16 @@
   }
   var SOURCE_NAME = { webcam: 'Webcam', video: 'Video file', rtsp: 'RTSP stream' };
   function _sourceName(id) { return id ? _t(SOURCE_NAME[id] || id) : ''; }
-  var VERB_NAME = { compile: 'DX Compiler', benchmark: 'DX Benchmark', monitor: 'DX Monitor' };
+  var VERB_NAME = { compile: 'dxcompiler', benchmark: 'dxbenchmark', monitor: 'dxmonitor' };
 
   /* One fetch per session, not per keystroke. A failure is not fatal: an empty
      catalogue just means the router has fewer terms to match against. */
   function _ensureData() {
     if (_loading) return _loading;
     _loading = Promise.all([
-      fetch('/zoo/api/catalog').then(function (r) { return r.json(); })
+      fetch('/dxmodelzoo/api/catalog').then(function (r) { return r.json(); })
         .catch(function () { return null; }),
-      fetch('/stream/api/demos').then(function (r) { return r.json(); })
+      fetch('/dxstream/api/demos').then(function (r) { return r.json(); })
         .catch(function () { return null; })
     ]).then(function (both) {
       var cat = both[0];
@@ -197,7 +197,7 @@
     _leaveHome(path, btn);
   }
 
-  /* The handoff carries the sentence. Agent Dev's own input already says
+  /* The handoff carries the sentence. dxagent's own input already says
      "Describe what you want to build…" — this is that field, reached from the
      front door instead of one click in. */
   function _handOffToAgent() {
@@ -208,7 +208,7 @@
       return;
     }
     /* If the work view cannot be used, hand off to the module with the sentence. */
-    _leaveHome('/agent/#ask=' + encodeURIComponent(text), $('answerEscalateGo'));
+    _leaveHome('/dxagent/#ask=' + encodeURIComponent(text), $('answerEscalateGo'));
   }
 
   /* A half-written sentence is work: save it so a trip to a module or a reload does not lose it.

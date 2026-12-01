@@ -1687,7 +1687,7 @@ body {
 .mod-tile[data-mod="compiler"]   { --mod-tint: #5e5ce6; }
 .mod-tile[data-mod="planner"]    { --mod-tint: #30b0c7; }
 .mod-tile[data-mod="benchmark"]  { --mod-tint: #af52de; }
-.mod-tile[data-mod="dx_monitor"] { --mod-tint: #ff375f; }
+.mod-tile[data-mod="dxmonitor"] { --mod-tint: #ff375f; }
 .mod-tile[data-mod="agent"]      { --mod-tint: #8e8e93; }
 .mod-tile[data-mod="edge"]       { --mod-tint: #ffcc00; }
 
@@ -2080,7 +2080,7 @@ body {
 }
 .work-turn { margin-bottom: var(--sp-3); }
 .turn-text { margin: 0; font-size: var(--fs-sm); color: var(--text-primary); line-height: 1.6; overflow-wrap: anywhere; }
-/* Replies use the same renderer as Agent Dev (shared/static/markdown_render.js) so line breaks, lists,
+/* Replies use the same renderer as dxagent (shared/static/markdown_render.js) so line breaks, lists,
    headings and code keep their shape. The left column is narrow, so sizes step down one notch. */
 .turn-text :is(.md-h2, .md-h3, .md-h4, .md-h5) {
   margin: var(--sp-3) 0 var(--sp-1);
@@ -2353,7 +2353,7 @@ body {
    full-width on top and stops being sticky. */
 @media (max-width: 1200px) {
   .eco-hero { position: static; flex-basis: auto; width: 100%; max-width: 520px; margin: 0 auto; }
-  /* Make room for the tabs; at 1024px "Agent Dev" clips to "Ag" */
+  /* Make room for the tabs; at 1024px "dxagent" clips to "Ag" */
   .logo-text, .studio-beta-badge { display: none; }
 }
 .eco-head h2 {

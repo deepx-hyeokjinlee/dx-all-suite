@@ -686,12 +686,12 @@
           "es": "DX-RT"
         },
         {
-          "en": "DX-Stream",
-          "ko": "DX-Stream",
-          "ja": "DX-Stream",
-          "zh-CN": "DX-Stream",
-          "zh-TW": "DX-Stream",
-          "es": "DX-Stream"
+          "en": "dxstream",
+          "ko": "dxstream",
+          "ja": "dxstream",
+          "zh-CN": "dxstream",
+          "zh-TW": "dxstream",
+          "es": "dxstream"
         },
         {
           "en": "DX-APP",
@@ -702,12 +702,12 @@
           "es": "DX-APP"
         },
         {
-          "en": "DX-Model Zoo",
-          "ko": "DX-Model Zoo",
-          "ja": "DX-Model Zoo",
-          "zh-CN": "DX-Model Zoo",
-          "zh-TW": "DX-Model Zoo",
-          "es": "DX-Model Zoo"
+          "en": "dxmodelzoo",
+          "ko": "dxmodelzoo",
+          "ja": "dxmodelzoo",
+          "zh-CN": "dxmodelzoo",
+          "zh-TW": "dxmodelzoo",
+          "es": "dxmodelzoo"
         },
         {
           "en": "DX-AllSuite",
@@ -734,20 +734,20 @@
         {
           "num": "1",
           "title": {
-            "en": "DX Model Zoo",
-            "ko": "DX Model Zoo",
-            "ja": "DX Model Zoo",
-            "zh-CN": "DX Model Zoo",
-            "zh-TW": "DX Model Zoo",
-            "es": "DX Model Zoo"
+            "en": "dxmodelzoo",
+            "ko": "dxmodelzoo",
+            "ja": "dxmodelzoo",
+            "zh-CN": "dxmodelzoo",
+            "zh-TW": "dxmodelzoo",
+            "es": "dxmodelzoo"
           },
           "desc": {
-            "en": "Pick a pre-built model from DX Model Zoo",
-            "ko": "DX Model Zoo에서 사전 구축 모델 선택",
-            "ja": "DX Model Zooから構築済みモデルを選択",
-            "zh-CN": "从DX Model Zoo选择预构建模型",
-            "zh-TW": "從DX Model Zoo選擇預建模型",
-            "es": "Elegir un modelo prediseñado de DX Model Zoo"
+            "en": "Pick a pre-built model from dxmodelzoo",
+            "ko": "dxmodelzoo에서 사전 구축 모델 선택",
+            "ja": "dxmodelzooから構築済みモデルを選択",
+            "zh-CN": "从DX dxmodelzoo选择预构建模型",
+            "zh-TW": "從DX dxmodelzoo選擇預建模型",
+            "es": "Elegir un modelo prediseñado de dxmodelzoo"
           }
         },
         {
@@ -2839,12 +2839,12 @@
         "id": "modelzoo",
         "icon": "zoo",
         "label": {
-          "en": "Model Zoo",
-          "ko": "Model Zoo",
-          "ja": "Model Zoo",
-          "zh-CN": "Model Zoo",
-          "zh-TW": "Model Zoo",
-          "es": "Model Zoo"
+          "en": "dxmodelzoo",
+          "ko": "dxmodelzoo",
+          "ja": "dxmodelzoo",
+          "zh-CN": "dxmodelzoo",
+          "zh-TW": "dxmodelzoo",
+          "es": "dxmodelzoo"
         },
         "desc": {
           "en": "271 verified ONNX models",

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_scan_finds_every_module_css():
     counts = scan_modules(ROOT)
-    assert "dx_app/static/css/style.css" in counts
+    assert "dxapp/static/css/style.css" in counts
     assert "launcher/static/style.css" in counts
     assert "shared/static/dx-tokens.css" not in counts, "primitive 토큰 파일은 대상이 아니다"
 

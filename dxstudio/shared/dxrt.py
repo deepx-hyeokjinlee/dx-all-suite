@@ -1,13 +1,13 @@
 """Which .dxnn containers this PC's DX-RT can read.
 
-A .dxnn header is 'DXNN' + a little-endian uint32 (the container version). DX-RT 3.4.2 reads 6–8; DX Model Zoo
+A .dxnn header is 'DXNN' + a little-endian uint32 (the container version). DX-RT 3.4.2 reads 6–8; dxmodelzoo
 2_5_0 files are 9 (DX-RT 3.4.2 says: "Model file format version 9 is not supported. Please use model file version
 between 6 and 8."). v9 needs DX-RT 3.5.0.
 
 - The version comes from ``dx-runtime/dx_rt/release.ver`` (e.g. ``v3.4.2``). Unknown never blocks.
 - Downloads: an older DX-RT gets the same-named 2_4_0 (v8) file. If 2_4_0 lacks it, nothing is downloaded.
 
-Contract: tests/dx_app/test_dxrt_container.py (shared by the studio's dx_app and dx_modelzoo)
+Contract: tests/dxapp/test_dxrt_container.py (shared by the studio's dxapp and dxmodelzoo)
 """
 from __future__ import annotations
 
@@ -110,12 +110,12 @@ def is_v9_only(url: str) -> bool:
 
 
 def run_env(base: dict) -> dict:
-    """Environment for a dx_app run. Models with CPU tasks in their graph (RT-DETR r18 etc.) stall even in async
+    """Environment for a dxapp run. Models with CPU tasks in their graph (RT-DETR r18 etc.) stall even in async
     when that task has one thread — so set DX-RT's recommended DXRT_DYNAMIC_CPU_THREAD=ON (C++ async 4.2 → 9.3
     FPS). A value already set is kept.
     Qt paths that opencv-python adds on import (cv2/qt/...) are removed — a runner linked against the system Qt5
     aborts loading those plugins (the live view goes black). Qt paths pointing elsewhere are the user's and stay.
-    Contract: tests/dx_app/test_dxrt_cpu_thread.py"""
+    Contract: tests/dxapp/test_dxrt_cpu_thread.py"""
     env = dict(base)
     env.setdefault("DXRT_DYNAMIC_CPU_THREAD", "ON")
     for key in _CV2_QT_VARS:

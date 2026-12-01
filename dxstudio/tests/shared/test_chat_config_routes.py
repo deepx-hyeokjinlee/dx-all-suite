@@ -16,7 +16,7 @@ def srv(tmp_path, monkeypatch):
     monkeypatch.setenv("DX_CHAT_CONFIG_DIR", str(tmp_path / "cfg"))
     import shared.chat.config as C
     C._cached_config = None
-    server, port = start_module_server("dx_planner")
+    server, port = start_module_server("dxedgeguide")
 
     def call(method, path, body=None):
         req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", method=method,

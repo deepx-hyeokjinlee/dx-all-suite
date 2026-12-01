@@ -28,10 +28,10 @@ Studio sits inside `dx-all-suite`, next to `dx-runtime` and `dx-compiler`, and u
 | **Open and browse every tool** | Python 3.8–3.14 only |
 | **Compile models** | DX-COM (`dx-compiler`) |
 | **Run NPU inference** | A DEEPX NPU with its driver, DX-RT, and prepared models in `dx-runtime/dx_app` |
-| **Run DX Stream pipelines** | System GStreamer and PyGObject, plus the DX-STREAM plugin and models (installed from DX Stream → Setup) |
-| **Live DX App views (camera, RTSP, Graph Live)** | `xvfb`, `libxcb1` and Pillow (`python3-pil`) |
-| **Graph Composer** | dx_app graph runners (`multi_model_graph_sync` / `multi_model_graph_async`); Pillow and `ffmpeg` for frame editing |
-| **DX Cloud on AWS** | The optional `boto3` extra and AWS credentials |
+| **Run dxstream pipelines** | System GStreamer and PyGObject, plus the DX-STREAM plugin and models (installed from dxstream → Setup) |
+| **Live dxapp views (camera, RTSP, Graph Live)** | `xvfb`, `libxcb1` and Pillow (`python3-pil`) |
+| **Graph Composer** | dxapp graph runners (`multi_model_graph_sync` / `multi_model_graph_async`); Pillow and `ffmpeg` for frame editing |
+| **dxcloud on AWS** | The optional `boto3` extra and AWS credentials |
 
 Full details → [Installation and Launch](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/Installation_and_Launch/)
 
@@ -51,22 +51,36 @@ Then click any tool on the hub. Options such as `--port` and `--no-browser` → 
 
 | Tool | What it does | Guide |
 |---|---|---|
-| **DX App** | NPU inference on images, video, camera or RTSP; Run Demo, live multi-stream, benchmark and compare, and Graph Composer for multi-model workflows | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_App/) |
-| **DX Stream** | Real-time GStreamer vision-AI pipelines with live playback (WebRTC, or MJPEG from another computer) | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Stream/) |
-| **DX-ModelZoo** | Browse the DEEPX model catalog by task; inspect artifacts, examples and metrics | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Model_Zoo/) |
-| **DX Compiler** | ONNX → `.dxnn` with a config wizard, quantization tuning and diagnosis | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Compiler/) |
-| **DX EdgeGuide** | Recommends the NPU board and host for your workload from real benchmarks | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_EdgeGuide/) |
-| **DX Benchmark** | Browse and compare NPU throughput, latency and multi-stream results | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Benchmark/) |
-| **DX Monitor** | Live NPU and system telemetry: temperature, clock, utilization, versions | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Monitor/) |
-| **DX Agent Dev** | Describe an NPU app in plain language and have a coding agent build it | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Agent_Dev/) |
-| **DX Cloud** | DEEPX on AWS Marketplace and cloud ONNX → `.dxnn` compile | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Edge_AWS/) |
+| **dxapp** | NPU inference on images, video, camera or RTSP; Run Demo, live multi-stream, benchmark and compare, and Graph Composer for multi-model workflows | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_App/) |
+| **dxstream** | Real-time GStreamer vision-AI pipelines with live playback (WebRTC, or MJPEG from another computer) | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Stream/) |
+| **dxmodelzoo** | Browse the DEEPX model catalog by task; inspect artifacts, examples and metrics | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Model_Zoo/) |
+| **dxcompiler** | ONNX → `.dxnn` with a config wizard, quantization tuning and diagnosis | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Compiler/) |
+| **dxedgeguide** | Recommends the NPU board and host for your workload from real benchmarks | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_EdgeGuide/) |
+| **dxbenchmark** | Browse and compare NPU throughput, latency and multi-stream results | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Benchmark/) |
+| **dxmonitor** | Live NPU and system telemetry: temperature, clock, utilization, versions | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Monitor/) |
+| **dxagent** | Describe an NPU app in plain language and have a coding agent build it | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Agent_Dev/) |
+| **dxcloud** | DEEPX on AWS Marketplace and cloud ONNX → `.dxnn` compile | [Guide](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/DX_Edge_AWS/) |
 
 The hub also opens the **SDK Library** (DEEPX docs and brochures in-app), a **chat assistant** for SDK
 questions and a first-visit **Tutorial Mode** → [The Hub](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/The_Hub/)
 
+## Module Names and Upgrades
+
+Each tool uses the same `dx` name for its Python package, directory, page header and launcher route:
+`dxapp`, `dxstream`, `dxmodelzoo`, `dxcompiler`, `dxedgeguide`, `dxbenchmark`, `dxmonitor`, `dxagent`, `dxcloud`.
+For example, open `/dxedgeguide/` or run `python -m dxedgeguide.server`.
+
+Existing launcher bookmarks (`/app`, `/stream`, `/zoo`, `/compiler`, `/planner`, `/benchmark`,
+`/dx_monitor`, `/agent`, `/cloud`) continue to work and open the canonical route. Query parameters and
+fragments are retained. Existing module results and state under `outputs` and `var` remain accessible,
+and per-module chat history is copied on first use of the new name. Existing settings take precedence.
+
+SDK directories such as `dx-runtime/dx_app`, `dx-runtime/dx_stream`, `dx-compiler` and `dx-modelzoo`
+remain valid integration paths. Existing environment variable names also remain supported.
+
 ## Runtime Management
 
-Studio can install and switch the DEEPX runtime (DX-RT and NPU driver) from **DX Stream → Setup**,
+Studio can install and switch the DEEPX runtime (DX-RT and NPU driver) from **dxstream → Setup**,
 using a pinned list of verified versions:
 
 - Packages are installed only when you explicitly authorize it, and only after their SHA-256 digest matches.

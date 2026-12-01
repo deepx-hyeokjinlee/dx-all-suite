@@ -40,14 +40,14 @@ def read_text(path: Path) -> str:
 # not hold. A module listed here is checked against its rendered HTML and is
 # excluded from checks that assume a sidebar/topbar of its own.
 MIGRATED_SHELL_MODULES = {
-    "dx_app": ("dx_app/templates/index.html", "dx_app.server", "DX_APP_SHELL"),
-    "dx_stream": ("dx_stream/templates/index.html", "dx_stream.server", "DX_STREAM_SHELL"),
-    "dx_benchmark": ("dx_benchmark/templates/index.html", "dx_benchmark.server", "DX_BENCHMARK_SHELL"),
-    "dx_monitor": ("dx_monitor/templates/index.html", "dx_monitor.server", "DX_MONITOR_SHELL"),
-    "dx_agent_dev": ("dx_agent_dev/templates/index.html", "dx_agent_dev.server", "DX_AGENT_DEV_SHELL"),
-    "dx_modelzoo": ("dx_modelzoo/templates/index.html", "dx_modelzoo.server", "DX_MODELZOO_SHELL"),
-    "dx_planner": ("dx_planner/templates/index.html", "dx_planner.server", "DX_PLANNER_SHELL"),
-    "dx_compiler": ("dx_compiler/templates/base.html", "dx_compiler.server", "DX_COMPILER_SHELL"),
+    "dxapp": ("dxapp/templates/index.html", "dxapp.server", "DX_APP_SHELL"),
+    "dxstream": ("dxstream/templates/index.html", "dxstream.server", "DX_STREAM_SHELL"),
+    "dxbenchmark": ("dxbenchmark/templates/index.html", "dxbenchmark.server", "DX_BENCHMARK_SHELL"),
+    "dxmonitor": ("dxmonitor/templates/index.html", "dxmonitor.server", "DX_MONITOR_SHELL"),
+    "dxagent": ("dxagent/templates/index.html", "dxagent.server", "DX_AGENT_DEV_SHELL"),
+    "dxmodelzoo": ("dxmodelzoo/templates/index.html", "dxmodelzoo.server", "DX_MODELZOO_SHELL"),
+    "dxedgeguide": ("dxedgeguide/templates/index.html", "dxedgeguide.server", "DX_PLANNER_SHELL"),
+    "dxcompiler": ("dxcompiler/templates/base.html", "dxcompiler.server", "DX_COMPILER_SHELL"),
 }
 
 
@@ -63,7 +63,7 @@ def rendered_index(module: str) -> str:
 
 
 def rendered_dx_app_index() -> str:
-    return rendered_index("dx_app")
+    return rendered_index("dxapp")
 
 
 def assert_ordered(html: str, hrefs: list[str]) -> None:
@@ -201,7 +201,7 @@ def test_app_toolbar_preserves_notification_controls():
 
 
 def test_stream_toolbar_preserves_pipeline_status_badge():
-    nodes = parse_html_nodes(rendered_index("dx_stream"))
+    nodes = parse_html_nodes(rendered_index("dxstream"))
     toolbar = find_one(
         nodes, lambda node: has_classes(node, "dx-shell-header-right", "toolbar"), "stream toolbar"
     )
@@ -210,7 +210,7 @@ def test_stream_toolbar_preserves_pipeline_status_badge():
 
 
 def test_benchmark_toolbar_preserves_edgeguide_button():
-    nodes = parse_html_nodes(rendered_index("dx_benchmark"))
+    nodes = parse_html_nodes(rendered_index("dxbenchmark"))
     toolbar = find_one(nodes, lambda node: has_classes(node, "toolbar"), "benchmark toolbar")
     button = find_one(nodes, lambda node: has_id(node, "edgeguideBtn"), "edgeguide button")
     assert_descendant(nodes, toolbar, button, "edgeguide button remains inside benchmark toolbar")
@@ -281,7 +281,7 @@ def test_shared_base_includes_safe_foundation_rules():
 
 
 def test_monitor_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_monitor" / "templates" / "index.html")
+    html = read_text(ROOT / "dxmonitor" / "templates" / "index.html")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
     assert html.index('href="/static/shared/chat-widget.css"') < html.index("<body")
     assert_ordered(
@@ -297,7 +297,7 @@ def test_monitor_template_uses_canonical_css_order():
 
 
 def test_monitor_template_uses_shared_script_order_and_chat_widget():
-    html = read_text(ROOT / "dx_monitor" / "templates" / "index.html")
+    html = read_text(ROOT / "dxmonitor" / "templates" / "index.html")
     assert_ordered_tokens(
         html,
         [
@@ -312,13 +312,13 @@ def test_monitor_template_uses_shared_script_order_and_chat_widget():
             'src="/static/shared/tutorial-init.js"',
             'src="/static/js/tutorial.js',
             'src="/static/shared/chat-widget.js"',
-            "DXChat.init({ appName: 'dx_monitor' });",
+            "DXChat.init({ appName: 'dxmonitor' });",
         ],
     )
 
 
 def test_monitor_server_uses_route_common_after_chat_routes():
-    source = read_text(ROOT / "dx_monitor" / "server.py")
+    source = read_text(ROOT / "dxmonitor" / "server.py")
     assert "static_dir = STATIC_DIR" in source
     assert "templates_dir = TEMPLATES_DIR" in source
     assert "if self.handle_chat_routes(_chat_engine):" in source
@@ -331,7 +331,7 @@ def test_monitor_server_uses_route_common_after_chat_routes():
 
 
 def test_modelzoo_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_modelzoo" / "templates" / "index.html")
+    html = read_text(ROOT / "dxmodelzoo" / "templates" / "index.html")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
     assert_ordered(
         html,
@@ -344,11 +344,11 @@ def test_modelzoo_template_uses_canonical_css_order():
         ],
     )
     assert html.index('src="/static/shared/chat-widget.js"') > html.index("<body")
-    assert "DXChat.init({ appName: 'dx_modelzoo' });" in html
+    assert "DXChat.init({ appName: 'dxmodelzoo' });" in html
 
 
 def test_monitor_css_no_longer_defines_shared_font_faces_or_tokens():
-    monitor_css = read_text(ROOT / "dx_monitor" / "static" / "css" / "style.css")
+    monitor_css = read_text(ROOT / "dxmonitor" / "static" / "css" / "style.css")
     assert "@font-face" not in monitor_css
     assert "/static/fonts/" not in monitor_css
     assert ":root{" not in monitor_css
@@ -358,7 +358,7 @@ def test_monitor_css_no_longer_defines_shared_font_faces_or_tokens():
 
 
 def test_modelzoo_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     assert_shared_foundation_removed(css)
     assert ":root{" not in css
     assert "@keyframes spin" not in css
@@ -420,7 +420,7 @@ def assert_shared_foundation_removed(css: str) -> None:
 
 
 def test_benchmark_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_benchmark" / "templates" / "index.html")
+    html = read_text(ROOT / "dxbenchmark" / "templates" / "index.html")
     assert "<body" in html
     assert html.index("</head>") < html.index("<body")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
@@ -437,7 +437,7 @@ def test_benchmark_template_uses_canonical_css_order():
 
 
 def test_planner_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_planner" / "templates" / "index.html")
+    html = read_text(ROOT / "dxedgeguide" / "templates" / "index.html")
     assert_ordered(
         html,
         FOUNDATION_HREFS
@@ -455,7 +455,7 @@ def head_html(html: str) -> str:
 
 
 def test_stream_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_stream" / "templates" / "index.html")
+    html = read_text(ROOT / "dxstream" / "templates" / "index.html")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
     assert 'href="static/css/stream.css"' not in html
     assert 'href="static/css/pipeline-iso.css"' not in html
@@ -471,11 +471,11 @@ def test_stream_template_uses_canonical_css_order():
         ],
     )
     assert html.index('src="/static/shared/chat-widget.js"') > html.index("<body")
-    assert "DXChat.init({ appName: 'dx_stream' });" in html
+    assert "DXChat.init({ appName: 'dxstream' });" in html
 
 
 def test_benchmark_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_benchmark" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxbenchmark" / "static" / "css" / "style.css")
     assert_shared_foundation_removed(css)
     assert_local_topbar_token(css)
     assert "body { overflow-x: auto; overflow-y: hidden; }" in css
@@ -492,7 +492,7 @@ def test_benchmark_css_no_longer_defines_shared_foundation():
 
 
 def test_planner_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_planner" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxedgeguide" / "static" / "css" / "style.css")
     assert_shared_foundation_removed(css)
     assert_local_topbar_token(css)
     assert "body { overflow-x: auto; overflow-y: hidden; }" in css
@@ -511,7 +511,7 @@ def test_planner_css_no_longer_defines_shared_foundation():
 
 
 def test_stream_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_stream" / "static" / "css" / "stream.css")
+    css = read_text(ROOT / "dxstream" / "static" / "css" / "stream.css")
     assert_shared_foundation_removed(css)
     for selector in (".app", ".sidebar", ".topbar", ".topbar-right", ".nav-item", ".content-wrap"):
         assert not re.search(r"^\s*" + re.escape(selector) + r"\s*\{", css, re.M), (
@@ -536,7 +536,7 @@ def test_stream_css_no_longer_defines_shared_foundation():
 
 
 def test_benchmark_server_uses_route_common_after_chat_routes():
-    source = read_text(ROOT / "dx_benchmark" / "server.py")
+    source = read_text(ROOT / "dxbenchmark" / "server.py")
     assert "if self.handle_chat_routes(_chat_engine):" in source
     assert "if self.route_common():" in source
     assert source.index("if self.handle_chat_routes(_chat_engine):") < source.index("if self.route_common():")
@@ -546,7 +546,7 @@ def test_benchmark_server_uses_route_common_after_chat_routes():
 
 
 def test_planner_server_uses_route_common_after_chat_routes():
-    source = read_text(ROOT / "dx_planner" / "server.py")
+    source = read_text(ROOT / "dxedgeguide" / "server.py")
     assert "if self.handle_chat_routes(_chat_engine):" in source
     assert "if self.route_common():" in source
     assert source.index("if self.handle_chat_routes(_chat_engine):") < source.index("if self.route_common():")
@@ -556,7 +556,7 @@ def test_planner_server_uses_route_common_after_chat_routes():
 
 
 def test_stream_server_uses_route_common_after_chat_routes():
-    source = read_text(ROOT / "dx_stream" / "server.py")
+    source = read_text(ROOT / "dxstream" / "server.py")
     assert "static_dir = STATIC_DIR" in source
     assert "templates_dir = TEMPLATES_DIR" in source
     assert "if self.handle_chat_routes(_chat_engine):" in source
@@ -569,7 +569,7 @@ def test_stream_server_uses_route_common_after_chat_routes():
 
 
 def test_modelzoo_server_uses_route_common_after_chat_routes_and_keeps_data_static():
-    source = read_text(ROOT / "dx_modelzoo" / "server.py")
+    source = read_text(ROOT / "dxmodelzoo" / "server.py")
     assert "static_dir = STATIC_DIR" in source
     assert "templates_dir = TEMPLATES_DIR" in source
     assert "if self.handle_chat_routes(_chat_engine):" in source
@@ -584,7 +584,7 @@ def test_modelzoo_server_uses_route_common_after_chat_routes_and_keeps_data_stat
 
 
 def test_compiler_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_compiler" / "templates" / "base.html")
+    html = read_text(ROOT / "dxcompiler" / "templates" / "base.html")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
     assert html.index('href="/static/shared/chat-widget.css"') < html.index("<body")
     assert_ordered(
@@ -601,14 +601,14 @@ def test_compiler_template_uses_canonical_css_order():
 
 
 def test_compiler_dagre_js_not_interleaved_with_head_css_links():
-    html = read_text(ROOT / "dx_compiler" / "templates" / "base.html")
+    html = read_text(ROOT / "dxcompiler" / "templates" / "base.html")
     head = head_html(html)
     assert "dagre.min.js" not in head
     assert html.index('src="/static/js/dagre.min.js') > html.index("<body")
 
 
 def test_compiler_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_compiler" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxcompiler" / "static" / "css" / "style.css")
     forbidden_fragments = [
         "@font-face",
         "/static/fonts/",
@@ -662,7 +662,7 @@ def test_compiler_css_no_longer_defines_shared_foundation():
 
 
 def test_dx_app_template_uses_canonical_css_order():
-    html = read_text(ROOT / "dx_app" / "templates" / "index.html")
+    html = read_text(ROOT / "dxapp" / "templates" / "index.html")
     assert html.count('href="/static/shared/chat-widget.css"') == 1
     assert html.index('href="/static/shared/chat-widget.css"') < html.index("<body")
     assert_ordered_tokens(
@@ -681,7 +681,7 @@ def test_dx_app_template_uses_canonical_css_order():
 
 
 def test_dx_app_template_uses_shared_script_order_and_chat_widget():
-    html = read_text(ROOT / "dx_app" / "templates" / "index.html")
+    html = read_text(ROOT / "dxapp" / "templates" / "index.html")
     # The shell header owns the toolbar container (the rendered check is the dedicated test above).
     assert '<div class="topbar-right toolbar">' not in html
     assert "DXToolbar.init({ container: '.toolbar'" in html
@@ -708,13 +708,13 @@ def test_dx_app_template_uses_shared_script_order_and_chat_widget():
             'src="/static/shared/tutorial-init.js"',
             'src="/static/js/tutorial.js',
             'src="/static/shared/chat-widget.js"',
-            "DXChat.init({ appName: 'dx_app' });",
+            "DXChat.init({ appName: 'dxapp' });",
         ],
     )
 
 
 def test_dx_app_css_no_longer_defines_shared_foundation():
-    css = read_text(ROOT / "dx_app" / "static" / "css" / "style.css")
+    css = read_text(ROOT / "dxapp" / "static" / "css" / "style.css")
     assert_shared_foundation_removed(css)
     assert ":root{" not in css
     assert "color-scheme" not in css
@@ -730,12 +730,12 @@ def test_dx_app_css_no_longer_defines_shared_foundation():
         )
     # Selectors the module still owns
     # .toolbar / .card / .btn belong to the shared layer, and .ref-* (the Reference
-    # screen, shared with dx_stream) lives in shared/static/dx-components.css.
+    # screen, shared with dxstream) lives in shared/static/dx-components.css.
     # (List any selector the module keeps owning here.)
 
 
 def test_compiler_server_route_order():
-    source = read_text(ROOT / "dx_compiler" / "server.py")
+    source = read_text(ROOT / "dxcompiler" / "server.py")
     assert "static_dir = STATIC_DIR" in source
     assert "if self.handle_chat_routes(_chat_engine):" in source
     assert "if self.route_common():" in source
@@ -792,7 +792,7 @@ def test_launcher_css_no_longer_defines_shared_foundation():
         "--text-dim:",
         "--border-glow:",
         "--app-color:",
-        # --stream-color is not required: the launcher does not use it and dx_stream
+        # --stream-color is not required: the launcher does not use it and dxstream
         # defines its own. Requiring an unused token would only block cleanup.
         "--sandbox-color:",
         "--zoo-color:",
@@ -981,8 +981,8 @@ def test_tutorial_auto_runs_by_default_and_opts_out_on_explicit_off():
 
 def test_dx_app_topbar_title_is_owned_by_navigation_not_bulk_i18n():
     """App navigation title must not be reset to the first translated value by bulk applyLang."""
-    app_i18n = read_text(ROOT / "dx_app" / "static" / "js" / "i18n.js")
-    app_utils = read_text(ROOT / "dx_app" / "static" / "js" / "utils.js")
+    app_i18n = read_text(ROOT / "dxapp" / "static" / "js" / "i18n.js")
+    app_utils = read_text(ROOT / "dxapp" / "static" / "js" / "utils.js")
     selector_block = re.search(r"window\._DX_I18N_SELECTORS\s*=\s*\[(?P<body>.*?)\]\.join", app_i18n, re.S)
     assert selector_block is not None
     assert ".topbar-title" not in selector_block.group("body")
@@ -1045,9 +1045,9 @@ def test_module_chrome_metrics_are_shared_and_loaded():
     assert "--dx-module-header-shadow: 0 1px 12px rgba(0,0,0,.3)" in chrome_css
 
     affected_templates = {
-        "dx_compiler/templates/base.html": 'href="/static/css/style.css',
-        "dx_app/templates/index.html": 'href="/static/css/style.css',
-        "dx_stream/templates/index.html": 'href="/static/css/stream.css',
+        "dxcompiler/templates/base.html": 'href="/static/css/style.css',
+        "dxapp/templates/index.html": 'href="/static/css/style.css',
+        "dxstream/templates/index.html": 'href="/static/css/stream.css',
     }
     for rel, local_token in affected_templates.items():
         html = read_text(ROOT / rel)
@@ -1067,11 +1067,11 @@ def test_migrated_modules_leave_header_metrics_to_the_shell():
     With all 8 modules on the shared shell, only module-chrome.css (definition) and
     dx-shell.css (use) may reference --dx-module-header-*.
     """
-    app_css = read_text(ROOT / "dx_app" / "static" / "css" / "style.css")
-    stream_css = read_text(ROOT / "dx_stream" / "static" / "css" / "stream.css")
+    app_css = read_text(ROOT / "dxapp" / "static" / "css" / "style.css")
+    stream_css = read_text(ROOT / "dxstream" / "static" / "css" / "stream.css")
 
     # dx-shell.css owns the header metrics for shared-shell modules — a local copy would fight it.
-    for css, name in ((app_css, "dx_app"), (stream_css, "dx_stream")):
+    for css, name in ((app_css, "dxapp"), (stream_css, "dxstream")):
         assert "--dx-module-header-h" not in css, (
             f"{name} 은 shell로 이관됐다 — 헤더 치수는 dx-shell.css가 소유한다"
         )
@@ -1153,14 +1153,14 @@ def test_unmigrated_modules_use_sidebar_brand_for_position_alignment():
 
 def test_brand_topbars_use_unified_metrics_and_shadow():
     """Topbar-style brand areas use the same height and shadow."""
-    planner_css = read_text(ROOT / "dx_planner" / "static" / "css" / "style.css")
-    benchmark_css = read_text(ROOT / "dx_benchmark" / "static" / "css" / "style.css")
-    monitor_css = read_text(ROOT / "dx_monitor" / "static" / "css" / "style.css")
-    modelzoo_css = read_text(ROOT / "dx_modelzoo" / "static" / "css" / "style.css")
+    planner_css = read_text(ROOT / "dxedgeguide" / "static" / "css" / "style.css")
+    benchmark_css = read_text(ROOT / "dxbenchmark" / "static" / "css" / "style.css")
+    monitor_css = read_text(ROOT / "dxmonitor" / "static" / "css" / "style.css")
+    modelzoo_css = read_text(ROOT / "dxmodelzoo" / "static" / "css" / "style.css")
     sdk_css = read_text(ROOT / "launcher" / "static" / "sdk-library.css")
-    compiler_css = read_text(ROOT / "dx_compiler" / "static" / "css" / "style.css")
+    compiler_css = read_text(ROOT / "dxcompiler" / "static" / "css" / "style.css")
 
-    # dx_benchmark is on the shared shell: dx-shell.css owns the header itself, and the
+    # dxbenchmark is on the shared shell: dx-shell.css owns the header itself, and the
     # module's --benchmark-topbar-h means "total chrome height above the content", so it
     # must add header + tab row (without the tab row the 100vh calculation overflows).
     assert (
@@ -1175,11 +1175,11 @@ def test_brand_topbars_use_unified_metrics_and_shadow():
 
 def test_modules_load_shared_brand_assets_and_mount_brand():
     modules = {
-        "dx_modelzoo/templates/index.html": "Model Zoo",
-        "dx_compiler/templates/base.html": "Compiler",
-        "dx_planner/templates/index.html": "EdgeGuide",
-        "dx_benchmark/templates/index.html": "Benchmark",
-        "dx_monitor/templates/index.html": "Monitor",
+        "dxmodelzoo/templates/index.html": "dxmodelzoo",
+        "dxcompiler/templates/base.html": "dxcompiler",
+        "dxedgeguide/templates/index.html": "dxedgeguide",
+        "dxbenchmark/templates/index.html": "dxbenchmark",
+        "dxmonitor/templates/index.html": "dxmonitor",
     }
     for rel, name in modules.items():
         html = read_text(ROOT / rel)
@@ -1195,8 +1195,8 @@ def test_modules_load_shared_brand_assets_and_mount_brand():
         mount_block = mount_match.group("body")
         for lang in ("ko", "en", "ja", "zh-CN", "zh-TW"):
             assert f"{lang}:" in mount_block or f"'{lang}':" in mount_block
-    modelzoo_html = read_text(ROOT / "dx_modelzoo/templates/index.html")
-    assert re.search(r'<span class="logo-text">\s*Model Zoo', modelzoo_html) is None
+    modelzoo_html = read_text(ROOT / "dxmodelzoo/templates/index.html")
+    assert re.search(r'<span class="logo-text">\s*dxmodelzoo', modelzoo_html) is None
 
 
 def test_sdk_library_uses_shared_brand_without_about_deepx():
@@ -1268,12 +1268,12 @@ def test_about_topbar_nav_constrains_width_on_tablet():
 
 
 BRAND_SLOT_BLOCK_TEMPLATES = (
-    "dx_app/templates/index.html",
-    "dx_stream/templates/index.html",
-    "dx_compiler/templates/base.html",
-    "dx_planner/templates/index.html",
-    "dx_benchmark/templates/index.html",
-    "dx_monitor/templates/index.html",
+    "dxapp/templates/index.html",
+    "dxstream/templates/index.html",
+    "dxcompiler/templates/base.html",
+    "dxedgeguide/templates/index.html",
+    "dxbenchmark/templates/index.html",
+    "dxmonitor/templates/index.html",
 )
 
 
@@ -1290,7 +1290,7 @@ def test_touched_modules_use_block_brand_slots():
 
 def test_modelzoo_brand_slot_is_a_block_element_after_the_shell_migration():
     """The brand slot is a block element: the shell header draws it as a <div>, never a <span>."""
-    html = rendered_index("dx_modelzoo")
+    html = rendered_index("dxmodelzoo")
     assert '<div class="dx-brand-slot"' in html
     assert '<span class="dx-brand-slot"' not in html
 
@@ -1372,13 +1372,13 @@ def test_module_chrome_depth_contract_is_token_only_and_loaded():
     # Template load order
     TEMPLATE_LOAD_ORDER = {
         "launcher/static/index.html": 'href="/style.css',
-        "dx_modelzoo/templates/index.html": 'href="/static/css/style.css',
-        "dx_planner/templates/index.html": 'href="/static/css/style.css',
-        "dx_benchmark/templates/index.html": 'href="/static/css/style.css',
-        "dx_monitor/templates/index.html": 'href="/static/css/style.css',
-        "dx_app/templates/index.html": 'href="/static/css/style.css',
-        "dx_stream/templates/index.html": 'href="/static/css/stream.css',
-        "dx_compiler/templates/base.html": 'href="/static/css/style.css',
+        "dxmodelzoo/templates/index.html": 'href="/static/css/style.css',
+        "dxedgeguide/templates/index.html": 'href="/static/css/style.css',
+        "dxbenchmark/templates/index.html": 'href="/static/css/style.css',
+        "dxmonitor/templates/index.html": 'href="/static/css/style.css',
+        "dxapp/templates/index.html": 'href="/static/css/style.css',
+        "dxstream/templates/index.html": 'href="/static/css/stream.css',
+        "dxcompiler/templates/base.html": 'href="/static/css/style.css',
     }
     shared_order = [
         'href="/static/shared/dx-utilities.css',
@@ -1418,9 +1418,9 @@ def test_flat_modules_use_shared_surface_depth_tokens():
     """Flat surfaces such as cards/panels use the shared surface depth tokens."""
     # Default raised surface
     RAISED_SPECS = [
-        ("dx_benchmark/static/css/style.css", [".panel", ".stat-card", ".meta-card", ".controls"]),
-        ("dx_compiler/static/css/style.css", [".compile-form", ".progress-container", ".mode-card"]),
-        ("dx_modelzoo/static/css/style.css", [".mz-detail-header", ".mz-detail-section", ".mz-inference-panel"]),
+        ("dxbenchmark/static/css/style.css", [".panel", ".stat-card", ".meta-card", ".controls"]),
+        ("dxcompiler/static/css/style.css", [".compile-form", ".progress-container", ".mode-card"]),
+        ("dxmodelzoo/static/css/style.css", [".mz-detail-header", ".mz-detail-section", ".mz-inference-panel"]),
         ("launcher/static/about-deepx.css", [".about-value-card", ".about-quote"]),
     ]
     for css_rel, selectors in RAISED_SPECS:
@@ -1436,8 +1436,8 @@ def test_flat_modules_use_shared_surface_depth_tokens():
 
     # Active state
     ACTIVE_SPECS = [
-        ("dx_planner/static/css/style.css", ".task-btn.selected"),
-        ("dx_planner/static/css/style.css", ".size-btn.selected"),
+        ("dxedgeguide/static/css/style.css", ".task-btn.selected"),
+        ("dxedgeguide/static/css/style.css", ".size-btn.selected"),
     ]
     for css_rel, sel in ACTIVE_SPECS:
         css = read_text(ROOT / css_rel)
@@ -1468,7 +1468,7 @@ def test_unmigrated_sidebar_brand_uses_shared_header_depth():
 def test_app_stream_final_card_rules_use_shared_raised_depth():
     """The final card rule in App/Stream does not override the depth with a hard-coded gradient."""
     SURFACE_SPECS = {
-        "dx_app/static/css/style.css": [
+        "dxapp/static/css/style.css": [
             ".detail-info-card",
             ".pp-card",
             ".pcard",
@@ -1477,7 +1477,7 @@ def test_app_stream_final_card_rules_use_shared_raised_depth():
             ".comp-result-card",
             ".ref-topic-card",
         ],
-        "dx_stream/static/css/stream.css": [
+        "dxstream/static/css/stream.css": [
             ".demo-card",
             ".ref-topic-card",
         ],
@@ -1504,11 +1504,11 @@ def test_app_stream_final_card_rules_use_shared_raised_depth():
 
 def test_app_stream_local_css_urls_bust_pre_depth_cache():
     """App/Stream CSS URLs differ from the earlier ones, so a stale browser cache cannot hide depth changes."""
-    app_html = read_text(ROOT / "dx_app" / "templates" / "index.html")
-    stream_html = read_text(ROOT / "dx_stream" / "templates" / "index.html")
+    app_html = read_text(ROOT / "dxapp" / "templates" / "index.html")
+    stream_html = read_text(ROOT / "dxstream" / "templates" / "index.html")
 
-    assert 'href="/static/css/style.css?m=dx_app_shell_a' in app_html
-    assert 'href="/static/css/stream.css?m=dx_stream_shell_a' in stream_html
+    assert 'href="/static/css/style.css?m=dxapp_shell_a' in app_html
+    assert 'href="/static/css/stream.css?m=dxstream_shell_a' in stream_html
 
 
 # ── Single owner for shared components ──────────────────────────
@@ -1561,7 +1561,7 @@ OWNED_COMPONENT_OVERRIDES = {
 # Once one moves to dx-components.css, move it to OWNED_COMPONENT_OVERRIDES.
 UNOWNED_COMPONENTS = {}
 
-MODULE_CSS_GLOBS = ("launcher/static/*.css", "dx_*/static/css/*.css")
+MODULE_CSS_GLOBS = ("launcher/static/*.css", "dx*/static/css/*.css")
 
 
 def _module_css_paths() -> list[Path]:
@@ -1663,14 +1663,14 @@ RETIRED_NAMES = (
 )
 
 SEMANTIC_SURFACES = {
-    "dx_app": "dx_app/templates/index.html",
-    "dx_stream": "dx_stream/templates/index.html",
-    "dx_benchmark": "dx_benchmark/templates/index.html",
-    "dx_monitor": "dx_monitor/templates/index.html",
-    "dx_modelzoo": "dx_modelzoo/templates/index.html",
-    "dx_planner": "dx_planner/templates/index.html",
-    "dx_compiler": "dx_compiler/templates/base.html",
-    "dx_agent_dev": "dx_agent_dev/templates/index.html",
+    "dxapp": "dxapp/templates/index.html",
+    "dxstream": "dxstream/templates/index.html",
+    "dxbenchmark": "dxbenchmark/templates/index.html",
+    "dxmonitor": "dxmonitor/templates/index.html",
+    "dxmodelzoo": "dxmodelzoo/templates/index.html",
+    "dxedgeguide": "dxedgeguide/templates/index.html",
+    "dxcompiler": "dxcompiler/templates/base.html",
+    "dxagent": "dxagent/templates/index.html",
     "launcher": "launcher/static/index.html",
 }
 
@@ -1821,7 +1821,7 @@ COMPONENT_CSS_HREF = "/static/shared/dx-components.css"
 
 ALL_SURFACES = {
     **SEMANTIC_SURFACES,
-    "dx_agent_dev": "dx_agent_dev/templates/index.html",
+    "dxagent": "dxagent/templates/index.html",
 }
 
 
@@ -1852,19 +1852,19 @@ def test_component_css_loads_after_the_foundation_and_before_module_css(name, re
 #
 # This test fails at that moment. If a name really must be shared, rename one side first.
 KNOWN_NAME_COLLISIONS = {
-    ".bench-table": ("dx_benchmark", "dx_planner"),
-    ".card-grid": ("dx_stream", "launcher"),
-    ".empty-state": ("dx_benchmark", "dx_planner", "dx_stream"),
-    ".form-group": ("dx_benchmark", "dx_compiler"),
-    ".form-row": ("dx_benchmark", "dx_compiler"),
-    ".hero": ("dx_benchmark", "launcher"),
-    ".info-row": ("dx_benchmark", "dx_compiler"),
-    ".loading-overlay": ("dx_app", "launcher"),
-    ".mb-4": ("dx_app", "dx_benchmark"),
-    ".mz-spinner": ("dx_app", "dx_modelzoo"),
-    ".progress-bar": ("dx_compiler", "dx_stream"),
-    ".spinner": ("dx_benchmark", "launcher"),
-    ".status-badge": ("dx_agent_dev", "dx_benchmark"),
+    ".bench-table": ("dxbenchmark", "dxedgeguide"),
+    ".card-grid": ("dxstream", "launcher"),
+    ".empty-state": ("dxbenchmark", "dxedgeguide", "dxstream"),
+    ".form-group": ("dxbenchmark", "dxcompiler"),
+    ".form-row": ("dxbenchmark", "dxcompiler"),
+    ".hero": ("dxbenchmark", "launcher"),
+    ".info-row": ("dxbenchmark", "dxcompiler"),
+    ".loading-overlay": ("dxapp", "launcher"),
+    ".mb-4": ("dxapp", "dxbenchmark"),
+    ".mz-spinner": ("dxapp", "dxmodelzoo"),
+    ".progress-bar": ("dxcompiler", "dxstream"),
+    ".spinner": ("dxbenchmark", "launcher"),
+    ".status-badge": ("dxagent", "dxbenchmark"),
 }
 
 SHARED_CSS_FILES = ("dx-components.css", "dx-utilities.css", "dx-shell.css", "dx-base.css")

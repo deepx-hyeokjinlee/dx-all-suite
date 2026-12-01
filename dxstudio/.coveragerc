@@ -6,7 +6,7 @@ branch = True
 # and the nine distinct files collapse into ONE entry in coverage.xml — SonarQube
 # then attributes the coverage to whichever root resolves first and reports the
 # other eight as 0%. A single root keeps the module in the path
-# (dx_app/server.py), which is also what scripts/coverage_gate.py splits on.
+# (dxapp/server.py), which is also what scripts/coverage_gate.py splits on.
 source = .
 
 # relative_files keeps <source> and every filename repo-relative. Absolute paths

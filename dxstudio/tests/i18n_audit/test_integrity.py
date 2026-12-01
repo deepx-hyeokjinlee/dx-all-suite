@@ -4,10 +4,10 @@ from tools.i18n_audit.schema import AuditRecord
 
 def test_extract_t_calls_reports_inline_fallbacks():
     source = "button.textContent = T('Run Demo', '데모 실행');"
-    calls = extract_t_calls(source, source_file="dx_app/static/js/demo.js")
+    calls = extract_t_calls(source, source_file="dxapp/static/js/demo.js")
     assert calls == [
         {
-            "source_file": "dx_app/static/js/demo.js",
+            "source_file": "dxapp/static/js/demo.js",
             "line": 1,
             "column": 22,
             "key": "Run Demo",
@@ -19,10 +19,10 @@ def test_extract_t_calls_reports_inline_fallbacks():
 
 def test_extract_t_calls_decodes_javascript_escape_sequences():
     source = r"notify(T('Starting compilation…\n', '\ud314\ub808\t\uc18d\uc131'));"
-    calls = extract_t_calls(source, source_file="dx_app/static/js/compiler.js")
+    calls = extract_t_calls(source, source_file="dxapp/static/js/compiler.js")
     assert calls == [
         {
-            "source_file": "dx_app/static/js/compiler.js",
+            "source_file": "dxapp/static/js/compiler.js",
             "line": 1,
             "column": 8,
             "key": "Starting compilation…\n",
@@ -34,10 +34,10 @@ def test_extract_t_calls_decodes_javascript_escape_sequences():
 
 def test_extract_t_calls_marks_empty_keys_for_manual_migration():
     source = "countLabel.textContent = total + T('', '개');"
-    calls = extract_t_calls(source, source_file="dx_stream/static/js/forum.js")
+    calls = extract_t_calls(source, source_file="dxstream/static/js/forum.js")
     assert calls == [
         {
-            "source_file": "dx_stream/static/js/forum.js",
+            "source_file": "dxstream/static/js/forum.js",
             "line": 1,
             "column": 34,
             "key": None,
@@ -50,7 +50,7 @@ def test_extract_t_calls_marks_empty_keys_for_manual_migration():
 
 def test_extract_t_calls_reports_column_for_duplicate_calls_on_one_line():
     source = "items = `${T('eff', '실효')} / ${T('eff', '실효')}`;"
-    calls = extract_t_calls(source, source_file="dx_stream/static/js/theory-render.js")
+    calls = extract_t_calls(source, source_file="dxstream/static/js/theory-render.js")
     assert [call["line"] for call in calls] == [1, 1]
     assert [call["column"] for call in calls] == [12, 32]
     assert len({(call["line"], call["column"]) for call in calls}) == 2
@@ -58,7 +58,7 @@ def test_extract_t_calls_reports_column_for_duplicate_calls_on_one_line():
 
 def test_extract_t_calls_ignores_dynamic_and_wrong_arity_calls():
     source = "T(label, '이름'); T('Only one'); T('One', '하나', 'extra');"
-    assert extract_t_calls(source, source_file="dx_app/static/js/demo.js") == []
+    assert extract_t_calls(source, source_file="dxapp/static/js/demo.js") == []
 
 
 def test_extract_t_calls_ignores_comments():
@@ -67,7 +67,7 @@ def test_extract_t_calls_ignores_comments():
     // T("Run Demo", "데모 실행")
     button.textContent = T('Run Demo', '데모 실행');
     """
-    calls = extract_t_calls(source, source_file="dx_app/static/js/demo.js")
+    calls = extract_t_calls(source, source_file="dxapp/static/js/demo.js")
     assert len(calls) == 1
     assert calls[0]["line"] == 4
     assert calls[0]["key"] == "Run Demo"
@@ -104,38 +104,38 @@ def test_html_shape_keeps_self_closing_tags():
 
 def test_record_integrity_issues_reports_placeholder_drift():
     record = AuditRecord(
-        module="dx_app",
+        module="dxapp",
         surface="js-i18n-dictionary",
         route_or_state="source",
-        source_file="dx_app/static/js/i18n.js",
+        source_file="dxapp/static/js/i18n.js",
         selector_or_key="Model {0}",
         text_role="data",
         texts={"en": "Model {0}", "es": "Modelo"},
     )
     issues = record_integrity_issues(record)
-    assert issues == ["dx_app:js-i18n-dictionary:dx_app/static/js/i18n.js:Model {0}: es placeholder mismatch"]
+    assert issues == ["dxapp:js-i18n-dictionary:dxapp/static/js/i18n.js:Model {0}: es placeholder mismatch"]
 
 
 def test_record_integrity_issues_reports_html_shape_drift():
     record = AuditRecord(
-        module="dx_app",
+        module="dxapp",
         surface="js-i18n-dictionary",
         route_or_state="source",
-        source_file="dx_app/static/js/i18n.js",
+        source_file="dxapp/static/js/i18n.js",
         selector_or_key="Run",
         text_role="data",
         texts={"en": "<strong>Run</strong>", "es": "<em>Ejecutar</em>"},
     )
     issues = record_integrity_issues(record)
-    assert issues == ["dx_app:js-i18n-dictionary:dx_app/static/js/i18n.js:Run: es HTML shape mismatch"]
+    assert issues == ["dxapp:js-i18n-dictionary:dxapp/static/js/i18n.js:Run: es HTML shape mismatch"]
 
 
 def test_record_integrity_issues_passes_when_locales_preserve_shape():
     record = AuditRecord(
-        module="dx_app",
+        module="dxapp",
         surface="js-i18n-dictionary",
         route_or_state="source",
-        source_file="dx_app/static/js/i18n.js",
+        source_file="dxapp/static/js/i18n.js",
         selector_or_key="Model {0}",
         text_role="data",
         texts={

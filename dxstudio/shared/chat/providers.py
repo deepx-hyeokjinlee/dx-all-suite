@@ -227,11 +227,11 @@ def discover_local_models(base: str | None) -> list[str]:
 
 
 # CLI-backed provider — route chat through an authenticated coding-agent CLI
-# (one CLI login powers both the chatbot and dx_agent_dev). No API key needed.
+# (one CLI login powers both the chatbot and dxagent). No API key needed.
 
 # agent -> (binary name, argv-tail builder(prompt, model, effort)). Self-contained
-# (no dependency on dx_agent_dev) to respect the shared-infra layering.
-# Model-flag per agent mirrors dx_agent_dev's adapters so a picked model actually applies:
+# (no dependency on dxagent) to respect the shared-infra layering.
+# Model-flag per agent mirrors dxagent's adapters so a picked model actually applies:
 #   claude/cursor/copilot → --model, opencode/codex → -m. "auto" is a studio sentinel
 #   ("let the CLI decide"), NOT a real id — omit the flag for it (copilot rejects --model auto).
 def _model_flag(flag, m):
@@ -248,7 +248,7 @@ _AGENT_CHAT = {
     "codex": ("codex", lambda p, m, e: ["exec", p] + _model_flag("-m", m)),
 }
 
-# Preference order when the configured chat agent's CLI is absent (mirrors dx_agent_dev's
+# Preference order when the configured chat agent's CLI is absent (mirrors dxagent's
 # _DEGRADED_AGENT_ORDER) — the chatbot falls back to the first installed coding-agent CLI.
 _AGENT_CHAT_FALLBACK_ORDER = ["claude", "copilot", "cursor", "codex", "opencode"]
 
@@ -290,7 +290,7 @@ _LIMIT_WORDS = re.compile(r"usage limit|rate[ -]?limit|quota|too many requests|l
 
 
 # How often to emit a keepalive token while the CLI subprocess runs silently.
-# Mirrors dx_agent_dev/core/agent_runner.py's KEEPALIVE_SEC=15 pattern.
+# Mirrors dxagent/core/agent_runner.py's KEEPALIVE_SEC=15 pattern.
 _KEEPALIVE_SEC = 15
 
 

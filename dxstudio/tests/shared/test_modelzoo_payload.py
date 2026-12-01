@@ -1,12 +1,12 @@
 """The public ModelZoo payload parser exists once, in `shared/`.
 
-dx_modelzoo reads the payload to fill its catalog, and dx_app reads it to build
+dxmodelzoo reads the payload to fill its catalog, and dxapp reads it to build
 the SETUP page's download list. The two modules do not import each other, so if
 the parser lived in one, the other would have to copy it, and a change to the
 public page's format would get fixed on one side only.
 
 What is guarded here: the delegation is only a re-export. Called through the
-`dx_modelzoo` path or the `shared` path, it is the same parser.
+`dxmodelzoo` path or the `shared` path, it is the same parser.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import pytest
 
 FIXTURE = (
     Path(__file__).resolve().parents[1]
-    / "dx_modelzoo"
+    / "dxmodelzoo"
     / "fixtures"
     / "public_modelzoo_payload.html"
 )
@@ -44,7 +44,7 @@ def test_dx_modelzoo_path_carries_no_implementation_of_its_own():
 
     So check what matters: the delegating file only re-exports.
     """
-    from dx_modelzoo.metadata import _public_parser
+    from dxmodelzoo.metadata import _public_parser
 
     src = Path(_public_parser.__file__).read_text(encoding="utf-8")
     body = "\n".join(
@@ -59,7 +59,7 @@ def test_dx_modelzoo_path_carries_no_implementation_of_its_own():
 
 def test_both_import_paths_agree():
     """Either import path must give the same result."""
-    from dx_modelzoo.metadata import _public_parser
+    from dxmodelzoo.metadata import _public_parser
     from shared import modelzoo_payload
 
     html = _html()
@@ -67,7 +67,7 @@ def test_both_import_paths_agree():
 
 
 def test_payload_carries_all_four_tiers():
-    """Reads every tier up to Q-Master; dx_app's install flow relies on it."""
+    """Reads every tier up to Q-Master; dxapp's install flow relies on it."""
     from shared.modelzoo_payload import parse_public_payload
 
     rows = parse_public_payload(_html())

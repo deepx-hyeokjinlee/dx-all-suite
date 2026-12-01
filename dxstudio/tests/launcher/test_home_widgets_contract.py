@@ -57,7 +57,7 @@ def test_the_headline_is_the_nano_model_of_each_task_named_by_id():
 def test_the_sections_hand_the_catalogue_over_instead_of_a_second_fetch():
     sections = (STATIC / "home-sections.js").read_text(encoding="utf-8")
     assert "dx-home-catalog" in sections
-    assert "/zoo/api/catalog" not in _widgets(), "위젯이 카탈로그를 다시 받는다"
+    assert "/dxmodelzoo/api/catalog" not in _widgets(), "위젯이 카탈로그를 다시 받는다"
 
 
 def test_the_widgets_open_their_modules_without_inline_handlers():
@@ -65,7 +65,7 @@ def test_the_widgets_open_their_modules_without_inline_handlers():
     device = HTML[HTML.index('id="homeDevice"'):HTML.index('id="studioGrid"')]
     assert "onclick" not in device
     js = _widgets()
-    assert "'dx_monitor'" in js and "'benchmark'" in js
+    assert "'dxmonitor'" in js and "'benchmark'" in js
 
 
 _KEYS = ["No DX-M1 connected", "Object Detection", "Instance Segmentation", "Pose Estimation",
@@ -81,8 +81,8 @@ def test_new_words_speak_all_six_languages(key):
 
 
 def test_task_words_are_the_ones_the_model_zoo_already_uses():
-    """Terms must not diverge per module: reuse the Model Zoo dictionary's translations."""
-    zoo = (ROOT / "dx_modelzoo" / "static" / "js" / "i18n-dict-shared.js").read_text(encoding="utf-8")
+    """Terms must not diverge per module: reuse the dxmodelzoo dictionary's translations."""
+    zoo = (ROOT / "dxmodelzoo" / "static" / "js" / "i18n-dict-shared.js").read_text(encoding="utf-8")
     for key in _KEYS[1:]:
         ours = re.search(r"'" + re.escape(key) + r"':\s*\{([^}]*)\}", HTML).group(1)
         theirs = re.search(r"['\"]" + re.escape(key) + r"['\"]\s*:\s*\{([^}]*)\}", zoo).group(1)

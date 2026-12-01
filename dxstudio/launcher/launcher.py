@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-dxstudio Launcher — Single entry-point for DX App + DX Stream.
+dxstudio Launcher — Single entry-point for dxapp + dxstream.
 
 Usage:
     python3 -m launcher.launcher                    # default port 8890
@@ -9,9 +9,9 @@ Usage:
 Architecture:
     launcher (8890)
       ├── /               → Launcher landing page
-      ├── /app/*           → Reverse proxy → DX App    (8080)
+      ├── /app/*           → Reverse proxy → dxapp    (8080)
 
-      ├── /stream/*        → Reverse proxy → DX Stream (8093)
+      ├── /stream/*        → Reverse proxy → dxstream (8093)
       └── /api/health      → All sub-server health status
 """
 from __future__ import annotations
@@ -41,6 +41,7 @@ if __name__ == "__main__" and not __package__:
 
 from shared.dx_server import DXBaseHandler
 from shared.auth_policy import map_launcher_proxy
+from shared.module_names import MODULE_NAME_ALIASES
 from shared.chat import ChatEngine
 from shared.runtime_gate import module_start_policy as _runtime_module_start_policy
 from shared import debug_log
@@ -66,39 +67,40 @@ MONITOR_PORT  = _port("DX_MONITOR_PORT", 8098)
 AGENT_PORT    = _port("DX_AGENT_PORT", 8099)
 EDGE_PORT     = _port("DX_EDGE_PORT", 8100)
 _LAUNCHER_PROXY_PORTS = {
-    "dx_app": APP_PORT,
-    "dx_stream": STREAM_PORT,
-    "dx_modelzoo": ZOO_PORT,
-    "dx_compiler": COMPILER_PORT,
-    "dx_planner": PLANNER_PORT,
-    "dx_benchmark": BENCHMARK_PORT,
-    "dx_monitor": MONITOR_PORT,
-    "dx_agent_dev": AGENT_PORT,
-    "dx_edge": EDGE_PORT,
+    "dxapp": APP_PORT,
+    "dxstream": STREAM_PORT,
+    "dxmodelzoo": ZOO_PORT,
+    "dxcompiler": COMPILER_PORT,
+    "dxedgeguide": PLANNER_PORT,
+    "dxbenchmark": BENCHMARK_PORT,
+    "dxmonitor": MONITOR_PORT,
+    "dxagent": AGENT_PORT,
+    "dxcloud": EDGE_PORT,
 }
 
-# Short JS keys → canonical dx_* keys (dx_monitor is the same in both)
+# Short JS keys and previous module names → canonical module identifiers.
 MODULE_KEY_ALIASES = {
-    "app": "dx_app",
-    "stream": "dx_stream",
-    "zoo": "dx_modelzoo",
-    "compiler": "dx_compiler",
-    "planner": "dx_planner",
-    "benchmark": "dx_benchmark",
-    "agent": "dx_agent_dev",
-    "edge": "dx_edge",
+    **MODULE_NAME_ALIASES,
+    "app": "dxapp",
+    "stream": "dxstream",
+    "zoo": "dxmodelzoo",
+    "compiler": "dxcompiler",
+    "planner": "dxedgeguide",
+    "benchmark": "dxbenchmark",
+    "agent": "dxagent",
+    "edge": "dxcloud",
 }
 
 _MODULE_PROXY_PATHS = {
-    "dx_app": "/app/",
-    "dx_stream": "/stream/",
-    "dx_modelzoo": "/zoo/",
-    "dx_compiler": "/compiler/",
-    "dx_planner": "/planner/",
-    "dx_benchmark": "/benchmark/",
-    "dx_monitor": "/dx_monitor/",
-    "dx_agent_dev": "/agent/",
-    "dx_edge": "/cloud/",
+    "dxapp": "/dxapp/",
+    "dxstream": "/dxstream/",
+    "dxmodelzoo": "/dxmodelzoo/",
+    "dxcompiler": "/dxcompiler/",
+    "dxedgeguide": "/dxedgeguide/",
+    "dxbenchmark": "/dxbenchmark/",
+    "dxmonitor": "/dxmonitor/",
+    "dxagent": "/dxagent/",
+    "dxcloud": "/dxcloud/",
 }
 
 
@@ -113,22 +115,22 @@ def _debug_routes_enabled() -> bool:
 
 # Display name → canonical key mapping for _procs cleanup
 _DISPLAY_NAME_TO_CANONICAL = {
-    "DX App": "dx_app",
-    "DX Stream": "dx_stream",
-    "DX Model Zoo": "dx_modelzoo",
-    "DX Compiler": "dx_compiler",
-    "DX EdgeGuide": "dx_planner",
-    "DX Benchmark": "dx_benchmark",
-    "DX Monitor": "dx_monitor",
-    "DX Agent Dev": "dx_agent_dev",
-    "DX Cloud": "dx_edge",
+    "dxapp": "dxapp",
+    "dxstream": "dxstream",
+    "dxmodelzoo": "dxmodelzoo",
+    "dxcompiler": "dxcompiler",
+    "dxedgeguide": "dxedgeguide",
+    "dxbenchmark": "dxbenchmark",
+    "dxmonitor": "dxmonitor",
+    "dxagent": "dxagent",
+    "dxcloud": "dxcloud",
 }
 
 _CANONICAL_TO_DISPLAY_NAME = {v: k for k, v in _DISPLAY_NAME_TO_CANONICAL.items()}
 
 
 def _resolve_module_key(key):
-    """Resolve a short JS key or dx_* key to the canonical dx_* key."""
+    """Resolve a short JS key or legacy name to the canonical module name."""
     return MODULE_KEY_ALIASES.get(key, key)
 
 BASE_DIR  = Path(__file__).resolve().parent
@@ -138,7 +140,7 @@ SUITE_ROOT = STUDIO_DIR.parent         # <suite> root — holds the DX-AllSuite 
 # second launcher from the same checkout (the acceptance suite's own instance) leaves a running studio's state alone.
 RUN_DIR = Path(os.environ.get("DX_LAUNCHER_RUN_DIR") or BASE_DIR)
 PORTS_DIR = RUN_DIR / ".ports"         # sub-servers report their OS-assigned (:0) port here
-APP_DIR    = STUDIO_DIR / "dx_app"
+APP_DIR    = STUDIO_DIR / "dxapp"
 
 # Fallback shown only if <suite>/release.ver is missing/unreadable (e.g. a partial checkout).
 _SDK_VERSION_FALLBACK = "v2.4.0"
@@ -157,14 +159,14 @@ def _suite_sdk_version() -> str:
     if not raw:
         return _SDK_VERSION_FALLBACK
     return raw if raw.lower().startswith("v") else "v" + raw
-STREAM_DIR = STUDIO_DIR / "dx_stream"
-ZOO_DIR    = STUDIO_DIR / "dx_modelzoo"
-COMPILER_DIR = STUDIO_DIR / "dx_compiler"
-PLANNER_DIR  = STUDIO_DIR / "dx_planner"
-BENCHMARK_DIR  = STUDIO_DIR / "dx_benchmark"
-MONITOR_DIR   = STUDIO_DIR / "dx_monitor"
-AGENT_DIR     = STUDIO_DIR / "dx_agent_dev"
-EDGE_DIR      = STUDIO_DIR / "dx_edge"
+STREAM_DIR = STUDIO_DIR / "dxstream"
+ZOO_DIR    = STUDIO_DIR / "dxmodelzoo"
+COMPILER_DIR = STUDIO_DIR / "dxcompiler"
+PLANNER_DIR  = STUDIO_DIR / "dxedgeguide"
+BENCHMARK_DIR  = STUDIO_DIR / "dxbenchmark"
+MONITOR_DIR   = STUDIO_DIR / "dxmonitor"
+AGENT_DIR     = STUDIO_DIR / "dxagent"
+EDGE_DIR      = STUDIO_DIR / "dxcloud"
 
 _procs = {}
 
@@ -306,7 +308,7 @@ def _do_module_restart(name, entry):
     if _is_port_open(port):
         _force_free_port(port)
 
-    server_id = name  # module keys are already server_ids like "dx_app"
+    server_id = name  # module keys are already server_ids like "dxapp"
 
     # Clean up stale display-name _procs entry before restart
     display_name = _CANONICAL_TO_DISPLAY_NAME.get(name)
@@ -656,15 +658,15 @@ def _build_health_status():
     return {
         "launcher_boot": _LAUNCHER_BOOT_ID,
         "studio_ready": _STUDIO_READY,
-        "app":       st("dx_app"),
-        "stream":    st("dx_stream"),
-        "zoo":       st("dx_modelzoo"),
-        "compiler":  st("dx_compiler"),
-        "planner":   st("dx_planner"),
-        "benchmark": st("dx_benchmark"),
-        "monitor":   st("dx_monitor"),
-        "agent":     st("dx_agent_dev"),
-        "edge":      st("dx_edge"),
+        "app":       st("dxapp"),
+        "stream":    st("dxstream"),
+        "zoo":       st("dxmodelzoo"),
+        "compiler":  st("dxcompiler"),
+        "planner":   st("dxedgeguide"),
+        "benchmark": st("dxbenchmark"),
+        "monitor":   st("dxmonitor"),
+        "agent":     st("dxagent"),
+        "edge":      st("dxcloud"),
     }
 
 
@@ -755,14 +757,14 @@ def start_sub_server(name, directory, port=0, server_id=None):
     if server_id:
         env["DX_SERVER_ID"] = server_id
     # modelzoo's inference proxy reads DX_APP_PORT at import — feed it the already-discovered
-    # dx_app port (dx_app is started before modelzoo in main()).
-    if _LAUNCHER_PROXY_PORTS.get("dx_app") is not None:
-        env["DX_APP_PORT"] = str(_LAUNCHER_PROXY_PORTS["dx_app"])
-    # dx_app gets a new port when it restarts — pass the file holding it so the Zoo reads it per request
-    env["DX_APP_PORT_FILE"] = str(PORTS_DIR / "dx_app.port")
-    # DX Monitor runs the suite's one NPU telemetry worker; DX App reads it from here per request
+    # dxapp port (dxapp is started before modelzoo in main()).
+    if _LAUNCHER_PROXY_PORTS.get("dxapp") is not None:
+        env["DX_APP_PORT"] = str(_LAUNCHER_PROXY_PORTS["dxapp"])
+    # dxapp gets a new port when it restarts — pass the file holding it so the Zoo reads it per request
+    env["DX_APP_PORT_FILE"] = str(PORTS_DIR / "dxapp.port")
+    # dxmonitor runs the suite's one NPU telemetry worker; dxapp reads it from here per request
     # (shared/telemetry_client.py) instead of polling the device with a second worker.
-    env["DX_MONITOR_PORT_FILE"] = str(PORTS_DIR / "dx_monitor.port")
+    env["DX_MONITOR_PORT_FILE"] = str(PORTS_DIR / "dxmonitor.port")
 
     # stdout is dropped: some modules print a line per request. stderr (tracebacks, warnings, faulthandler dumps
     # of native crashes) goes to a size-capped log per module, so a module that dies leaves a reason behind.
@@ -904,7 +906,7 @@ def _should_inject_widget(inject_widget: bool, is_html: bool,
     """Decide whether the NPU-monitor float may be injected into a proxied response.
 
     Inject ONLY into a module's top-level shell page. Suppress for:
-      * non-HTML or non-widget targets (dx_monitor),
+      * non-HTML or non-widget targets (dxmonitor),
       * fetch/XHR fragments (Sec-Fetch-Dest empty/cors) spliced in via innerHTML,
       * responses the module explicitly stamps X-DX-No-Widget (nested sub-iframes such
         as the compiler's sandboxed quant-diagnosis report).
@@ -1360,22 +1362,31 @@ class LauncherHandler(DXBaseHandler):
     # (prefix, server_id, inject_widget) — port is resolved at request time from the live
     # _LAUNCHER_PROXY_PORTS map (ephemeral ports discovered via the handshake), not a constant.
     _SUBAPP_REFERER_TARGETS = (
-        ("/zoo", "dx_modelzoo", True),
-        ("/stream", "dx_stream", True),
-        ("/compiler", "dx_compiler", True),
-        ("/planner", "dx_planner", True),
-        ("/benchmark", "dx_benchmark", True),
-        ("/dx_monitor", "dx_monitor", False),
-        ("/agent", "dx_agent_dev", False),
-        ("/cloud", "dx_edge", False),
-        ("/app", "dx_app", True),
+        ("/dxmodelzoo", "dxmodelzoo", True),
+        ("/dxstream", "dxstream", True),
+        ("/dxcompiler", "dxcompiler", True),
+        ("/dxedgeguide", "dxedgeguide", True),
+        ("/dxbenchmark", "dxbenchmark", True),
+        ("/dxmonitor", "dxmonitor", False),
+        ("/dxagent", "dxagent", False),
+        ("/dxcloud", "dxcloud", False),
+        ("/dxapp", "dxapp", True),
+        ("/zoo", "dxmodelzoo", True),
+        ("/stream", "dxstream", True),
+        ("/compiler", "dxcompiler", True),
+        ("/planner", "dxedgeguide", True),
+        ("/benchmark", "dxbenchmark", True),
+        ("/dx_monitor", "dxmonitor", False),
+        ("/agent", "dxagent", False),
+        ("/cloud", "dxcloud", False),
+        ("/app", "dxapp", True),
     )
 
     _LAUNCHER_OWNED_STATIC_PREFIXES = (
         "/static/shared/",
         "/static/sdk-library-data",
         "/static/about-data",
-        # launcher/static/img's own entries only: a module keeps its /static/img/... (DX App's graph thumbnails)
+        # launcher/static/img's own entries only: a module keeps its /static/img/... (dxapp's graph thumbnails)
         "/static/img/about/",
         "/static/img/intro/",
         "/static/img/deepx-logo.svg",
@@ -1716,9 +1727,9 @@ class LauncherHandler(DXBaseHandler):
             if port is not None:
                 if parsed.query:
                     sub_path += "?" + parsed.query
-                # Inject the NPU Monitor float into every proxied module EXCEPT dx_monitor
+                # Inject the NPU Monitor float into every proxied module EXCEPT dxmonitor
                 # itself (it already shows full hardware telemetry).
-                _proxy(self, port, sub_path, inject_widget=(target_id != "dx_monitor"))
+                _proxy(self, port, sub_path, inject_widget=(target_id != "dxmonitor"))
                 return
 
         if self._has_subapp_referer():
@@ -1860,7 +1871,7 @@ class LauncherHandler(DXBaseHandler):
             if self._proxy_by_referer(path, parsed):
                 return
 
-            # No useful Referer — fall back to DX App API patterns
+            # No useful Referer — fall back to dxapp API patterns
             # (EventSource / fetch may not send Referer in all browsers)
             full_path = path + ("?" + parsed.query if parsed.query else "")
             _DX_MONITOR_APIS = (
@@ -1873,9 +1884,9 @@ class LauncherHandler(DXBaseHandler):
                 "/api/images", "/api/videos",
             )
             if any(path.startswith(p) for p in _DX_MONITOR_APIS):
-                _proxy(self, _LAUNCHER_PROXY_PORTS.get("dx_monitor"), full_path, inject_widget=False)
+                _proxy(self, _LAUNCHER_PROXY_PORTS.get("dxmonitor"), full_path, inject_widget=False)
             elif any(path.startswith(p) for p in _DX_APP_APIS):
-                _proxy(self, _LAUNCHER_PROXY_PORTS.get("dx_app"), full_path)
+                _proxy(self, _LAUNCHER_PROXY_PORTS.get("dxapp"), full_path)
             else:
                 self.send_error(404)
 
@@ -1934,13 +1945,13 @@ def main():
     ).start()
 
     boot_modules = {
-        "DX App": APP_PORT, "DX Stream": STREAM_PORT,
-        "DX Model Zoo": ZOO_PORT,
-        "DX Compiler": COMPILER_PORT, "DX EdgeGuide": PLANNER_PORT,
-        "DX Benchmark": BENCHMARK_PORT,
-        "DX Monitor": MONITOR_PORT,
-        "DX Agent Dev": AGENT_PORT,
-        "DX Cloud": EDGE_PORT,
+        "dxapp": APP_PORT, "dxstream": STREAM_PORT,
+        "dxmodelzoo": ZOO_PORT,
+        "dxcompiler": COMPILER_PORT, "dxedgeguide": PLANNER_PORT,
+        "dxbenchmark": BENCHMARK_PORT,
+        "dxmonitor": MONITOR_PORT,
+        "dxagent": AGENT_PORT,
+        "dxcloud": EDGE_PORT,
     }
 
     from .boot_animation import show_logo, show_boot_progress, show_system_check, show_completion_banner
@@ -2023,18 +2034,18 @@ def main():
 
     # Sub-servers bind OS-assigned ephemeral ports (--port 0) — zero collision with foreign
     # services, no port juggling. start_sub_server discovers each port via the port-file
-    # handshake and fills _LAUNCHER_PROXY_PORTS[server_id]. (Started in order so dx_app's port
+    # handshake and fills _LAUNCHER_PROXY_PORTS[server_id]. (Started in order so dxapp's port
     # is known before modelzoo, whose inference proxy needs DX_APP_PORT.)
     _SUBS = [
-        ("DX App",       APP_DIR,       "dx_app"),
-        ("DX Stream",    STREAM_DIR,    "dx_stream"),
-        ("DX Model Zoo", ZOO_DIR,       "dx_modelzoo"),
-        ("DX Compiler",  COMPILER_DIR,  "dx_compiler"),
-        ("DX EdgeGuide", PLANNER_DIR,   "dx_planner"),
-        ("DX Benchmark", BENCHMARK_DIR, "dx_benchmark"),
-        ("DX Monitor",   MONITOR_DIR,   "dx_monitor"),
-        ("DX Agent Dev", AGENT_DIR,     "dx_agent_dev"),
-        ("DX Cloud",      EDGE_DIR,      "dx_edge"),
+        ("dxapp",       APP_DIR,       "dxapp"),
+        ("dxstream",    STREAM_DIR,    "dxstream"),
+        ("dxmodelzoo", ZOO_DIR,       "dxmodelzoo"),
+        ("dxcompiler",  COMPILER_DIR,  "dxcompiler"),
+        ("dxedgeguide", PLANNER_DIR,   "dxedgeguide"),
+        ("dxbenchmark", BENCHMARK_DIR, "dxbenchmark"),
+        ("dxmonitor",   MONITOR_DIR,   "dxmonitor"),
+        ("dxagent", AGENT_DIR,     "dxagent"),
+        ("dxcloud",      EDGE_DIR,      "dxcloud"),
     ]
     for _name, _dir, _sid in _SUBS:
         start_sub_server(_name, _dir, server_id=_sid)

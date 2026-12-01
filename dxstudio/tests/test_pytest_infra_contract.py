@@ -72,7 +72,7 @@ class TestPytestIniContract:
                 "tests/",
                 "--collect-only",
                 "-q",
-                "--ignore=tests/dx_stream/benchmark",
+                "--ignore=tests/dxstream/benchmark",
             ],
             cwd=str(REPO_ROOT),
             capture_output=True,
@@ -101,7 +101,7 @@ class TestRootConftestContract:
     def test_does_not_contain_module_specific_paths(self):
         """The root conftest.py holds no module-specific paths (module conftests own those)."""
         source = ROOT_CONFTEST.read_text()
-        forbidden = ["dx_stream", "dx_modelzoo", "dx_monitor", "dx_sandbox", "dx_compiler"]
+        forbidden = ["dxstream", "dxmodelzoo", "dxmonitor", "dx_sandbox", "dxcompiler"]
         for mod in forbidden:
             assert mod not in source, (
                 f"root conftest.py must not mention '{mod}' — that belongs to Task 7.2"
@@ -124,7 +124,7 @@ from pathlib import Path
 repo = Path({str(REPO_ROOT)!r})
 sys.modules.pop("tools", None)
 runpy.run_path(str(repo / "tests" / "conftest.py"))
-sys.path.insert(0, str(repo / "dx_modelzoo"))
+sys.path.insert(0, str(repo / "dxmodelzoo"))
 
 import tools.i18n_audit
 
@@ -143,10 +143,10 @@ sys.stdout.write(str(Path(tools.i18n_audit.__file__).resolve()))
 
 TARGET_MODULE_CONFTESTS = [
     "tests/shared/conftest.py",
-    "tests/dx_app/conftest.py",
-    "tests/dx_benchmark/conftest.py",
-    "tests/dx_compiler/conftest.py",
-    "tests/dx_planner/conftest.py",
+    "tests/dxapp/conftest.py",
+    "tests/dxbenchmark/conftest.py",
+    "tests/dxcompiler/conftest.py",
+    "tests/dxedgeguide/conftest.py",
     "tests/launcher/conftest.py",
 ]
 
@@ -188,12 +188,12 @@ class TestModuleConftestsExist:
 # Target module test files must have no redundant top-level sys.path hacks.
 # sys.path changes inside dynamic isolation functions are allowed.
 _FILES_MUST_NOT_HAVE_TOPLEVEL_SYSPATH = [
-    "tests/dx_app/test_modelzoo_gateway.py",
-    "tests/dx_app/test_server.py",
-    "tests/dx_benchmark/test_server.py",
-    "tests/dx_compiler/test_log_capture.py",
-    "tests/dx_planner/test_aggregator.py",
-    "tests/dx_planner/test_server.py",
+    "tests/dxapp/test_modelzoo_gateway.py",
+    "tests/dxapp/test_server.py",
+    "tests/dxbenchmark/test_server.py",
+    "tests/dxcompiler/test_log_capture.py",
+    "tests/dxedgeguide/test_aggregator.py",
+    "tests/dxedgeguide/test_server.py",
     "tests/shared/test_dx_server_base.py",
 ]
 

@@ -1,6 +1,6 @@
 """Sample-asset readiness matches what each step promises (S4 review of SR-848 follow-up).
 
-* Quick Start promises the demo set — the models dx_app's run_demo.sh launches plus the videos —
+* Quick Start promises the demo set — the models dxapp's run_demo.sh launches plus the videos —
   and only that set is downloaded and required.
 * The full Sample Assets step promises the whole manifest.
 * A file that is present but has no Studio verification record is *unverified*, not *missing*:

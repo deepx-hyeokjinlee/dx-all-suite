@@ -63,7 +63,7 @@
   color: var(--text-secondary);
 }
 .dds-task .dds-ico { width: 16px; height: 16px; color: var(--accent); }
-.dds-title {             /* beats the module's h2 rule (dx_app: uppercase, dim) */
+.dds-title {             /* beats the module's h2 rule (dxapp: uppercase, dim) */
   margin: 0;
   font-family: var(--font);
   font-weight: 650;

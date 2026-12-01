@@ -29,13 +29,13 @@ SCHEMA_VERSION = "1.0.0"
 
 APP_DIRS = {
     "launcher": "launcher",
-    "dx_app": "dx_app",
-    "dx_stream": "dx_stream",
-    "dx_modelzoo": "dx_modelzoo",
-    "dx_compiler": "dx_compiler",
-    "dx_planner": "dx_planner",
-    "dx_benchmark": "dx_benchmark",
-    "dx_monitor": "dx_monitor",
+    "dxapp": "dxapp",
+    "dxstream": "dxstream",
+    "dxmodelzoo": "dxmodelzoo",
+    "dxcompiler": "dxcompiler",
+    "dxedgeguide": "dxedgeguide",
+    "dxbenchmark": "dxbenchmark",
+    "dxmonitor": "dxmonitor",
 }
 
 PORT_VAR_TO_APP = {
@@ -335,7 +335,7 @@ class StaticAnalyser:
 
     def analyse_modelzoo_optimized_images(self, root: Path) -> dict:
         """Measure how many ModelZoo original images have optimized copies."""
-        data = root / "dx_modelzoo" / "data"
+        data = root / "dxmodelzoo" / "data"
         image_exts = {".jpg", ".jpeg", ".png", ".webp"}
 
         def _count_images(*dirs: Path) -> int:
@@ -444,7 +444,7 @@ class RulesEngine:
             findings.append({
                 "severity": "warning",
                 "category": "modelzoo_optimized_images",
-                "path": "dx_modelzoo/data/optimized",
+                "path": "dxmodelzoo/data/optimized",
                 "message": f"{zoo_cov['original_images']} original images but no optimized versions found",
                 "collision_risk": "low",
             })

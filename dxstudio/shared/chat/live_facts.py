@@ -1,6 +1,6 @@
 """Facts about this PC's installation for the chat system prompt.
 
-The knowledge pages describe both dx_app example layouts (legacy and per-model). Answering from them, a model gave
+The knowledge pages describe both dxapp example layouts (legacy and per-model). Answering from them, a model gave
 the legacy path and an invented `--input` flag on a box with the per-model layout, so the prompt carries the layout
 Studio detected and a command that runs here.
 """
@@ -51,19 +51,19 @@ def _facts(root: str) -> str:
     script = (ex.py_dir / f"{ex.name}_sync.py").relative_to(base).as_posix()
     model = f"assets/models/{ex.name}.dxnn"
     lines = [
-        f"- dx_app: {base}",
+        f"- dxapp: {base}",
         ("- 예제 폴더 모양: per-model — model 마다 한 폴더, 폴더 · 파일 · binary 이름이 .dxnn 이름 (stem) 과 같다. "
          "knowledge 의 다른 모양 (legacy) 경로는 이 PC 에 없다.") if per_model else
         ("- 예제 폴더 모양: legacy — model 이름 폴더 (예: object_detection/yolo26n/). "
          "knowledge 의 per-model 경로는 이 PC 에 없다."),
-        f"- Python 예제 실행 (dx_app 폴더에서): python {script} -m {model} -i {_SAMPLE}",
+        f"- Python 예제 실행 (dxapp 폴더에서): python {script} -m {model} -i {_SAMPLE}",
         "- Python 입력 옵션: --image/-i (이미지), --video/-v, --camera/-c, --rtsp/-r. 화면 없이: --no-display. "
         "-m 을 빼면 예제의 기본 model 을 받는다.",
     ]
     venv = _runtime_venv()
     if venv:
         lines.append(f"- dx_engine 이 든 venv: {venv} (먼저 source {venv}/bin/activate)")
-    # Same search order dx_app uses for C++ binaries (dx_app/core/config.py _BUILD_DIR_CANDIDATES)
+    # Same search order dxapp uses for C++ binaries (dxapp/core/config.py _BUILD_DIR_CANDIDATES)
     dirs = [d for d in (base / "build_x86_64" / "src" / "cpp_example", base / "build_aarch64" / "src" / "cpp_example",
                         base / "bin") if d.is_dir()]
     exe = next((d / f"{ex.name}_sync" for d in dirs if os.access(d / f"{ex.name}_sync", os.X_OK)), None)
@@ -71,11 +71,11 @@ def _facts(root: str) -> str:
         lines.append(f"- C++ 예제 실행: ./{exe.relative_to(base).as_posix()} -m {model} -i {_SAMPLE}")
     elif dirs and any(os.access(f, os.X_OK) and f.is_file() for f in dirs[0].iterdir()):
         lines.append(f"- C++ binary 는 {dirs[0].relative_to(base).as_posix()}/<model>_sync 에 있다 — {ex.name} 은 아직 "
-                     "build 되지 않았다 (dx_app 폴더에서 ./build.sh).")
+                     "build 되지 않았다 (dxapp 폴더에서 ./build.sh).")
     else:
-        lines.append("- C++ 예제는 이 PC 에서 아직 build 되지 않았다 (dx_app 폴더에서 ./build.sh).")
+        lines.append("- C++ 예제는 이 PC 에서 아직 build 되지 않았다 (dxapp 폴더에서 ./build.sh).")
     lines.append("- RTSP · udp 입력은 -r <URL> (-v 는 디스크의 파일만 받는다).")
-    return "## 이 PC 의 dx_app (Studio 가 확인한 사실 — knowledge 와 다르면 이것을 따른다)\n" + "\n".join(lines)
+    return "## 이 PC 의 dxapp (Studio 가 확인한 사실 — knowledge 와 다르면 이것을 따른다)\n" + "\n".join(lines)
 
 
 def dx_app_facts(root=DX_APP_ROOT) -> str:
