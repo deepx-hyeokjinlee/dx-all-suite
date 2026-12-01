@@ -1,0 +1,2821 @@
+/* ─── DeepX Launcher — Unified Design System v2 ───────── */
+
+:root {
+  --launcher-topbar-h: var(--dx-module-header-h);
+  --border-glow: var(--accent);
+  --sandbox-color: var(--status-info);
+  --zoo-color: var(--npu);
+  --app-color: var(--app-accent);
+  --text: var(--text-primary);
+  --text-muted: var(--text-muted);
+  --text-dim: var(--text-faint);
+}
+
+/* ─── DEEPX brand palette — intro only ────────────────
+   The intro (splash · logo decode · orbital) is a deliberately dark brand
+   screen. Ignoring the theme there is a decision, not a bug, so the values
+   get names — nothing outside the intro uses them.
+
+   There are no per-module identity colours: the home uses the shared accent
+   alone, and colour is kept for state (status-*). */
+:root {
+  --logo-filter:      none;    /* inverted only in the light theme — see the two blocks below */
+  --brand-ink:        #0A1628;  /* splash background */
+  --brand-cyan:       #00D4FF;  /* scanlines · beams · gauges */
+  --brand-glow-rgb:   99,140,255; /* intro glow. The intro is fixed on black,
+                        so the theme-following --accent would be wrong in
+                        light mode — the intro owns this value. */
+  --brand-lime:       #00FF88;  /* module status lights */
+  --brand-gold:       #FFD000;  /* core text · core laser */
+  --brand-amber:      #FFD700;  /* charging dots */
+  --brand-alarm:      #ff0040;  /* logo decode glitch */
+  --brand-subtle:     #B0BDD0;  /* splash subtitle */
+  --brand-shade:      #000;     /* hero splash background */
+  --brand-on-shade:   #fff;     /* text on top of it */
+}
+
+/* The wordmark SVG is white. Dark is the default, so bare :root leaves it alone
+   and only the two light states invert it — the media query for the un-stamped
+   "system" state, the attribute for an explicit choice. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --logo-filter: invert(1); }
+}
+:root[data-theme="light"] { --logo-filter: invert(1); }
+
+/* Diagrams that ship a black-text and a white-text variant: tag them .theme-img-light /
+   .theme-img-dark and only the one matching the active theme is shown. Same two states
+   as above — the media query when un-stamped, the attribute for an explicit choice. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-img-dark { display: none !important; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-img-light { display: none !important; }
+}
+:root[data-theme="light"] .theme-img-dark,
+:root[data-theme="dark"] .theme-img-light { display: none !important; }
+
+/* clip (not auto) so extreme browser zoom / narrow viewports never produce a horizontal
+   document scrollbar — the hub dashboard is designed to wrap, not scroll sideways.
+   Must sit on the root element: the document scrollbar is driven by <html>. */
+/* Author styles beat UA styles regardless of specificity, so a rule such as
+   `.setup-row { display: flex }` overrides the UA `[hidden]{display:none}`
+   and the element stays visible with hidden set. Restore it everywhere. */
+[hidden] { display: none !important; }
+
+html { overflow-x: clip; }
+body {
+  color: var(--text-secondary);
+  min-height: 100vh;
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+/* ─── Top Bar ─────────────────────────────────────────*/
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--launcher-topbar-h);
+  background: var(--dx-module-header-bg);
+  border-bottom: 1px solid var(--dx-module-header-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 9999;
+  overflow: visible;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--dx-module-header-elevation);
+}
+
+.top-bar-left { display: flex; align-items: center; gap: var(--sp-3); flex-shrink: 0; }
+.top-bar-center {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 0 4px;
+}
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  /* Keep a gap from the tab strip: without it the clipped last tab ends right
+     next to the Buy pill and reads as covered by the button, not scrollable. */
+  margin-left: var(--sp-4);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10001;
+  overflow: visible;
+}
+
+body.app-frame-visible #launcherToolbar {
+  display: none;
+}
+
+/* The shared NPU Monitor float is injected into the launcher shell (see launcher.py
+   _serve_index) but must appear only on the launcher-native views. It's hidden by default
+   and revealed when setVisibleView marks the body for About / SDK Library. Module iframes
+   render their own copy, so this never doubles up. */
+body:not(.hw-native-visible) #hw-float {
+  display: none !important;
+}
+
+/* On SDK/About the shared toolbar is relocated into the view's own header, leaving this slot
+   empty. An empty-but-present flex child still consumes a gap in .top-bar-right, nudging the Buy
+   button left and making the bar visibly reflow ("slide") on entry. Collapse it when empty. */
+#launcherToolbar:empty {
+  display: none;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  transition: opacity var(--ap-dur) var(--ap-ease);
+}
+.logo:hover { opacity: 0.8; }
+/* The wordmark ships white, which is invisible on the light theme's white bar.
+   Declared on bare :root first so the un-stamped "system" state resolves too. */
+.logo-icon {
+  height: 18px;
+  width: auto;
+  opacity: 0.9;
+  filter: var(--logo-filter);
+  transition: opacity var(--ap-dur) var(--ap-ease);
+}
+.logo-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.studio-beta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-left: 2px;
+  border-radius: var(--ap-r-pill);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--status-warn);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.hub-studio-version {
+  font-size: var(--fs-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--status-warn);
+  opacity: 0.85;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Nav tabs (shown when inside an app) */
+.nav-tab {
+  /* Eleven tabs must fit in 939px at 1440; 13px side padding fits and is
+     still generous for a 14px / 600 label. */
+  padding: 6px 13px;
+  border-radius: var(--radius);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.nav-tab:hover {
+  background: var(--control-bg);
+  color: var(--text);
+}
+/* Every active tab uses the same accent: eight module colours would be
+   background, not emphasis. active-stream/active-zoo stay because the router
+   refers to them by name. */
+.nav-tab.active,
+.nav-tab.active-stream,
+.nav-tab.active-zoo {
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+}
+.nav-tab.home-btn {
+  font-size: var(--fs-lg);
+  padding: 4px 10px;
+}
+
+/* ─── Studio boot gate (blocks early VS Code port-forward clicks) ─── */
+.studio-boot-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 20, 0.92);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+.studio-boot-gate.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+.studio-boot-gate-panel {
+  text-align: center;
+  padding: 28px 36px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 4px;
+  background: rgba(15, 20, 30, 0.95);
+  box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.12);
+  max-width: min(92vw, 420px);
+}
+.studio-boot-gate-spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 16px;
+  border: 3px solid rgba(var(--accent-rgb), 0.2);
+  border-top-color: var(--accent, var(--accent));
+  border-radius: 50%;
+  animation: studioBootSpin 0.9s linear infinite;
+}
+@keyframes studioBootSpin {
+  to { transform: rotate(360deg); }
+}
+.studio-boot-gate-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+.studio-boot-gate-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 0;
+}
+/* NOTE: the splash overlay must stay clickable even while the boot gate is up.
+   On a cold start the gate sits un-faded under the splash for the whole time the
+   8 module servers boot; making the splash pointer-events:none here meant an early
+   click fell through and never skipped the intro. skipSplash() already handles the
+   not-ready case (fades the splash, then re-shows the gate), so the splash keeps
+   pointer-events:auto and a click always skips. */
+
+/* ─── Landing Page ────────────────────────────────────*/
+.landing {
+  position: relative;
+  padding-top: var(--launcher-topbar-h);
+  padding-bottom: 72px;    /* clear the fixed DEEPX footer bar so lower cards aren't hidden */
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  /* Allow orbital hover detail panels to extend outside the orbit ring */
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-7);
+}
+
+.hero {
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.hero .accent {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  font-size: 17px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-6);
+  max-width: 760px;
+  animation: slideUp 0.6s ease-out;
+}
+
+@media (max-width: 768px) {
+  .card-grid { grid-template-columns: 1fr; padding: 0 20px; }
+  .hero h1 { font-size: 28px; }
+}
+
+/* Launch Cards */
+.launch-card {
+  position: relative;
+  background: linear-gradient(145deg, var(--surface-panel), var(--control-bg));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 32px 28px 24px;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+.launch-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--app-color), var(--sandbox-color));
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+#cardApp::before { background: var(--app-color); }
+#cardSandbox::before { background: var(--sandbox-color); }
+#cardZoo::before { background: var(--zoo-color); }
+
+.launch-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(var(--accent-rgb),0.08);
+  z-index: 10;
+}
+.launch-card:hover::before { opacity: 1; }
+
+.launch-card:active {
+  transform: translateY(-2px);
+  transition-duration: 0.1s;
+}
+
+.card-icon {
+  font-size: var(--fs-5xl);
+  margin-bottom: 16px;
+}
+
+.card-status {
+  position: absolute;
+  top: 20px; right: 20px;
+}
+.status-indicator {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: all 0.5s var(--ease);
+}
+.status-indicator.alive {
+  background: var(--status-ok);
+  box-shadow: 0 0 8px var(--status-ok);
+}
+.status-indicator.dead {
+  background: var(--status-error);
+}
+
+.launch-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.card-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: 24px;
+}
+.card-features li {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  padding: 6px 10px;
+  background: rgba(var(--accent-rgb),0.03);
+  border-radius: var(--radius);
+  border: 1px solid rgba(var(--accent-rgb),0.06);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.port-badge {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  background: rgba(var(--accent-rgb),0.06);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+.launch-btn {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--accent-light);
+  transition: color 0.2s var(--ease);
+}
+#cardSandbox .launch-btn { color: var(--sandbox-color); }
+#cardZoo .launch-btn { color: var(--zoo-color); }
+.launch-card:hover .launch-btn { color: var(--text-primary); }
+
+/* ── Company Info Section ── */
+.company-info {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out;
+}
+.about-book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-4);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ap-dur) var(--ap-ease),
+              background var(--ap-dur) var(--ap-ease);
+}
+.about-book-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.about-book-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.about-book-card .orbital-port { font-size: var(--fs-xs); margin-top: 4px; }
+.landing-footer-version {
+  margin-top: 6px;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  opacity: 0.85;
+}
+
+/* ── Replay Button ── */
+.replay-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ap-blue);
+  font-family: var(--font);
+  font-size: var(--ap-t-body);
+  cursor: pointer;
+}
+.replay-btn:hover { text-decoration: underline; }
+.replay-btn-icon { font-size: 9px; }
+.replay-btn::before,
+.replay-btn::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: rgba(120,158,255,0.6);
+  border-style: solid;
+  transition: border-color 0.2s ease;
+}
+.replay-btn::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+.replay-btn::after  { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+.replay-btn:hover {
+  border-color: rgba(var(--accent-rgb),0.7);
+  color: var(--accent);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb),0.2);
+  opacity: 1;
+}
+.replay-btn:hover::before,
+.replay-btn:hover::after { border-color: var(--accent); }
+.replay-btn:active { transform: scale(0.96); }
+.replay-btn-icon {
+  font-size: var(--fs-2xs);
+  opacity: 0.8;
+}
+
+/* ─── DEEPX resource footer bar ───────────────────────
+   Centered floating bar of resource link chips, lifted off the bottom edge.
+   Centering (translateX) keeps it clear of the bottom-right chat FAB and away
+   from the bottom-left replay button; max-width caps it so it never reaches
+   either. The chip row scrolls internally, so it adds no page horizontal
+   overflow under body-zoom or Ctrl+scroll. */
+/* Resources — the eight DEEPX destinations, laid out in flow so they never
+   cover page content (on the portal home, the module grid). */
+.deepx-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.deepx-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 11px 14px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--ap-r-sm);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--ap-dur) var(--ap-ease),
+              background var(--ap-dur) var(--ap-ease),
+              color var(--ap-dur) var(--ap-ease);
+}
+.deepx-link:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.deepx-link::after {
+  content: '\2197';
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+/* ─── App Frame (iframe) ──────────────────────────────*/
+.app-frame {
+  position: fixed;
+  top: var(--launcher-topbar-h); left: 0; right: 0; bottom: 0;
+}
+/* Blank panel that grows out of a module icon on open and shrinks back into it on close.
+   Same place and size as the frame, in the module colour; launcher-app-frame.js animates only transform and opacity. */
+.open-veil {
+  position: fixed;
+  top: var(--launcher-topbar-h); left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  transform-origin: 0 0;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--veil-tint, var(--accent)) 26%, var(--surface-page));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.app-frame iframe,
+.app-iframe-pool iframe.module-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.app-iframe-pool {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.app-iframe-pool iframe.module-iframe {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+.app-iframe-pool iframe.module-iframe.active {
+  display: block;
+}
+
+/* ─── Animations ──────────────────────────────────────*/
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.view-slide-in {
+  animation: viewSlideIn 0.4s var(--ease) both;
+}
+@keyframes viewSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Language toggle (5-lang) ──────────────────────────────────*/
+body.lang-en .ko, body.lang-en .ja, body.lang-en .es, body.lang-en [class*="zh-"] { display: none !important; }
+body.lang-ko .en, body.lang-ko .ja, body.lang-ko .es, body.lang-ko [class*="zh-"] { display: none !important; }
+body.lang-ja .en, body.lang-ja .ko, body.lang-ja .es, body.lang-ja [class*="zh-"] { display: none !important; }
+body.lang-es .en, body.lang-es .ja, body.lang-es .ko, body.lang-es [class*="zh-"] { display: none !important; }
+body[class*="lang-zh"] .en, body[class*="lang-zh"] .ko, body[class*="lang-zh"] .ja, body[class*="lang-zh"] .es { display: none !important; }
+body.lang-zh-CN .zh-TW { display: none !important; }
+body.lang-zh-TW .zh-CN { display: none !important; }
+
+/* ─── Loading overlay ─────────────────────────────────*/
+.loading-overlay {
+  position: fixed;
+  top: var(--launcher-topbar-h); left: 0; right: 0; bottom: 0;
+  background: var(--surface-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  z-index: 9998;
+  animation: fadeIn 0.3s;
+}
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+}
+
+/* ── Module Entry States ─────────────────────────────── */
+.module-entry-state {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  z-index: 10;
+  background: var(--surface-page);
+  animation: fadeIn 0.3s;
+}
+.module-entry-loading .spinner {
+  width: 36px; height: 36px;
+}
+.module-entry-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.module-entry-message {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+}
+.module-entry-error .module-entry-title {
+  color: var(--danger, var(--status-error));
+}
+.module-retry-btn {
+  margin-top: 8px;
+  padding: 6px 18px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.module-retry-btn:hover {
+  background: var(--accent);
+  color: var(--surface-page);
+}
+.active-module-card {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb),0.4);
+  border-color: var(--accent) !important;
+}
+.route-recovery-notice {
+  padding: 8px 16px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--status-warn);
+  font-size: var(--fs-base);
+  margin-bottom: 12px;
+  animation: fadeIn 0.3s;
+}
+
+/* ============================================================
+   COMPONENT ENHANCEMENTS — Deep Blue polish
+   ============================================================ */
+
+/* Logo text gradient */
+.logo-text {
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Launch card enhanced hover */
+.launch-card {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,.03);
+}
+.launch-card:hover {
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(var(--accent-rgb),0.08), inset 0 1px 0 rgba(255,255,255,.03);
+}
+#cardApp:hover {
+  border-color: var(--app-color);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(124,92,252,0.12);
+}
+#cardSandbox:hover {
+  border-color: var(--sandbox-color);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(88,166,255,0.12);
+}
+#cardZoo:hover {
+  border-color: var(--zoo-color);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(139,92,246,0.12);
+}
+
+/* Card features hover */
+.card-features li {
+  transition: var(--transition);
+  background: rgba(var(--accent-rgb),0.03);
+  border: 1px solid rgba(var(--accent-rgb),0.06);
+}
+.card-features li:hover {
+  background: rgba(var(--accent-rgb),0.06);
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+}
+
+/* Launch button enhanced */
+.launch-btn {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: var(--transition);
+}
+.launch-card:hover .launch-btn {
+  -webkit-text-fill-color: var(--text-primary);
+  background: none;
+}
+
+/* Status indicator alive pulse */
+.status-indicator.alive {
+  animation: livePulse 2s ease-in-out infinite;
+}
+.dot.alive {
+  animation: livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%,100% { box-shadow: 0 0 4px var(--status-ok); }
+  50% { box-shadow: 0 0 12px var(--status-ok); }
+}
+
+/* The .top-bar rule above is the only place that sets the bar background; a
+   hard-coded one here would override the theme (dark text on a dark bar in light mode). */
+
+/* Port badge hover */
+.port-badge {
+  transition: var(--transition);
+}
+.port-badge:hover {
+  background: rgba(var(--accent-rgb),0.1);
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════
+   SPLASH INTRO v2: Neural Circuit Awakening
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Overlay ── */
+.splash-overlay {
+  /* The intro. Its grammar is described in launcher-splash.js — in short:
+     one subject, black space, one camera move, type last, and only transform
+     and opacity animate.
+
+     This screen alone ignores the theme: it is a fixed brand moment on black. */
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-shade);
+  cursor: pointer;
+  perspective: 1400px;
+  transition: opacity .3s var(--ap-ease);
+}
+.splash-overlay.fade-out { opacity: 0; pointer-events: none; }
+
+/* ── Subject ───────────────────────────────────────────
+   The wordmark is treated as a machined object, not as text. The one camera
+   move is a very shallow rotateY, and the specular is the reflection that
+   rotation makes. Critically damped (damping 1.0 / response ~0.4s), no bounce.
+
+   Flat white text shows no trace of light passing over it, so the real
+   logotype SVG is used as a mask and given a material (vertical ramp) and a
+   floor (reflection). Three elements, the empty space unchanged. */
+.mark {
+  position: relative;
+  /* The box includes the reflection. An absolutely positioned reflection leaves
+     the flow and the subtitle sits on top of it. --face is the height the object
+     takes inside the box; the rest is the floor. */
+  --face: 68.3%;
+  width: clamp(270px, 38vw, 560px);
+  aspect-ratio: 110 / 41;
+  transform-style: preserve-3d;
+  transform: rotateY(-13deg) scale(.955);
+  opacity: 0;
+  transition: transform 1.5s cubic-bezier(.16, .84, .24, 1),
+              opacity .6s var(--ap-ease);
+}
+.splash-overlay.is-running .mark { transform: rotateY(0deg) scale(1); opacity: 1; }
+.splash-overlay.is-still .mark { transform: none; opacity: 1; transition: none; }
+
+/* The object's face. The mask is the real logotype, filled with a vertical ramp
+   that bends once — anodised rather than chrome, a single horizon. */
+.mark-face {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--face);
+  -webkit-mask: url(/static/img/deepx-logo.svg) center / contain no-repeat;
+  mask: url(/static/img/deepx-logo.svg) center / contain no-repeat;
+  background: linear-gradient(180deg,
+    rgb(198, 198, 198) 0%,
+    rgb(224, 224, 224) 30%,
+    rgb(150, 150, 150) 60%,
+    rgb(104, 104, 104) 100%);
+  /* Dark until the light arrives: on a face that is already white, a white band
+     leaves no visible trace (239 vs 255). Brightness settles in after the light
+     has passed, and only opacity animates. */
+  opacity: .42;
+  transition: opacity 1.1s var(--ap-ease) 1.55s;
+}
+
+/* The floor the object rests on. A flipped copy fading downward gives the stage
+   depth and turns floating letters into a placed object. Instead of compositing
+   two masks, the outer element handles the fade and the inner one the logo. */
+.mark-floor {
+  position: absolute;
+  left: 0; right: 0;
+  top: var(--face);
+  height: var(--face);
+  transform: scaleY(-1) translateY(3%);
+  /* scaleY(-1) flips the mask too — masks apply before the transform, so local
+     top becomes screen bottom. The dark end must be at local bottom so the side
+     touching the logo is darkest; the other way round it reads as a second
+     wordmark lying below, not a reflection. */
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 1));
+  mask-image: linear-gradient(rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 1));
+  opacity: 0;
+  transition: opacity 1s var(--ap-ease) .9s;
+}
+.splash-overlay.is-running .mark-face,
+.splash-overlay.is-running .mark-floor .mark-face { opacity: 1; }
+.splash-overlay.is-still .mark-face { opacity: 1; transition: none; }
+.splash-overlay.is-running .mark-floor { opacity: .26; }
+.splash-overlay.is-still .mark-floor { opacity: .26; transition: none; }
+
+.mark-a11y {
+  position: absolute; inset: 0;
+  color: transparent;
+  font-size: 1px;
+}
+
+/* ── Specular ──────────────────────────────────────────
+   A hard band sweeping across the surface.
+
+   Fixed and moving parts must not be swapped. With the logo mask on the moving
+   layer, the logo moves instead of the light (two X's show at the end).
+
+   So the fixed layer clips to the logo (.mark-sweep) and the moving layer is a
+   single white band (.mark-shine). The parent clips to the logo shape, so the
+   band shows only over the glyphs and the glyphs stay put. Only transform
+   animates.
+
+   The band is wider than the mark (200%) so it fully exits at both ends; any
+   narrower and a sliver of light is left on the X. */
+.mark-sweep {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--face);
+  -webkit-mask: url(/static/img/deepx-logo.svg) center / contain no-repeat;
+  mask: url(/static/img/deepx-logo.svg) center / contain no-repeat;
+}
+.mark-shine {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(100deg,
+    rgba(255, 255, 255, 0) 45.5%, rgba(255, 255, 255, 1) 49%,
+    rgba(255, 255, 255, 1) 51%, rgba(255, 255, 255, 0) 54.5%);
+  transform: translateX(-30%);
+  transition: transform 1.5s cubic-bezier(.45, .05, .55, .95) .25s;
+}
+.splash-overlay.is-running .mark-shine { transform: translateX(30%); }
+.splash-overlay.is-still .mark-shine { transform: none; transition: none; opacity: 0; }
+
+/* Slot that makes the name and the console share one place. Side by side in the
+   flow they sit at different heights, show at the same time, and the layout
+   jumps on every beat. */
+.mark-slot {
+  position: relative;
+  margin-top: var(--sp-7);
+  width: 100%;
+  min-height: 3.4rem;
+}
+.mark-sub {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: var(--ap-t-lead);
+  font-weight: 400;
+  letter-spacing: -.022em;
+  color: var(--brand-subtle);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .6s var(--ap-ease) 2.15s,
+              transform .6s cubic-bezier(.16, .84, .24, 1) 2.15s;
+}
+.splash-overlay.is-running .mark-sub { opacity: .78; transform: none; }
+.splash-overlay.is-still .mark-sub { opacity: .78; transform: none; transition: none; }
+
+/* ── 2. work ────────────────────────────────────────────
+   The product at work. Instead of claiming that it builds what you ask for,
+   it shows it.
+
+   Subtitle and console share one slot. Separate slots make the layout jump on
+   every beat, which reads as more than one camera move. */
+.mark-cue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s var(--ap-ease), transform .45s var(--ap-ease);
+  pointer-events: none;
+}
+.splash-overlay.is-working .mark-cue { opacity: 1; transform: none; }
+/* The entry delay (1.85s) is meant for appearing, but a transition applies in
+   both directions and would also hold the subtitle for 2s+ after the prompt.
+   Each state change gets its own transition without the delay. */
+.splash-overlay.is-working .mark-sub {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s var(--ap-ease), transform .3s var(--ap-ease);
+}
+/* Work-beat scenes use the full screen (intro-stream · intro-app · intro-compile, 2a–2c below). A beat
+   whose scene is not ready (slow tunnel · no image) shows only the logo and the prompt. */
+.splash-overlay.is-working .mark-floor { opacity: 0; }
+/* The logo is fully gone before the first scene (is-working arrives 0.4s before the beat); otherwise a
+   half-transparent logo overlaps the scene while it fades in. Opacity only, in place; it returns at close. */
+.splash-overlay.is-working .mark {
+  opacity: 0;
+  transition: opacity .32s var(--ap-ease);
+}
+
+/* The request. A sentence a person types: one left-aligned line, and the caret says so. */
+.cue-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .34em;
+  /* One line (wrapping would change the slot height on every beat), shrinking on
+     narrow screens. The longest phrase takes 314px at 390px, so there is little room. */
+  max-width: 92vw;
+  font-size: clamp(13px, 3.6vw, var(--ap-t-lead));
+  font-weight: 400;
+  letter-spacing: -.022em;
+  color: var(--brand-on-shade);
+  white-space: nowrap;
+}
+.cue-caret {
+  width: 1.5px;
+  height: 1.05em;
+  background: var(--brand-on-shade);
+  animation: cueBlink 1.06s steps(1, end) infinite;
+}
+@keyframes cueBlink { 0%, 55% { opacity: .9; } 56%, 100% { opacity: 0; } }
+
+/* The studio's answer: the module that actually takes the request. Smaller and
+   quieter than the request, and after it — type comes last. */
+.cue-answer {
+  font-size: var(--ap-t-body);
+  font-weight: 500;
+  letter-spacing: -.005em;
+  color: var(--brand-subtle);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .34s var(--ap-ease), transform .34s var(--ap-ease);
+}
+.splash-overlay.is-working .mark-cue.is-answered .cue-answer {
+  opacity: .82;
+  transform: none;
+}
+.splash-overlay.is-working .mark-cue.is-out {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity .24s var(--ap-ease), transform .24s var(--ap-ease);
+}
+/* With reduced motion: no work scenes and no caret. */
+.splash-overlay.is-still .mark-cue { display: none; }
+@media (prefers-reduced-motion: reduce) { .cue-caret { animation: none; } }
+
+/* ── 2a. Stream scene — 16-channel pull-back ──────────────────
+   The grammar is described in intro-stream.js. In short: one 16:10 stage covers the screen, and the
+   wall, boxes and start frame share its coordinates. The start frame settles into its cell with one
+   transform; as the raw photo clears, the graded cell underneath shows. Only transform and opacity animate.
+
+   No cards, channel numbers or scores — they make the scene look like a debug view. */
+.intro-stream {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s var(--ap-ease);
+}
+.intro-stream.is-on { opacity: 1; }
+.intro-stream.is-out { opacity: 0; transition: opacity .3s var(--ap-ease); }
+.ist-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 160vh);
+  height: max(62.5vw, 100vh);
+  transform: translate(-50%, -50%);
+}
+/* After the pull-back the camera keeps drifting back slightly so the still frame stays alive */
+.ist-drift {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.035);
+  transition: transform 4.2s linear;
+}
+.intro-stream.is-on .ist-drift { transform: none; }
+.ist-wall,
+.ist-hero-photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.ist-slot {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  width: calc(var(--hsx) * 100%);
+  height: calc(var(--hsy) * 100%);
+}
+.ist-hero {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform .9s cubic-bezier(.65, 0, .25, 1);
+}
+.intro-stream.is-pulled .ist-hero {
+  transform: translate(var(--hx), var(--hy)) scale(var(--hsx), var(--hsy));
+}
+/* The start frame is near-raw (slightly darkened) and clears mid-pull-back to reveal the graded cell */
+.ist-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .2);
+}
+.intro-stream.is-pulled .ist-hero-photo {
+  opacity: 0;
+  transition: opacity .5s var(--ap-ease) .42s;
+}
+.ist-boxes,
+.ist-hero-boxes {
+  position: absolute;
+  inset: 0;
+}
+/* corner brackets — four corners drawn with eight gradients. On lock they tighten from 110% to size
+   (no bounce). Each element is its own layer so the ripple does not repaint the stage (intro-stream.js _box). */
+.ist-b {
+  --t: 1.25px;
+  --c: linear-gradient(var(--accent), var(--accent));
+  position: absolute;
+  background:
+    var(--c) left top / var(--lx) var(--t), var(--c) left top / var(--t) var(--ly),
+    var(--c) right top / var(--lx) var(--t), var(--c) right top / var(--t) var(--ly),
+    var(--c) left bottom / var(--lx) var(--t), var(--c) left bottom / var(--t) var(--ly),
+    var(--c) right bottom / var(--lx) var(--t), var(--c) right bottom / var(--t) var(--ly);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.1);
+  will-change: transform, opacity;
+  transition: opacity .3s var(--ap-ease) var(--d),
+              transform .45s cubic-bezier(.2, .9, .25, 1) var(--d);
+}
+.ist-hero-boxes .ist-b { --t: 2px; }
+.intro-stream.is-on .ist-hero-boxes .ist-b,
+.intro-stream.is-rippled .ist-boxes .ist-b { opacity: .95; transform: none; }
+/* The start frame's large box clears during the pull-back and the cell's own box takes its place */
+.intro-stream.is-pulled .ist-hero-boxes .ist-b { opacity: 0; transition: opacity .3s var(--ap-ease) .5s; }
+.intro-stream.is-pulled .ist-boxes .ist-b.is-hero {
+  opacity: .95;
+  transform: none;
+  transition: opacity .3s var(--ap-ease) .5s, transform 0s;
+}
+.ist-labels { position: absolute; inset: 0; }
+.ist-label {
+  position: absolute;
+  transform: translateY(-130%);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--brand-on-shade);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s var(--ap-ease) var(--d);
+}
+.intro-stream.is-on .ist-label { opacity: .88; }
+.intro-stream.is-pulled .ist-label { opacity: 0; transition: opacity .2s var(--ap-ease); }
+/* Light the NPU sweeps over all 16 cells at once — same direction as the ripple (top-left → bottom-right) */
+.ist-scan {
+  position: absolute;
+  inset: -10% -30%;
+  background: linear-gradient(110deg, transparent 42%, rgba(var(--accent-rgb), .16) 50%, transparent 58%);
+  opacity: 0;
+  transform: translateX(-70%);
+}
+.intro-stream.is-rippled .ist-scan { animation: istScan 1s cubic-bezier(.45, 0, .55, 1) forwards; }
+@keyframes istScan {
+  0% { opacity: 0; transform: translateX(-70%); }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(70%); }
+}
+/* Edge vignette + bottom scrim where the prompt sits */
+.ist-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0) 34%);
+}
+/* While a scene owns the screen (all three beats) the logo steps back and the prompt moves to the bottom — one focus */
+.splash-overlay.is-scene .mark,
+.splash-overlay.is-scene .mark-sub { opacity: 0; }
+.splash-overlay.is-scene .mark-slot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 8vh;
+  margin: 0;
+  transform: none;
+}
+
+/* ── 2b. App scene — what the light line passes gets segmented ────
+   See intro-app.js. The reveal is a compositor pair: the frame (.iap-reveal) slides down while the inner
+   part (.iap-reveal-in) moves the opposite way, so the frame's bottom edge tracks the light line (.iap-line). */
+.intro-app {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s var(--ap-ease);
+}
+.intro-app.is-on { opacity: 1; }
+.intro-app.is-out { opacity: 0; transition: opacity .3s var(--ap-ease); }
+/* Push in slightly, in the direction the dashcam drives (the Stream scene pulls back) */
+.iap-drift {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  transition: transform 5.4s linear;
+}
+.intro-app.is-on .iap-drift { transform: scale(1.04); }
+.iap-photo,
+.iap-seg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.iap-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .25);
+}
+.iap-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.intro-app.is-playing .iap-video { opacity: 1; }
+.iap-reveal,
+.iap-reveal-in {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.1s cubic-bezier(.45, 0, .3, 1);
+}
+.iap-reveal { overflow: hidden; transform: translateY(-100%); }
+.iap-reveal-in { transform: translateY(100%); }
+.intro-app.is-revealing .iap-reveal,
+.intro-app.is-revealing .iap-reveal-in { transform: none; }
+/* Light line — a screen-high band moving down with the frame; only its bottom edge glows (faint tail above) */
+.iap-line {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-100%);
+  background: linear-gradient(to bottom, transparent calc(100% - 90px),
+    rgba(var(--accent-rgb), .22) calc(100% - 3px), rgba(255, 255, 255, .92) 100%);
+  transition: transform 1.1s cubic-bezier(.45, 0, .3, 1);
+}
+.intro-app.is-revealing .iap-line { transform: none; }
+.intro-app.is-revealed .iap-line { opacity: 0; transition: opacity .35s var(--ap-ease); }
+
+/* ── 2c. Compiler scene — hundreds of parts become one chip ─────
+   See intro-compile.js. The graph is a canvas and the chip a static SVG; the chip forms as the nodes arrive. */
+.intro-compile {
+  --icp-light: 130, 195, 255;          /* Bright blue for chip and nodes (one step brighter than --accent) */
+  --icp-node: rgb(var(--icp-light));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s var(--ap-ease);
+}
+.intro-compile.is-on { opacity: 1; }
+.intro-compile.is-out { opacity: 0; transition: opacity .3s var(--ap-ease); }
+.icp-graph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.icp-chip {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 7%;
+  opacity: 0;
+  transform: scale(.72);
+  transition: opacity .5s var(--ap-ease), transform .7s cubic-bezier(.2, .9, .25, 1);
+}
+.intro-compile.is-forged .icp-chip { opacity: 1; transform: none; }
+.icp-chip svg { display: block; width: 100%; height: 100%; }
+.intro-compile.is-forged .icp-chip { box-shadow: 0 0 90px rgba(var(--accent-rgb), .32); }
+.icp-package { fill: rgba(var(--accent-rgb), .14); stroke: rgba(var(--icp-light), .85); stroke-width: 1.2; }
+.icp-die { fill: rgba(var(--accent-rgb), .2); stroke: rgba(var(--icp-light), .9); stroke-width: 1; }
+.icp-core { fill: rgba(var(--accent-rgb), .66); }
+.icp-mem { fill: rgba(var(--accent-rgb), .38); }
+.icp-pin { fill: rgba(var(--icp-light), .7); }
+.icp-name { fill: rgba(var(--icp-light), .95); font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+/* Light passes over the chip once — the same hard specular as the logo (.mark-shine) */
+.icp-sweep {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .34) 50%, transparent 60%);
+  transform: translateX(-80%);
+}
+.intro-compile.is-lit .icp-sweep {
+  transform: translateX(80%);
+  transition: transform .9s cubic-bezier(.45, 0, .55, 1);
+}
+
+/* ── 3. close ───────────────────────────────────────────
+   Close on a single claim. It does not need inventing: the company made it at
+   CES 2026. The three scenes before (camera · warehouse · silicon) are its
+   evidence, so the order is show, then say.
+
+   The quote is not translated. Rewriting a sentence attributed to a real person
+   in five languages would be authorship, not quotation. With the source cited,
+   keeping the original is standard editorial practice, and the i18n check
+   treats strings identical in every locale as intentionally universal. */
+.mark-claim {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .6s var(--ap-ease), transform .6s cubic-bezier(.16, .84, .24, 1);
+  pointer-events: none;
+}
+.claim-line {
+  max-width: min(52ch, 86vw);
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, var(--ap-t-title));
+  font-weight: 400;
+  letter-spacing: -.021em;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--brand-on-shade);
+}
+/* The sentence already has a turn — "from the cloud → to the physical world".
+   The emphasis marks that turn, and bringing the two clauses in one after the
+   other makes the reading order the logic of the sentence.
+
+   Emphasis by brightness only: the stage is neutral, and blue would fight the
+   wordmark. It is also the mark's own language — where the light passed, it is
+   brighter.
+
+   Only opacity animates, not transform: the clauses are inline, so transform
+   does not apply, and inline-block makes a clause claim a whole line on narrow
+   screens and breaks the wrapping. .mark-claim already lifts the whole block. */
+.claim-a,
+.claim-b {
+  opacity: 0;
+  transition: opacity .5s var(--ap-ease);
+}
+.claim-b { color: var(--brand-subtle); }
+.claim-line em {
+  font-style: normal;
+  color: var(--brand-on-shade);
+  transition: color .6s var(--ap-ease);
+}
+.splash-overlay.is-closed .claim-a { opacity: 1; transition-delay: .18s; }
+.splash-overlay.is-closed .claim-b { opacity: 1; transition-delay: .62s; }
+/* Emphasis comes after the clauses settle — type comes last. */
+.splash-overlay.is-closed .claim-line em { transition-delay: 1.05s; }
+/* With reduced motion: everything at once, no sequence. */
+.splash-overlay.is-still .claim-a,
+.splash-overlay.is-still .claim-b { opacity: 1; transition: none; }
+.claim-by {
+  font-size: var(--ap-t-body);
+  font-weight: 600;
+  letter-spacing: .012em;
+  color: var(--brand-subtle);
+  opacity: .72;
+}
+/* Shown only at close; hero and work use their own slots. */
+.splash-overlay.is-closed .mark-claim { opacity: 1; transform: none; }
+/* The name already appeared in the hero; close ends on the claim. Stacked in
+   one place, neither would be readable. */
+.splash-overlay.is-closed .mark-sub {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .38s var(--ap-ease), transform .38s var(--ap-ease);
+}
+.splash-overlay.is-still .mark-claim { display: none; }
+
+/* Last beat: the app turns on and the mark passes through the lens — a cut, not a fade.
+   This block must come after the .mark rules. .is-through and .is-running have the
+   same specificity, so placed earlier the later .is-running wins and the mark never
+   leaves — the wordmark would float over the half-transparent home. */
+.splash-overlay.is-through { background: transparent; }
+.splash-overlay.is-running.is-through .mark,
+.splash-overlay.is-running.is-through .mark-sub,
+.splash-overlay.is-running.is-through .splash-skip {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity .26s var(--ap-ease), transform .26s var(--ap-ease);
+}
+
+.splash-skip {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 30px;
+  text-align: center;
+  font-size: var(--ap-t-body);
+  color: var(--brand-subtle);
+  opacity: 0;
+  transition: opacity .5s var(--ap-ease) 2.9s;
+}
+.splash-overlay.is-running .splash-skip { opacity: .34; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mark, .mark-shine, .mark-sub, .splash-skip { transition: opacity .2s linear; transform: none; }
+}
+/* ═══════════════════════════════════════════════════════
+   ORBITAL LANDING LAYOUT
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Circuit Background ── */
+/* ── Landing Particles ── */
+@keyframes landingFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.2; }
+  50%      { transform: translateY(-20px); opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-particle { animation: none; opacity: 0.3; }
+}
+
+/* ─── Apple-style layer ─────────────────────────────────
+   The palette lives in one place, shared/static/dx-semantic.css. The --ap-*
+   names here are aliases with no values of their own, so the launcher and the
+   modules share one tone and opening a module does not shift it. Module CSS
+   follows unchanged because the token names stay the same.
+
+   Values come from computed styles measured on apple.com / developer.apple.com:
+   body colour, weight and tracking per size, radius, easing, duration, no
+   shadows, and hover/press/focus deltas.
+
+   The typeface is Inter, not SF Pro: the SF Pro licence is limited to apps for
+   Apple platforms, so it cannot be bundled here.
+
+   Follows HIG Materials: Liquid Glass only on the control and navigation layer,
+   standard material on the content layer. So only the top bar is translucent
+   and every panel below it is opaque. */
+:root {
+  --ap-bg:          var(--surface-page);
+  --ap-panel:       var(--surface-panel);
+  --ap-panel-2:     var(--surface-raised);
+  --ap-ink:         var(--text-primary);
+  --ap-body:        var(--text-secondary);
+  --ap-ink-2:       var(--text-muted);
+  --ap-ink-3:       var(--text-faint);
+  --ap-line:        var(--border-subtle);
+  --ap-line-soft:   var(--control-border);
+  --ap-blue:        var(--accent);
+  --ap-blue-hi:     var(--accent-light);
+  --ap-green:       var(--status-ok);
+  --ap-shadow:      none;   /* Measured: the apple.com first screen has no box-shadows */
+  --ap-fill:        var(--accent-dim);
+  --ap-on-blue:     var(--text-on-accent);
+
+  /* Measured scale. The gaps between steps are intentional. */
+  --ap-t-hero:      28px;
+  --ap-t-section:   24px;
+  --ap-t-title:     21px;
+  --ap-t-lead:      17px;
+  --ap-t-body:      12px;
+
+  /* radius: 5 for small things, 18 for containers, pill for buttons */
+  --ap-r-sm:        5px;
+  --ap-r-lg:        18px;
+  --ap-r-pill:      980px;
+
+  /* Measured: the dominant easing on apple.com is cubic-bezier(.4,0,.6,1) (243),
+     durations 0.32s (263) · 0.24s (118) · 0.22s · 0.18s in that order. */
+  --ap-ease:        cubic-bezier(.4, 0, .6, 1);
+  --ap-dur:         .24s;
+  --ap-dur-lg:      .32s;
+}
+
+/* Only the translucent top bar needs per-theme values; the semantic tokens flip the rest. */
+:root { --ap-glass: rgba(0,0,0,.8); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --ap-glass: rgba(255,255,255,.8); }
+}
+:root[data-theme="light"] { --ap-glass: rgba(255,255,255,.8); }
+
+/* Tracking differs by size. One value on body would skew all the small text. */
+.ap-t-hero  { font-size: var(--ap-t-hero);  letter-spacing: .004em; line-height: 1.14; }
+.ap-t-title { font-size: var(--ap-t-title); letter-spacing: .011em; line-height: 1.2; }
+.ap-t-lead  { font-size: var(--ap-t-lead);  letter-spacing: -.022em; line-height: 1.3; }
+
+body {
+  background: var(--ap-bg);
+  color: var(--ap-body);
+  font-size: var(--ap-t-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -.01em;      /* measured value for 12px (-0.12px) */
+}
+
+/* Top bar — thin and translucent. */
+/* Measured: apple.com's .globalnav is 44px, rgba(255,255,255,.8),
+   saturate(1.8) blur(20px), and **border-bottom: 0px** — no divider;
+   translucency and blur alone separate the control layer from content. This is
+   the web form of the HIG Layout advice to use a scroll edge effect instead of
+   a background. The bar's computed style is identical at 0px and 600px of
+   scroll, so no scroll state is added here. */
+.top-bar {
+  height: 44px;
+  background: var(--ap-glass);
+  border-bottom: 0;
+  backdrop-filter: saturate(1.8) blur(20px);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  box-shadow: none;
+  padding: 0 22px;
+}
+.logo-text { font-size: var(--ap-t-body); font-weight: 600; color: var(--ap-ink); letter-spacing: -.01em; }
+.studio-beta-badge {
+  background: var(--ap-fill); color: var(--ap-ink-3);
+  border: 0; font-size: 10px; font-weight: 400; letter-spacing: .02em;
+}
+.buy-topbar-btn {
+  background: var(--accent-fill); color: var(--ap-on-blue); border: 0;
+  border-radius: 980px; padding: 5px 15px;
+  font-size: var(--ap-t-body); font-weight: 400; letter-spacing: -.005em;
+}
+.buy-topbar-btn:hover { background: var(--accent-fill); filter: brightness(.9); }  /* Brightening would drop white text below AA — darken as if pressed */
+
+/* ── the command line ── */
+/* The command line is what this app is for, so it is the largest thing on the
+   first screen. */
+.home-ask {
+  /* A place to start work, not a search box. Input, examples and run sit in one
+     block so their relation is visible. */
+  display: block;
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  background: var(--ap-panel);
+  border: 1px solid var(--ap-line-soft);
+  border-radius: var(--ap-r-lg);
+  box-shadow: var(--ap-shadow);
+}
+.home-ask:focus-within { border-color: var(--ap-blue); }
+.ask-icon { color: var(--ap-ink-3); flex-shrink: 0; }
+.ask-input {
+  display: block; width: 100%; box-sizing: border-box;
+  border: 0; background: transparent; resize: none;
+  font-family: inherit; font-weight: 400; line-height: 1.35;
+  /* What you write here is the largest text in this block. */
+  font-size: var(--ap-t-section); letter-spacing: -.022em;
+  color: var(--ap-ink);
+  /* Three lines is the readable minimum. This must be the largest block on the
+     first screen to read as a place to start work, not a single search box. */
+  min-height: 200px;
+}
+.ask-input::placeholder { color: var(--ap-ink-3); }
+.ask-input:focus { outline: none; }
+.ask-go {
+  flex-shrink: 0; border: 0; border-radius: 980px; padding: 9px 20px;
+  background: var(--accent-fill); color: var(--ap-on-blue);
+  font-family: inherit; font-weight: 400; font-size: var(--ap-t-lead);
+  letter-spacing: -.008em; cursor: pointer;
+}
+.ask-go:hover { background: var(--accent-fill); filter: brightness(.9); }
+/* form and chips share one section, so .ws-main's gap no longer falls between
+   them and no negative margin is needed. */
+.ask-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.ask-chip {
+  border: 0; border-radius: 980px;
+  padding: 5px 12px; background: var(--ap-fill); color: var(--ap-ink-2);
+  font-family: inherit; font-size: var(--ap-t-body); cursor: pointer;
+}
+.ask-chip:hover { color: var(--ap-ink); }
+
+/* ── Who, with what, how hard ─────────────────────────
+   Settings that only show once a run has started cannot help decide whether to start. */
+.setup-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding-inline: 4px;
+}
+.setup-field { display: inline-flex; align-items: center; gap: 6px; }
+.setup-field > span { font-size: var(--ap-t-body); color: var(--ap-ink-3); }
+.setup-select {
+  font-family: inherit;
+  font-size: var(--ap-t-body);
+  font-weight: 600;
+  color: var(--ap-ink);
+  background: var(--ap-panel);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-r-sm);
+  padding: 4px 7px;
+  max-width: 26ch;
+}
+.setup-select:focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 3px; box-shadow: none; }
+/* Sign-in state is not colour alone — a dot and a label. */
+.setup-auth {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--ap-t-body); font-weight: 600; color: var(--ap-ink-3);
+}
+.setup-auth::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ap-ink-3);
+}
+.setup-auth.is-ok { color: var(--ap-green); }
+.setup-auth.is-ok::before { background: var(--ap-green); }
+.setup-auth.is-off { color: var(--ap-ink-2); }
+.setup-count { font-size: var(--ap-t-body); color: var(--ap-ink-3); }
+.setup-count:empty { display: none; }
+.setup-hint { font-size: var(--ap-t-body); color: var(--ap-ink-2); }
+.setup-hint code {
+  font-family: var(--mono); font-size: var(--ap-t-body);
+  background: var(--ap-fill); border-radius: var(--ap-r-sm); padding: 2px 6px;
+}
+
+/* No CLI installed. Three empty dropdowns would explain nothing. */
+.setup-degraded {
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--ap-panel);
+  border-radius: var(--ap-r-lg);
+}
+.sd-title { margin: 0; font-size: var(--ap-t-lead); font-weight: 600; color: var(--ap-ink); letter-spacing: -.022em; }
+.sd-detail { margin: 4px 0 0; font-size: var(--ap-t-body); color: var(--ap-ink-2); line-height: 1.45; }
+.sd-options { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.sd-options li {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 7px 0; font-size: var(--ap-t-body);
+  box-shadow: inset 0 1px 0 var(--ap-line-soft);
+}
+.sd-options li:first-child { box-shadow: none; }
+.sd-options b { font-weight: 600; color: var(--ap-ink); min-width: 9ch; }
+.sd-options span { color: var(--ap-ink-3); min-width: 12ch; }
+.sd-options code {
+  font-family: var(--mono); font-size: var(--ap-t-body); color: var(--ap-ink-2);
+  background: var(--ap-fill); border-radius: var(--ap-r-sm); padding: 2px 6px;
+}
+
+/* ── Module list ──────────────────────────────────────────
+   Identical rows are right for a list. Uses the macOS System Settings grouped
+   inset list: rounded icon tile, name, description, and status and chevron on
+   the right. Module colour lives only inside the small tile, the way Apple uses
+   colour in app icons. */
+/* Three groups in three columns: group boundaries become whitespace instead of
+   lines, and the same information fits on the first screen. Narrow widths fall
+   back to one column.
+   Contract: tests/launcher/test_home_workspace_browser.py */
+.studio-grid {
+  display: grid;
+  /* No breakpoint: the grid wraps on its own when it runs out of width. 280px
+     fits the longest description ("Build NPU apps with natural-language
+     commands") in two lines. */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+  background: transparent;
+  box-shadow: none;
+}
+
+.orbital-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background var(--ap-dur) var(--ap-ease);
+}
+.orbital-card + .orbital-card { box-shadow: inset 0 1px 0 var(--ap-line-soft); }
+.orbital-card:hover { background: var(--ap-fill); }
+.orbital-card:focus-visible { outline: 3px solid var(--ap-blue); outline-offset: -3px; }
+/* Whether each module is running, at a glance. Without it the home would not
+   say anywhere that a module is off until you click it.
+
+   No neon glow: what is needed here is legibility, not light. Off is quiet,
+   not loud — on a new machine all eight are off, and eight red dots would be
+   wallpaper, not a warning. */
+.orbital-status {
+  /* An item in the flow, not absolutely positioned: the home's contract is that
+     nothing stacks over the cards (test_the_home_has_no_absolutely_positioned_furniture).
+     The card is already a flex row, so as the first item it lands in the same place. */
+  flex: 0 0 auto;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ap-line);
+  transition: background var(--dur) var(--ap-ease);
+}
+.orbital-status.alive { background: var(--ap-green); }
+.orbital-status.dead { background: var(--ap-line); }
+
+.mod-tile {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: var(--ap-r-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--mod-tint);
+  color: var(--ap-on-blue);
+}
+.mod-glyph { width: 17px; height: 17px; fill: none; stroke: currentColor;
+             stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mod-tile[data-mod="app"]        { --mod-tint: #0071e3; }
+.mod-tile[data-mod="stream"]     { --mod-tint: #ff9500; }
+.mod-tile[data-mod="zoo"]        { --mod-tint: #34c759; }
+.mod-tile[data-mod="compiler"]   { --mod-tint: #5e5ce6; }
+.mod-tile[data-mod="planner"]    { --mod-tint: #30b0c7; }
+.mod-tile[data-mod="benchmark"]  { --mod-tint: #af52de; }
+.mod-tile[data-mod="dx_monitor"] { --mod-tint: #ff375f; }
+.mod-tile[data-mod="agent"]      { --mod-tint: #8e8e93; }
+.mod-tile[data-mod="edge"]       { --mod-tint: #ffcc00; }
+
+.mod-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.orbital-name { font-size: var(--ap-t-lead); font-weight: 400; color: var(--ap-ink); letter-spacing: -.022em; }
+.card-desc { font-size: var(--ap-t-body); color: var(--ap-ink-3); line-height: 1.4; }
+.card-state {
+  flex-shrink: 0;
+  font-size: var(--ap-t-body);
+  color: var(--ap-blue);
+}
+.card-state.is-alive { color: var(--ap-green); }
+.mod-chev { flex-shrink: 0; color: var(--ap-ink-3); font-size: var(--ap-t-body); line-height: 1; }
+
+/* ── Weight by size ────────────────────────────────────────
+   Measured: on the apple.com first screen, 12px nodes are 600 (148) vs 400 (45);
+   developer.apple.com is 56:23. 17px is all 400, 19px and up is 600 again. So
+   Apple's small UI text is semibold and only body copy is regular.
+   The split is by role, not size: labels, links, chips and status are UI at
+   600; card descriptions are prose at 400, raised to the body colour. */
+.buy-topbar-btn,
+.ws-facts dt,
+.ws-facts dd,
+.ask-chip,
+.card-state,
+.stage-bar .deepx-link,
+.replay-btn { font-weight: 600; }
+
+/* Prose stays regular but reads in the body colour, not the faintest grey.
+   Measured: the dominant text colour on apple.com is the --ap-body value. */
+.card-desc { font-weight: 400; color: var(--ap-body); }
+
+/* The top toolbar is a shared component, so its tone is adjusted only inside the
+   launcher document. */
+/* The shared toolbar uses 700 weight and 10/11/14/16px sizes. The shared file
+   is left alone; inside the launcher document it follows the 12px/600 system. */
+#launcherToolbar .dx-toolbar-btn,
+#launcherToolbar .dx-lang-icon,
+#launcherToolbar .dx-lang-code,
+#launcherToolbar .dx-lang-arrow {
+  color: var(--ap-body);
+  font-size: var(--ap-t-body);
+  font-weight: 600;
+}
+#launcherToolbar .dx-toolbar-btn { border-radius: var(--ap-r-sm); }
+
+/* The remaining components use the shared --transition (all .18s var(--ease)).
+   0.18s is an Apple value too, but that easing is a Material curve, not Apple's.
+   The token is shared by nine modules, so only home-owned components get the
+   measured curve. */
+.buy-topbar-btn,
+.ws-facts .port-link,
+#launcherToolbar .dx-toolbar-btn {
+  /* `all` would animate the outline too, so the focus ring would interpolate
+     colour and offset over 0.24s. The ring must appear at once; Apple's measured
+     focus is a 2px solid with no transition. */
+  transition: color var(--ap-dur) var(--ap-ease),
+              background-color var(--ap-dur) var(--ap-ease),
+              opacity var(--ap-dur) var(--ap-ease),
+              filter var(--ap-dur) var(--ap-ease);
+}
+
+/* Measured tracking for 12px is -0.12px; these three were not using it. */
+#launcherToolbar .dx-toolbar-btn,
+#launcherToolbar .dx-lang-icon,
+#launcherToolbar .dx-lang-code,
+#launcherToolbar .dx-lang-arrow,
+.studio-beta-badge,
+.ask-chip { letter-spacing: -.01em; }
+.studio-beta-badge { font-size: var(--ap-t-body); padding: 1px 7px; }
+
+.orbital-card:hover { background: var(--ap-panel-2); }
+.orbital-card:active { background: var(--ap-fill); }
+
+.stage-bar .deepx-link:hover { color: var(--ap-blue-hi); text-decoration: none; }
+.stage-bar .deepx-link:active { opacity: .6; }
+
+.ask-chip:hover { background: var(--ap-panel-2); color: var(--ap-ink); }
+.ask-chip:active { background: var(--ap-fill); }
+
+.ask-go:active { background: var(--accent-fill); filter: brightness(.82); }
+.buy-topbar-btn:active { filter: brightness(.92); }
+
+.about-book-card:hover { background: none; }
+.about-book-card:active { opacity: .6; }
+
+.replay-btn:hover { text-decoration: none; color: var(--ap-blue-hi); }
+.replay-btn:active { opacity: .6; }
+
+/* shared/static/dx-base.css sets a:hover{text-decoration:underline}. Apple's nav
+   link hover only darkens the colour, with no underline. That file is shared by
+   nine modules, so only home-owned links undo it. */
+.stage-bar .deepx-link:hover,
+.about-book-card:hover,
+.ws-facts .port-link:hover { text-decoration: none; }
+
+/* focus ring — the measured 2px solid Apple blue.
+   Apple offsets it -7px on inline links and +3px on buttons/cards; nav items
+   here have much less padding, so they get -2px (inside). */
+/* shared/static/dx-base.css :focus-visible adds a box-shadow: 0 0 0 4px
+   var(--accent-dim) glow on top of the outline. Apple's focus changes only
+   outline and outline-offset — no glow. List rows get their divider shadow back. */
+.about-book-card:focus-visible,
+.ask-chip:focus-visible,
+.ask-go:focus-visible,
+.buy-topbar-btn:focus-visible,
+.replay-btn:focus-visible,
+.ws-facts .port-link:focus-visible,
+#launcherToolbar .dx-toolbar-btn:focus-visible,
+.orbital-card:focus-visible,
+.stage-bar .deepx-link:focus-visible { box-shadow: none; }
+.orbital-card + .orbital-card:focus-visible { box-shadow: inset 0 1px 0 var(--ap-line-soft); }
+.ws-facts .port-link:focus-visible,
+#launcherToolbar .dx-toolbar-btn:focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 3px; }
+/* Inputs draw the ring on the wrapping bar, not on themselves — the bar is the control. */
+.home-ask:focus-within { outline: 2px solid var(--ap-blue); outline-offset: 3px; }
+.ask-input:focus-visible { outline: none; box-shadow: none; }
+.orbital-card:focus-visible,
+.about-book-card:focus-visible,
+.ask-chip:focus-visible,
+.ask-go:focus-visible,
+.buy-topbar-btn:focus-visible,
+.replay-btn:focus-visible,
+.stage-bar .deepx-link:focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 3px; }
+.orbital-card:focus-visible { outline-offset: -2px; }
+/* The silicon this studio compiles for, at the top of the panel that reports
+   whether it is present. */
+/* "DX-M1 · 2 devices" is the one line on this page that a brochure could
+   not print. */
+/* Emphasis follows presence: with no device this is one quiet line; only a
+   detected device is stated large, because that fact is worth stating. */
+.ws-device {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--ap-t-lead);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.022em;
+  color: var(--ap-ink-2);
+}
+/* A connected device is normal, not an achievement, so it stays quiet. Colour
+   spent here would bury the real exception (not detected), which .is-missing
+   below carries. */
+.ws-device.is-live {
+  font-size: var(--ap-t-title);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .004em;
+  color: var(--ap-ink);
+}
+.ws-device.is-missing {
+  font-size: var(--ap-t-title);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--status-warn);
+}
+
+/* Empty labels take no space. */
+.card-state:empty { display: none; }
+.ws-facts { margin: 0; display: flex; flex-direction: column; }
+.ws-facts > div {
+  display: flex; justify-content: space-between; gap: var(--sp-3);
+  padding: 5px 0; box-shadow: inset 0 1px 0 var(--ap-line-soft);
+}
+.ws-facts > div:first-child { box-shadow: none; }
+.ws-facts dt { font-size: var(--ap-t-body); color: var(--ap-ink-3); }
+.ws-facts dd { margin: 0; font-size: var(--ap-t-body); color: var(--ap-ink); font-variant-numeric: tabular-nums; }
+.studio-grid .about-book-card {
+  flex-direction: row; align-items: center; gap: 12px;
+  padding: 9px 0; border: 0; border-radius: 0; background: none;
+}
+.studio-grid .about-book-card + .about-book-card { box-shadow: inset 0 1px 0 var(--ap-line-soft); }
+.studio-grid .about-book-card:hover { background: none; }
+.studio-grid .about-book-card:hover .orbital-name { color: var(--ap-blue); }
+.studio-grid .about-book-card .orbital-icon { margin: 0; color: var(--ap-ink-3); }
+.studio-grid .about-book-card .orbital-name { font-size: var(--ap-t-lead); font-weight: 400; }
+.studio-grid .about-book-card .orbital-port { display: none; }
+.home-tour .replay-btn { align-self: flex-start; }
+
+
+
+/* ─── Home Hero ───────────────────────────────────────
+   The hero says one thing and offers one input. */
+/* An empty input is a blank stare — examples teach the syntax and run in one click */
+
+/* ─── Answered state ──────────────────────────────────
+   What the prompt understood and where you can go. The agent is not a card
+   here — offering "build it from scratch?" right after finding a preset reads
+   as doubting its own answer. */
+.home-answer {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  box-sizing: border-box;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  z-index: 6;
+}
+.answer-read {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.read-chip {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  color: var(--text-secondary);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+}
+.read-chip b { color: var(--text-faint); font-weight: 400; margin-right: 5px; }
+.answer-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.route-card {
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-page);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.route-card.is-primary { border-color: var(--accent); box-shadow: 0 0 0 3px var(--control-ring); }
+.route-kind {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.route-name { display: block; font-weight: 600; font-size: var(--fs-base); margin: 5px 0 3px; color: var(--text-primary); }
+.route-why { display: block; font-size: var(--fs-xs); color: var(--text-secondary); }
+.route-go { display: block; margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--accent); }
+
+/* Matched — the agent steps back to one line under the route */
+.answer-escalate {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.esc-icon { color: var(--text-faint); }
+.esc-go {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Unmatched — the agent becomes the answer and says what it will do before spending minutes */
+.answer-plan {
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 3px var(--control-ring);
+  padding: 14px 16px;
+}
+.plan-head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.plan-kind {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.plan-title { font-weight: 600; color: var(--text-primary); }
+.plan-grow { flex: 1; }
+.plan-eta { font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--text-muted); }
+.plan-steps {
+  margin: var(--sp-3) 0 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+.plan-steps b { color: var(--text-primary); }
+.plan-foot { display: flex; gap: var(--sp-2); margin-top: var(--sp-4); }
+.plan-alt {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+@media (max-width: 768px) { .answer-routes { grid-template-columns: 1fr; } }
+
+/* ─── Home sections ───────────────────────────────────
+   One section per nav item. The 348 models are the only asset in this product
+   with pictures, so they are not hidden a level down. */
+/* A heading has to outrank the paragraph under it. At --fs-xl beside a
+   monospace note these read as debug output, not as sections. */
+
+/* Module cards — a tile with only a name is an icon list, not a dashboard */
+/* The bottom line of a module card is the only thing on it that changes, and
+   it is either an invitation or a fact. Not running reads "start →" in accent;
+   running reads "ready" in the ok colour. */
+
+@media (max-width: 768px) {
+  .model-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vertical-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ─── Working view ────────────────────────────────────
+   Left: what the agent said. Right: what it actually did. Code, logs and
+   output land on the right, so it gets the larger share (62). */
+.home-work {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto var(--sp-5);
+  box-sizing: border-box;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  z-index: 6;
+}
+.work-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.work-title { font-weight: 600; font-size: var(--fs-base); }
+.work-badge { font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--text-muted); }
+.work-badge.is-running { color: var(--accent); }
+.work-grow { flex: 1; }
+/* Settings are not the work — they fold once a run starts and come back with edit */
+.work-setup { display: flex; gap: var(--sp-2); }
+.home-work.is-running:not(.setup-open) .work-setup { display: none; }
+.work-select {
+  background: var(--control-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  padding: 3px 6px;
+}
+.work-edit, .work-stop, .term-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.work-edit { color: var(--accent); border-style: dashed; }
+.home-work:not(.is-running) .work-edit { display: none; }
+.home-work:not(.is-running) .work-stop { display: none; }
+
+.work-split {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  min-height: 320px;
+}
+.work-split.is-collapsed { grid-template-columns: 1fr; }
+.work-split.is-collapsed .work-term { display: none; }
+.work-narr { padding: 14px 16px; border-right: 1px solid var(--border-subtle); min-width: 0; }
+.work-ask {
+  margin: 0 0 var(--sp-3);
+  padding: 9px 12px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+.work-turn { margin-bottom: var(--sp-3); }
+.turn-text { margin: 0; font-size: var(--fs-sm); color: var(--text-primary); line-height: 1.6; overflow-wrap: anywhere; }
+/* Replies use the same renderer as Agent Dev (shared/static/markdown_render.js) so line breaks, lists,
+   headings and code keep their shape. The left column is narrow, so sizes step down one notch. */
+.turn-text :is(.md-h2, .md-h3, .md-h4, .md-h5) {
+  margin: var(--sp-3) 0 var(--sp-1);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.turn-text :is(.md-h4, .md-h5) { font-size: var(--fs-sm); }
+.turn-text > :first-child { margin-top: 0; }
+.turn-text .md-list { margin: var(--sp-1) 0; padding-left: var(--sp-5); }
+.turn-text .md-list li + li { margin-top: var(--sp-1); }
+.turn-text .md-hr { border: 0; border-top: 1px solid var(--border-subtle); margin: var(--sp-3) 0; }
+.turn-text .md-link { color: var(--accent); }
+.turn-text .md-inline-code {
+  font-family: var(--mono);
+  font-size: .92em;
+  padding: 0 var(--sp-1);
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+}
+.turn-text pre {
+  margin: var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.turn-text .md-table-wrap { overflow-x: auto; margin: var(--sp-2) 0; }
+.turn-text .md-table { border-collapse: collapse; font-size: var(--fs-xs); }
+.turn-text .md-table :is(th, td) { border: 1px solid var(--border-subtle); padding: var(--sp-1) var(--sp-2); text-align: left; }
+/* A reply the user sent — the same bubble as the request (.work-ask), aligned right */
+.work-you {
+  margin: 0 0 var(--sp-3) auto;
+  max-width: 85%;
+  width: fit-content;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+.work-reply { display: flex; gap: var(--sp-2); align-items: flex-end; margin-top: var(--sp-3); }
+.work-reply[hidden] { display: none; }
+.work-reply-input {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.work-reply-input:focus { outline: none; border-color: var(--accent); }
+.turn-activity { margin: 4px 0 0; font-family: var(--mono); font-size: var(--fs-2xs); color: var(--text-faint); }
+.turn-error { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--status-error); }
+.work-status { margin: var(--sp-2) 0 0; font-family: var(--mono); font-size: var(--fs-2xs); color: var(--text-muted); }
+/* What the minutes produced is something runnable — the run ends with that, not with "done" */
+.work-artefact {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-subtle);
+}
+.art-kind {
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.work-artefact code { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--text-secondary); }
+
+.work-term { display: flex; flex-direction: column; min-width: 0; background: var(--surface-sunken); overflow-x: auto; }
+.work-term-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.term-btn { text-transform: none; letter-spacing: 0; }
+.term-btn.is-on { color: var(--accent); border-color: var(--accent); }
+.work-term-out {
+  flex: 1;
+  padding: 11px 13px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  /* Wrap long commands; in a pre they would hide past the column edge */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-line.is-cmd { color: var(--accent); font-weight: 600; }
+.term-line.is-err { color: var(--status-error); }
+@media (max-width: 768px) {
+  .work-split { grid-template-columns: 1fr; }
+  .work-narr { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+}
+
+/* ─── Workflow strip ──────────────────────────────────
+   ONNX to silicon is the product. A raster diagram cannot follow the theme,
+   so it is an inline SVG that inherits currentColor. */
+/* Five boxes in a row are five boxes; the chevrons are what make them a path. */
+
+/* ── Orbital Container ── */
+/* Eight tiles placed absolutely on a circle only shrink, never wrap — cards
+   clip and the link column rides over the content at 650px. A grid wraps.
+   The ring stays in the intro. */
+/* ── Center Hub ── */
+.orbital-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+}
+.hub-logo {
+  font-family: var(--font);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(var(--accent-rgb),0.4), 0 0 40px rgba(var(--accent-rgb),0.2);
+}
+.hub-subtitle {
+  font-size: var(--fs-md);
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+.hub-tagline {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+.hub-version {
+  font-size: var(--fs-2xs);
+  font-family: var(--mono);
+  color: var(--accent);
+  opacity: 0.5;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.hub-launcher-port {
+  font-size: var(--fs-2xs);
+  font-family: var(--mono);
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+.hub-launcher-port .port-link,
+.orbital-card[data-app] .orbital-port .port-link,
+.ws-facts .port-link {
+  color: var(--ap-blue);
+  text-decoration: none;
+}
+.hub-launcher-port .port-link:hover,
+.orbital-card[data-app] .orbital-port .port-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ── Orbital Cards ── */
+/* A module card. Identity comes from the name and the icon; colour is
+   reserved for state, where it means something. */
+
+.orbital-port {
+  font-size: var(--fs-2xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+/* ── Hover Detail Panel ── */
+/* 4-way positioning via data-position */
+/* Desktop: render hover tooltips in a fixed layer (avoids transform/overflow clipping) */
+.orbital-tooltip-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10002;
+  overflow: visible;
+}
+/* ── Mobile Fallback ── */
+@media (max-width: 768px) {
+  .orbital-container {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: 80px 20px 20px;
+  }
+  .orbital-hub {
+    position: relative;
+    top: auto; left: auto;
+    transform: none;
+    margin-bottom: 16px;
+  }
+  .orbital-card {
+    position: relative;
+    width: 100%;
+    left: auto; top: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    text-align: left;
+    padding: var(--sp-4);
+  }
+  .orbital-card:hover { transform: none; }
+  .orbital-icon { font-size: 28px; margin-bottom: 0; }
+  .orbital-connections { display: none; }
+  .orbital-detail { display: none; }
+  .circuit-bg { display: none; }
+  .landing-particles { display: none; }
+}
+
+/* ── Platform Info Poster & Overlay ── */
+/* The two marketing posters sit in the flow as two cards in Resources, at
+   every width, instead of floating over the page. */
+
+/* ── Physical AI ecosystem overlay (reuses .platform-info-overlay/.panel chrome) ── */
+/* Two-column layout: infographic left, text right. Image width is tuned so the
+   image height matches the (compacted) text height — no empty band around the image. */
+.eco-panel {
+  align-items: flex-start;
+  gap: var(--sp-5);
+}
+.eco-hero {
+  flex: 0 0 800px;
+  width: 800px;
+  max-width: 100%;
+}
+.eco-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.eco-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+/* When the panel stacks (same breakpoint as .platform-info-panel), the image goes
+   full-width on top and stops being sticky. */
+@media (max-width: 1200px) {
+  .eco-hero { position: static; flex-basis: auto; width: 100%; max-width: 520px; margin: 0 auto; }
+  /* Make room for the tabs; at 1024px "Agent Dev" clips to "Ag" */
+  .logo-text, .studio-beta-badge { display: none; }
+}
+.eco-head h2 {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  margin: 0 0 3px;
+  color: var(--text-primary);
+}
+.eco-sub {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-light);
+  margin: 0 0 4px;
+}
+.eco-intro {
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin: 0;
+}
+.eco-pillars { display: flex; flex-direction: column; gap: var(--sp-3); }
+.eco-pillar {
+  border-left: 3px solid rgba(var(--accent-rgb),0.5);
+  padding: 2px 0 2px 14px;
+}
+.eco-pillar--npu { border-left-color: var(--accent); }
+.eco-pillar-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 5px;
+}
+.eco-pillar-title em { font-style: normal; font-weight: 400; color: var(--text-faint); }
+.eco-partner { margin-bottom: 7px; }
+.eco-partner:last-child { margin-bottom: 0; }
+.eco-partner-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-bottom: 2px;
+}
+/* inline key-term highlight (metrics, product names) — shared by both overlays */
+.hl { color: var(--accent-light); font-weight: 600; }
+.eco-partner-desc .hl, .eco-intro .hl { font-style: normal; }
+
+/* Identical subtle accent glow on the emphasis text of BOTH overlays. */
+.pm-desc strong,
+.eco-sub,
+.eco-partner-name,
+.hl {
+  text-shadow: 0 0 10px rgba(138,172,255,0.35);
+}
+.eco-partner-desc {
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin: 0 0 5px;
+}
+.eco-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: rgba(24, 32, 52, 0.94);
+  border: 1px solid rgba(120,158,255,0.55);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+.eco-link:hover {
+  background: rgba(var(--accent-rgb),0.22);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.eco-apps { border-top: 1px solid var(--border-subtle); padding-top: var(--sp-3); }
+.eco-apps-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+.eco-app-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.eco-app-tags > span {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+/* Overlay */
+.platform-info-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+}
+.platform-info-overlay.open {
+  display: flex;
+  pointer-events: auto;
+  animation: platformFadeIn 0.3s ease-out;
+}
+@keyframes platformFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.platform-info-panel {
+  position: relative;
+  display: flex;
+  gap: var(--sp-6);
+  max-width: 1440px;
+  width: min(96vw, 100%);
+  max-height: 94vh;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-6);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  align-items: stretch;
+}
+.platform-info-close {
+  position: absolute;
+  top: 12px; right: 16px;
+  background: none; border: 1px solid rgba(255,80,80,0.3);
+  color: var(--status-error); font-size: var(--fs-xl);
+  border-radius: var(--radius-xs); padding: 4px 10px;
+  cursor: pointer; transition: background 0.2s var(--ease);
+}
+.platform-info-close:hover { background: rgba(255,80,80,0.12); }
+.platform-info-left {
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: min(340px, 38vw);
+  max-width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  max-height: 720px;
+  overflow-y: auto;
+}
+.platform-info-left img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.platform-info-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.platform-info-right h2 {
+  font-size: 26px; font-weight: 800;
+  margin: 0 0 5px; color: var(--text-primary);
+}
+.platform-tagline {
+  font-size: var(--fs-lg); color: var(--accent-light);
+  font-weight: 600;
+  margin: 0;
+  margin-bottom: 7px;
+}
+.platform-desc {
+  font-size: var(--fs-md); line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+  margin-bottom: 8px;
+}
+.platform-modules {
+  display: grid;
+  /* minmax(0,1fr) lets tracks shrink below item min-content (else nowrap pm-name forces
+     fixed-width tracks that overflow the document at high zoom / narrow viewports). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pm-item {
+  min-width: 0;
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--control-bg);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.pm-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.pm-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pm-icon { font-size: var(--fs-lg); flex-shrink: 0; }
+.pm-name { font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary); white-space: nowrap; min-width: 78px; flex-shrink: 0; }
+.pm-desc { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.2; }
+.platform-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));   /* narrower clips badges such as "ONNX→DXNN Compile" */
+  gap: 4px;
+  margin-bottom: 5px;
+  width: 100%;
+}
+.pv-badge {
+  padding: 2px 5px;
+  border-radius: var(--radius-lg);
+  background: rgba(var(--accent-rgb),0.1);
+  border: 1px solid rgba(var(--accent-rgb),0.3);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-light);
+  white-space: nowrap;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Use-case images in platform info */
+
+/* Product/art image styles */
+.pi-product-img {
+  border: 1px solid var(--border-subtle);
+}
+.pi-art-row {
+  display: flex;
+  gap: var(--sp-2);
+}
+.pi-art-row img {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bold module headline */
+.pm-desc strong {
+  color: var(--accent-light);
+  font-size: 0.95em;
+}
+/* Platform panel scroll support */
+.platform-usecases {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pu-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.pu-tags > span {
+  background: rgba(0, 200, 255, 0.08);
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  color: var(--status-info);
+  padding: 2px 8px;
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+.pu-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: var(--sp-2);
+}
+.pu-images img {
+  width: 100%;
+  min-width: 0;
+  height: 212px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s var(--ease);
+}
+.pu-images img:hover {
+  transform: scale(1.03);
+}
+
+/* Platform info — stack on narrow / zoomed viewports */
+@media (max-width: 1200px) {
+  .platform-info-panel {
+    flex-direction: column;
+    width: min(96vw, 100%);
+  }
+  .platform-info-left {
+    width: 100%;
+    max-height: 360px;
+  }
+  .platform-modules {
+    grid-template-columns: 1fr;   /* single column when stacked/zoomed — no 2-col overflow */
+  }
+  .pu-images img {
+    height: min(212px, 28vw);
+  }
+  /* A stacked panel scrolls itself, so an absolute close button would scroll away
+     with the content. Stick it to the top, with no negative margin pushing the first content down. */
+  .platform-info-close {
+    position: sticky;
+    top: 0;
+    align-self: flex-end;
+    flex-shrink: 0;
+    z-index: 1;
+    margin-bottom: calc(-1 * (var(--sp-7) + var(--sp-2)));
+    background: var(--surface-panel);
+  }
+}
+
+/* ── Hero Splash (fullscreen image) ── */
+.hero-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--brand-shade);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.hero-splash.hidden {
+  pointer-events: none;
+  animation: heroExit 0.6s ease-in forwards;
+}
+.hero-splash-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroZoomIn 3.5s ease-out forwards;
+}
+.hero-splash-text {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--brand-on-shade);
+  text-shadow: 0 0 30px rgba(0,180,255,0.6), 0 2px 8px rgba(0,0,0,0.8);
+  opacity: 0;
+  animation: heroTextIn 0.8s ease-out 2.2s forwards;
+  letter-spacing: 3px;
+}
+@keyframes heroZoomIn {
+  0% { transform: scale(1.08); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: scale(1.0); opacity: 1; }
+}
+@keyframes heroTextIn {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes heroExit {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+/* Purchase banner (slim, dismissible). Zoom-safe: %-width + box-sizing + flex-wrap, no fixed px width. */
+/* Purchase entry point — compact pill on the right of the top bar, symmetric
+   with the tutorial toggle. */
+.buy-topbar-btn {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  padding: 4px 12px; border-radius: var(--ap-r-pill);
+  background: var(--accent-fill); color: var(--text-on-accent); text-decoration: none;
+  font-weight: 600; font-size: var(--ap-t-body); line-height: 1.4; white-space: nowrap;
+}
+.buy-topbar-btn:hover { background: var(--accent-light); }
+
+/* ── Module tab strip ─────────────────────────────────────────
+   Eleven tabs fit exactly at 1440 (939px). Below that they cannot: shorter
+   labels become unrecognisable, and there is no way to fit nine in 500px. So
+   narrow widths keep scrolling, but the right end fades to say "there is more"
+   instead of a hard cut. Clipped text looks like an accident; a fade looks like
+   a hint. */
+@media (max-width: 1440px) {
+  /* Fade the left too: when scrolled to show the active tab, a clipped tab end next to the logo reads as "DEEPXller" */
+  .top-bar-center {
+    padding-left: var(--sp-4);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) var(--sp-4),
+      rgba(0, 0, 0, 1) calc(100% - 28px), rgba(0, 0, 0, 0));
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) var(--sp-4),
+      rgba(0, 0, 0, 1) calc(100% - 28px), rgba(0, 0, 0, 0));
+  }
+}
+
+
+/* Collapsed agent settings. The summary is one line; expanding shows the usual
+   setup-row. No new colours — text tokens only. */
+.setup-fold { margin-top: var(--sp-3); }
+.setup-fold-summary {
+  display: inline-flex; align-items: baseline; gap: var(--sp-2);
+  cursor: pointer; list-style: none;
+  font-size: var(--ap-t-body); color: var(--ap-ink-3);
+}
+.setup-fold-summary::-webkit-details-marker { display: none; }
+.setup-fold-summary::after { content: '\203A'; color: var(--ap-ink-3); }
+.setup-fold[open] .setup-fold-summary::after { content: '\2039'; }
+.setup-fold-summary:hover .setup-fold-value { color: var(--ap-ink-2); }
+.setup-fold-value { color: var(--ap-ink-3); }
+
+
+/* Examples and run sit in the input's block, on the line below. */
+.home-ask .ask-chips {
+  display: flex; align-items: center; gap: var(--sp-2);
+  flex-wrap: wrap; margin-top: var(--sp-4);
+}
+.home-ask .ask-go { margin-left: auto; }
+
+/* ── Connected browsers (remote-access.js) ─────────────────────
+   Just a list on top of the shared .modal. Rows wrap on their own when narrow (no breakpoint). */
+.ra-modal { width: 560px; }
+.ra-modal h2 { margin-bottom: var(--sp-2); }
+.ra-lead { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-md); line-height: 1.6; }
+.ra-addrs { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ra-addr { font-family: var(--mono); font-size: var(--fs-md); padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); user-select: all; overflow-wrap: anywhere; }
+.ra-list { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-4); }
+.ra-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.ra-info { flex: 1 1 240px; min-width: 0; }
+.ra-name { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.ra-tag { font-size: var(--fs-xs); font-weight: 500; padding: 0 var(--sp-2); border-radius: var(--radius-sm);
+  color: var(--accent); border: 1px solid var(--accent); }
+.ra-meta { color: var(--text-muted); font-size: var(--fs-sm); margin-top: var(--sp-1); overflow-wrap: anywhere; }
+.ra-empty { margin: 0; padding: var(--sp-4); text-align: center; color: var(--text-muted);
+  border: 1px dashed var(--border-subtle); border-radius: var(--radius); }
+.ra-error { color: var(--status-error); }
+
+/* Inside a module, only the module's own chat: the launcher button would sit on top of the iframe's button and
+   block the module's own help. An open launcher chat is only hidden and comes back on returning home. */
+body.app-frame-visible .dx-chat-fab,
+body.app-frame-visible .dx-chat-window { display: none !important; }
+
+/* Phone width — the logo · 'dxstudio' · beta badge (≈230px) and the toolbar (≈248px) do not fit in 390px, which
+   pushes the theme, connected-browsers and tutorial buttons off screen. At this width hide the name text and badge
+   and tighten the gaps (600 is a breakpoint scale value — scripts/breakpoint_gate.py). */
+@media (max-width: 600px) {
+  .top-bar { padding: 0 var(--sp-3); }
+  .top-bar .logo-text,
+  .top-bar .studio-beta-badge { display: none; }
+  .top-bar-right { gap: var(--sp-2); margin-left: var(--sp-2); }
+  .top-bar-right .dx-toolbar { gap: var(--sp-1); }
+}

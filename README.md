@@ -244,7 +244,7 @@ More examples → [Showcases](./dx-agent-dev-showcase/README.md)
 | Tool | What it does | |
 |---|---|---|
 | **DX-Agent-Driven Development - dx-agent-dev (Beta)** | Describe an NPU app in plain language; an AI coding agent (Claude Code, Cursor, Copilot, OpenCode, Codex CLI) builds and validates it, using DEEPX-specific rules and skills for DX-RT and DX-STREAM | [Docs](https://developer.deepx.ai/tech-docs/DX-AllSuite/Agent_Driven_Development/) · [Showcases](./dx-agent-dev-showcase/README.md) |
-| **DX-AI-Studio (Beta)** | A visual workspace — DX-ModelZoo, DX-COM, DX-STREAM, DX-APP, Monitor and more — to explore models, compile, run inference and monitor the NPU without the CLI | [Overview](./dx-ai-studio/README.md) · [Install](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/Installation_and_Launch/) |
+| **dxstudio (Beta)** | A visual workspace — DX-ModelZoo, DX-COM, DX-STREAM, DX-APP, Monitor and more — to explore models, compile, run inference and monitor the NPU without the CLI | [Overview](./dxstudio/README.md) · [Install](https://developer.deepx.ai/tech-docs/DX-AllSuite/ai-studio/Installation_and_Launch/) |
 | **DX-Benchmark (Beta)** | Reproducible YOLO26 benchmarks, model-level and end-to-end, with an interactive dashboard | [Get Started](./dx-benchmark/README.md) |
 | **DX-Edge** | Compile ONNX to `.dxnn` on AWS, and provision the driver, firmware, DX-RT and DX-STREAM over the air with AWS IoT Greengrass (AWS Marketplace) | [Explore](./dx-edge/README.md) |
 

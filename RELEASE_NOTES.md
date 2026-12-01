@@ -47,7 +47,7 @@ Here are the **DX-AllSuite v2.5.0** Release Notes.
 
 ### What's New?
 
-This release changes both **how you install and deploy** the DEEPX SDK and **what you can build with it**. Prebuilt container images are now published to the GitHub Container Registry, DX-Compiler and DX-Runtime can be installed with a single `curl | sh` command or from the DEEPX apt repository, and DEEPX DX-M1 NPUs can now be scheduled on Kubernetes. On the module side, DX-COM post-processing runs up to **1.9× faster** on ARM hosts and covers more model families, DX-ModelZoo reaches **v1.0.0** with **expanded model coverage**, DX-APP adds **multi-model graphs**, and DX AI Studio gets a **renewed UI**.
+This release changes both **how you install and deploy** the DEEPX SDK and **what you can build with it**. Prebuilt container images are now published to the GitHub Container Registry, DX-Compiler and DX-Runtime can be installed with a single `curl | sh` command or from the DEEPX apt repository, and DEEPX DX-M1 NPUs can now be scheduled on Kubernetes. On the module side, DX-COM post-processing runs up to **1.9× faster** on ARM hosts and covers more model families, DX-ModelZoo reaches **v1.0.0** with **expanded model coverage**, DX-APP adds **multi-model graphs**, and dxstudio gets a **renewed UI**.
 
 It also retires **Ubuntu 18.04** and **DX-TRON** — please read the notice below before upgrading.
 
@@ -160,9 +160,9 @@ DX-APP v3.3.0 runs several models in one graph and ships examples for 147 newly 
 - **147 new DX-ModelZoo examples** — RT-DETR, YOLOv12, YOLOv13, pre-optimized YOLO, anomaly detection, image matting, CLIP retrieval, person re-identification, and visual place recognition.
 - **DX-RT v3.5.0 or later** — DX-ModelZoo `.dxnn` files are container format v9.
 
-#### New: DX AI Studio v0.1.1
+#### New: dxstudio v0.1.1
 
-DX AI Studio renews the home screen and adds a graph composer inside DX App.
+dxstudio renews the home screen and adds a graph composer inside DX App.
 
 **Highlights**
 - **New home** — the orbital launcher is now a prompt (*Describe anything. Run it on DX-M1.*), with light, dark, and system themes.
@@ -203,8 +203,8 @@ DX AI Studio renews the home screen and adds a graph composer inside DX App.
 - **DX-APP**: Multi-model graph CLIs (`multi_model_graph_sync`, `multi_model_graph_async`) with `--check`, `--list-models`, and `--report`.
 - **DX-APP**: 147 DX-ModelZoo models and examples, including RT-DETR, YOLOv12, YOLOv13, pre-optimized YOLO, anomaly detection, image matting, CLIP retrieval, person re-identification, and visual place recognition.
 - **DX-APP**: Eight new `dx_postprocess` classes (RT-DETR, anomaly detection, PP-Matting, CLIP text, and more), so these models can use the C++ post-processor from Python.
-- **DX AI Studio**: Prompt home, light/dark/system themes, and a single icon set. The orbital launcher and emoji in the UI are gone.
-- **DX AI Studio**: DX App Graph Composer, Run Demo (26 demos, live FPS), an expanded Model Zoo catalog (most variants runnable in Graph Composer), and DX Cloud (AWS Compiler, AWS Greengrass).
+- **dxstudio**: Prompt home, light/dark/system themes, and a single icon set. The orbital launcher and emoji in the UI are gone.
+- **dxstudio**: DX App Graph Composer, Run Demo (26 demos, live FPS), an expanded Model Zoo catalog (most variants runnable in Graph Composer), and DX Cloud (AWS Compiler, AWS Greengrass).
 
 **Stability & Fixes**
 
@@ -354,7 +354,7 @@ It also adds **DX-Edge**, the AWS-native documentation set for deploying DEEPX N
 
 **Learn more** — see [`dx-edge/README.md`](dx-edge/README.md).
 
-#### **DX AI Studio (Beta) improvements**
+#### **dxstudio (Beta) improvements**
 - **Lab Composer** — build, validate, and run inference workflows in one workspace.
 - **Plugin workflow** — scaffold custom plugins and export reusable Lab packages.
 - **Batch runs** — follow asynchronous inference jobs with live progress and result status.
@@ -401,7 +401,7 @@ Here are the **DX-AllSuite v2.4.1** Release Notes.
 
 ### What's New?
 
-This release adds **DX-Benchmark (Beta)**, polishes the **DX AI Studio (Beta)** introduced in v2.4.0, includes virtualization support, super-resolution quality improvements, and documentation updates across the suite.
+This release adds **DX-Benchmark (Beta)**, polishes the **dxstudio (Beta)** introduced in v2.4.0, includes virtualization support, super-resolution quality improvements, and documentation updates across the suite.
 
 #### New: Reproducible NPU performance benchmarks
 
@@ -411,14 +411,14 @@ This release adds **DX-Benchmark (Beta)**, polishes the **DX AI Studio (Beta)** 
 - **Two measurement tiers** — **Model-Level** (`run_model`): Latency (single-core, sync) and Throughput (multi-core, async); **E2E Pipeline** (DX-STREAM): Single-Stream FPS and Multi-Stream channel capacity.
 - **Comparable by construction** — automatic ONNX-Runtime ON/OFF comparison, thermal steady-state normalization with throttle detection, and a full environment fingerprint recorded per run.
 - **Published dataset** — 6 hardware environments (H1-Quattro, Intel N97, OrangePi 5+, ROCK 5B+, and Raspberry Pi 5 with M1 / M1M) measured on v2.3.3 and v2.4.0.
-- **Interactive dashboard** — self-contained HTML (no CDN) for cross-environment and cross-version comparison; the same dataset backs DX AI Studio's Benchmark view.
+- **Interactive dashboard** — self-contained HTML (no CDN) for cross-environment and cross-version comparison; the same dataset backs dxstudio's Benchmark view.
 - **Performance analysis** — EN/KOR documents covering NPU-bound vs host-bound behavior, ORT-mode selection, and per-environment deployment guidance.
 
 > **Beta notice:** DX-Benchmark is a Beta release (tool v0.1.0, measurement protocol v1). The CLI and output schema may change.
 
 **Learn more** — see [`dx-benchmark/README.md`](dx-benchmark/README.md) and the [performance analysis](dx-benchmark/docs/ANALYSIS_EN.md).
 
-#### **DX AI Studio (Beta) improvements**
+#### **dxstudio (Beta) improvements**
 - **Model Zoo** — browse the full model catalog with one-click download (and re-download), in six languages.
 - **App demos** — correct, clearer results for classification, pose, and video demos.
 - **Stream** — demos and the Pipeline Builder now play reliably in remote / SSH browsers.
@@ -483,9 +483,9 @@ Describe an app or model task in plain language, and an AI coding agent drives t
 
 **Learn more** — see [Agent-Driven Development docs](https://developer.deepx.ai/tech-docs/DX-AllSuite/Agent_Driven_Development/) and the [showcase gallery](dx-agent-dev-showcase/README.md).
 
-#### New: DX AI Studio — one browser workspace for the DEEPX NPU (Beta)
+#### New: dxstudio — one browser workspace for the DEEPX NPU (Beta)
 
-**DX AI Studio is now available in Beta** — an all-in-one desktop web workspace that unifies eight DEEPX tools in a single browser, in six languages.
+**dxstudio is now available in Beta** — an all-in-one desktop web workspace that unifies eight DEEPX tools in a single browser, in six languages.
 
 **Highlights**
 - **Eight tools, one hub** — DX App (NPU inference on image/video/camera/RTSP with live multi-stream), DX Stream (real-time GStreamer pipelines with live WebRTC playback), DX Model Zoo (345 models with in-browser demos and one-click `.dxnn`/ONNX downloads), DX Compiler (ONNX → `.dxnn` with a config wizard, quantization tuning/diagnosis, and agentic auto-compile), DX EdgeGuide (board recommendation from real benchmarks), DX Benchmark, DX Monitor (live NPU telemetry), and DX Agent Dev.
@@ -493,9 +493,9 @@ Describe an app or model task in plain language, and an AI coding agent drives t
 - **Runs without hardware** — every tool degrades gracefully to sample/mock data, so the whole studio is browsable with no NPU, SDK, or models.
 - **Six languages** and a built-in AI assistant (multi-provider, with a fully-offline local option).
 
-> **Beta notice:** DX AI Studio is a Beta release (studio v0.1.0). Features and UI may change before general availability.
+> **Beta notice:** dxstudio is a Beta release (studio v0.1.0). Features and UI may change before general availability.
 
-**Learn more** — see the DX AI Studio User Manual (`dx-ai-studio/docs/`).
+**Learn more** — see the dxstudio User Manual (`dxstudio/docs/`).
 
 #### Advanced Quantization & Model Quality
 
